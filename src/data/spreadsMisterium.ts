@@ -105,7 +105,7 @@ export const MISTERIUM_SPREADS: TarotSpread[] = [
       [50, 26, 'person', 'Druga ulubiona', 'Zdolność, z której już korzystasz.', 'Gdzie na co dzień używam tej siły?'],
       [82, 26, 'advice', 'Trzecia ulubiona', 'Cecha, którą cenisz i chcesz rozwijać.', 'Czego jeszcze mogę się od niej nauczyć?'],
       [18, 74, 'warning', 'Najmocniejszy sprzeciw', 'Treść odsunięta najdalej od świadomości.', 'Co dokładnie mnie w niej odpycha?'],
-      [50, 74, 'spiritual', 'Druga odrzucona', 'Potrzeba lub lęk, do których trudno się przyznać.', 'Kiedy ostatnio zachowałem się właśnie tak?'],
+      [50, 74, 'spiritual', 'Druga odrzucona', 'Potrzeba lub lęk, do których trudno się przyznać.', 'Kiedy ostatnio zdarzyło mi się właśnie tak zachować?'],
       [82, 74, 'advice', 'Trzecia odrzucona', 'Ukryta siła, która czeka na zgodę.', 'Do czego mogłaby mi się przydać?'],
     ]),
     pairs: [
@@ -182,7 +182,7 @@ export const MISTERIUM_SPREADS: TarotSpread[] = [
     sampleQuestions: ['Skąd wziął się ten trudny czas?', 'Co pomoże mi stanąć na nogi?', 'Czego uczy mnie ten kryzys?'],
     slots: slots([
       [9, 14, 'past', 'Dalsza przeszłość', 'Dawne źródło obecnego stanu.', 'Kiedy naprawdę zaczęło się to zmęczenie?'],
-      [22, 38, 'past', 'Ostatnie tygodnie', 'Napięcie, które się gromadziło.', 'Co przeoczyłem po drodze?'],
+      [22, 38, 'past', 'Ostatnie tygodnie', 'Napięcie, które się gromadziło.', 'Co umknęło mi po drodze?'],
       [35, 62, 'present', 'Ostatnie wydarzenia', 'Zdarzenie, które przelało czarę.', 'Co było ostatnią kroplą?'],
       [50, 86, 'warning', 'Punkt krytyczny', 'Istota kryzysu i to, co w nim najtrudniejsze.', 'Czego najbardziej się boję?'],
       [65, 62, 'general', 'Co pomoże', 'Wpływ, który ułatwi wyjście.', 'Skąd nadejdzie wsparcie?'],
@@ -370,14 +370,14 @@ export const MISTERIUM_SPREADS: TarotSpread[] = [
     purpose: 'Motyw, który niesiesz ze sobą, i lekcja do odrobienia',
     description:
       'Rozkład dla osób, którym bliska jest idea reinkarnacji. Można czytać go także symbolicznie: jako opowieść o wzorcach odziedziczonych po rodzinie i wcześniejszych etapach życia. Karty wykłada się od ostatniej do pierwszej, a talię przekłada od siebie, a nie do siebie.',
-    sampleQuestions: ['Jaki wzór powtarza się w moim życiu?', 'Co odziedziczyłem po poprzednich pokoleniach?', 'Czego mam się tym razem nauczyć?'],
+    sampleQuestions: ['Jaki wzór powtarza się w moim życiu?', 'Co mam po poprzednich pokoleniach?', 'Czego mam się tym razem nauczyć?'],
     boardHeight: 0.9,
     slots: slots([
       [92, 84, 'past', 'Najstarsze wpływy', 'To, co sięga najdalej w głąb historii.', 'Skąd pochodzi najstarszy ślad?'],
       [73, 84, 'spiritual', 'Motyw powracający', 'Wątek obecny w wielu etapach.', 'Co wraca wciąż na nowo?'],
       [58, 84, 'spiritual', 'Druga strona motywu', 'Uzupełnienie powracającego wątku.', 'W jakiej innej postaci się pojawia?'],
       [43, 84, 'past', 'Miejsce', 'Otoczenie, w którym wzór powstał.', 'W jakim świecie to się zaczęło?'],
-      [28, 84, 'past', 'Rola', 'Rola, jaką się wtedy pełniło.', 'Kim byłem w tej historii?'],
+      [28, 84, 'past', 'Rola', 'Rola, jaką się wtedy pełniło.', 'Jaka była moja rola w tej historii?'],
       [13, 84, 'past', 'Okoliczności', 'Wydarzenia, które ukształtowały wzór.', 'Co się wtedy stało?'],
       [84, 50, 'warning', 'Przeniesiony problem', 'Niedokończona sprawa obecna do dziś.', 'Co przyniosłem ze sobą?'],
       [10, 50, 'advice', 'Sposób rozwiązania', 'Jak zająć się tym teraz.', 'Co mogę zrobić inaczej?'],
@@ -429,7 +429,7 @@ export const MISTERIUM_SPREADS: TarotSpread[] = [
     slots: slots([
       [6, 50, 'spiritual', 'Stan wewnętrzny', 'Kondycja ducha i nastawienie.', 'Co dzieje się we mnie?'],
       [17, 50, 'past', 'Dalsza przeszłość', 'Najstarszy wpływ.', 'Co ciągnie się za mną najdłużej?'],
-      [28, 50, 'past', 'Przeszłość', 'Doświadczenie, które ukształtowało nawyk.', 'Czego się wtedy nauczyłem?'],
+      [28, 50, 'past', 'Przeszłość', 'Doświadczenie, które ukształtowało nawyk.', 'Czego mnie to wtedy nauczyło?'],
       [39, 50, 'past', 'Niedawna przeszłość', 'Ostatnie zdarzenia.', 'Co wciąż jest świeże?'],
       [61, 50, 'present', 'Stan zewnętrzny', 'Jak widzą cię inni i jak wygląda twoja codzienność.', 'Co widać z zewnątrz?'],
       [72, 50, 'future', 'Najbliższa przyszłość', 'To, co zaczyna się rysować.', 'Co nadchodzi?'],

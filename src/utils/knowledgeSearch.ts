@@ -86,6 +86,42 @@ const ENTRIES: Entry[] = [
   })),
   ...chapters('/numerologia?dzial=rozklad', 'Numerologia', SPREAD_NUMBERS),
   ...chapters('/numerologia?dzial=podstawy', 'Numerologia', NUMEROLOGY_BASICS),
+  {
+    to: '/numerologia?dzial=rytm',
+    title: 'Rytm dni',
+    place: 'Numerologia',
+    text: ['Liczba dnia, miesiąca i roku osobistego oraz kalendarz do szukania dobrego dnia.'],
+  },
+  {
+    to: '/numerologia?dzial=dwoje',
+    title: 'Liczby dwóch osób',
+    place: 'Numerologia',
+    text: ['Wspólna karta i liczba relacji z dwóch dat urodzenia.'],
+  },
+  {
+    to: '/astrologia?dzial=horoskopy',
+    title: 'Horoskop na dziś',
+    place: 'Horoskopy',
+    text: ['Horoskop dnia z danych urodzenia: Księżyc w domach i aspekty szybkich planet.'],
+  },
+  {
+    to: '/astrologia?dzial=horoskopy&rodzaj=okresy',
+    title: 'Okresy i przejścia planet przez domy',
+    place: 'Horoskopy',
+    text: ['Tranzyty przez domy: kiedy planeta weszła do domu i kiedy z niego wyjdzie.'],
+  },
+  {
+    to: '/astrologia?dzial=horoskopy&rodzaj=dwoje',
+    title: 'Porównanie dwóch osób',
+    place: 'Horoskopy',
+    text: ['Porównanie horoskopów pary, przyjaciół lub rodziny: synastria, władcy związków, planety w domach.'],
+  },
+  {
+    to: '/astrologia?dzial=horoskopy&rodzaj=punkty',
+    title: 'Vertex, Antyvertex, Punkt Szczęścia i węzeł północny',
+    place: 'Horoskopy',
+    text: ['Punkty osobiste horoskopu i półkule: nad horyzontem i pod nim, wschód i zachód.'],
+  },
   ...SIGN_NAMES.map((sign) => ({
     to: `/astrologia/znak/${sign.id}`,
     title: sign.name,

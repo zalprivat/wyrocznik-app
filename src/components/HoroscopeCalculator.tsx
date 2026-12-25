@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { getHoroscope } from '../utils/astrology';
 import { calculateHoroscope, OTHER_PLACE } from '../utils/birthHoroscope';
-import { rememberBirth, useBirth } from '../utils/birthMemory';
+import { myBirth } from '../utils/birthMemory';
 import { AstroWheel } from './AstroWheel';
 import { BirthForm } from './BirthForm';
 import { HoroscopeResult } from './HoroscopeResult';
@@ -13,7 +13,7 @@ const todaySky = () => getHoroscope({ date: new Date(), place: null }, 'placidus
 
 export function HoroscopeCalculator() {
   const [today] = useState(todaySky);
-  const form = useBirth();
+  const form = myBirth.useCurrent();
   const { error, result } = useMemo(() => calculateHoroscope(form), [form]);
   const isOther = form.city === OTHER_PLACE;
 
@@ -24,14 +24,14 @@ export function HoroscopeCalculator() {
           <h2 id="horoscope-form" className="section-title">
             Dane urodzenia
           </h2>
-          <BirthForm values={form} invalid={Boolean(error)} describedBy="horoscope-note" onChange={rememberBirth} />
+          <BirthForm values={form} invalid={Boolean(error)} describedBy="horoscope-note" onChange={myBirth.remember} />
           <p className="note" id="horoscope-note" role="status">
             {error ??
               (isOther
                 ? 'Półkula południowa i zachodnia mają znak minus. Mniejszą miejscowość możesz też zastąpić najbliższym miastem z listy.'
                 : 'Obliczenia odbywają się na tym urządzeniu. Do AI trafiają tylko położenia planet, gdy poprosisz o odczyt. Mniejszą miejscowość zastąp najbliższym miastem, różnica jest niewielka.')}
           </p>
-          <SavedBirth canSave={result !== null} />
+          <SavedBirth store={myBirth} canSave={result !== null} />
         </div>
         <figure>
           <AstroWheel

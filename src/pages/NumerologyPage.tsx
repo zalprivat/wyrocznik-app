@@ -4,6 +4,8 @@ import { BirthNumbers } from '../components/BirthNumbers';
 import { NumberGrid } from '../components/diagrams/NumberGrid';
 import { KnowledgeArticle } from '../components/KnowledgeArticle';
 import { Tabs } from '../components/Tabs';
+import { NumberRhythm } from '../components/numbers/NumberRhythm';
+import { PairNumbers } from '../components/numbers/PairNumbers';
 import { NameNumbers } from '../components/tools/NameNumbers';
 import { NumberReducer } from '../components/tools/NumberReducer';
 import {
@@ -23,6 +25,9 @@ const NUMEROLOGY_TABS = [
   { id: 'siatka' as const, label: 'Siatka kart' },
   { id: 'rodziny' as const, label: 'Rodziny arkanów' },
   { id: 'twoje' as const, label: 'Twoje liczby' },
+  { id: 'rytm' as const, label: 'Rytm dni' },
+  { id: 'imie' as const, label: 'Imię' },
+  { id: 'dwoje' as const, label: 'Dwie osoby' },
   { id: 'rozklad' as const, label: 'W rozkładzie' },
   { id: 'podstawy' as const, label: 'Podstawy' },
 ];
@@ -41,6 +46,9 @@ const LEADS: Record<NumerologyTab, string> = {
   rodziny:
     'Wielkie Arkana, których numery po redukcji dają tę samą cyfrę, mają wspólne zadanie i różne sposoby jego wykonania.',
   twoje: 'Karta osobowości, karta duszy i karta roku, wyliczone z daty urodzenia.',
+  rytm: 'Liczba dnia, miesiąca i roku. Sprawdź dziś albo poszukaj dnia pasującego do planów.',
+  imie: 'Trzy liczby ukryte w literach i ich związek z drogą życia.',
+  dwoje: 'Dwie daty urodzenia, wspólna karta i liczba relacji.',
   rozklad: 'Co mówią powtórzenia, ciągi, braki i suma, gdy karty leżą już na stole.',
   podstawy: 'Zasady redukcji, liczby mistrzowskie, karty dworskie, historia i granice tej metody.',
 };
@@ -96,6 +104,13 @@ export function NumerologyPage() {
           </div>
         )}
         {activeTab === 'twoje' && <BirthNumbers />}
+        {activeTab === 'rytm' && <NumberRhythm />}
+        {activeTab === 'dwoje' && <PairNumbers />}
+        {activeTab === 'imie' && (
+          <div className="container birth-section">
+            <NameNumbers />
+          </div>
+        )}
         {(activeTab === 'rozklad' || activeTab === 'podstawy') && (
           <div className="container knowledge">
             {(activeTab === 'rozklad' ? SPREAD_NUMBERS : NUMEROLOGY_BASICS).map((section) => (

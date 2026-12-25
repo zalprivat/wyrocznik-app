@@ -7,11 +7,14 @@ const KEYS = {
   autoSummary: 'arkana_ai_auto',
   ghost: 'arkana_agent',
   nudges: 'arkana_agent_nudges',
+  /** Rozwijanie zaznaczonego tekstu w dymku. */
+  explain: 'arkana_agent_explain',
+  daily: 'arkana_daily_tip',
 } as const;
 export type Setting = keyof typeof KEYS;
-export type SettingsSection = 'top' | 'birth';
+export type SettingsSection = 'top' | 'birth' | 'other';
 
-const DEFAULTS: Record<Setting, boolean> = { autoSummary: false, ghost: true, nudges: true };
+const DEFAULTS: Record<Setting, boolean> = { autoSummary: false, ghost: true, nudges: true, explain: true, daily: true };
 
 function read(name: Setting): boolean {
   try {
@@ -26,6 +29,8 @@ const values: Record<Setting, boolean> = {
   autoSummary: read('autoSummary'),
   ghost: read('ghost'),
   nudges: read('nudges'),
+  explain: read('explain'),
+  daily: read('daily'),
 };
 let isOpen = false;
 /** Część panelu, od której zaczyna się po otwarciu. */

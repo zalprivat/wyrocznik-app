@@ -6,6 +6,7 @@ import type { TarotCard } from '../types/tarot';
 import { AiProblem, AiText, ConnectButton, describePending, plainText, SubstituteNote } from './AiPanel';
 import { useSetting } from '../utils/settings';
 import { CardLink } from './CardLink';
+import { capitalize } from '../utils/text';
 
 interface AiSummaryProps {
   ai: AiChat;
@@ -162,8 +163,6 @@ function findCard(row: string): { card: TarotCard; text: string } | null {
   const card = found && CARDS_BY_NAME.get(found[1].toLowerCase());
   return card ? { card, text: found[2] } : null;
 }
-
-const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
 function SummaryText({ text, backUrl, reversedSlugs = [] }: AiSummaryProps & { text: string }) {
   const [lead, ...parts] = text.split(/^#{1,6}\s+/m);

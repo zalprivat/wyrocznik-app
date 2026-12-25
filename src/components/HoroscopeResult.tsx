@@ -25,7 +25,6 @@ import {
   getSignCard,
   getTransits,
   signOf,
-  type AstroPoint,
   type Horoscope,
   type HouseSystem,
 } from '../utils/astrology';
@@ -33,6 +32,9 @@ import { getAccents, getRuledHouses } from '../utils/chartReading';
 import { AiPanel } from './AiPanel';
 import { AiSummary } from './AiSummary';
 import { Tabs } from './Tabs';
+import { natalPoints } from '../utils/personalSky';
+import { formatOrb, pointInfo } from '../utils/pointInfo';
+import { capitalize } from '../utils/text';
 
 const CARD_STATE = { fromSearch: '/astrologia', fromLabel: 'Wróć do horoskopu' };
 const BACK_STATE = { backTo: '/astrologia', backLabel: 'Wróć do horoskopu' };
@@ -45,18 +47,6 @@ const RESULT_TABS = [
   { id: 'tranzyty' as const, label: 'Tranzyty na dziś' },
 ];
 type ResultTab = (typeof RESULT_TABS)[number]['id'];
-
-const POINT_NAMES: Record<string, { name: string; domain: string }> = {
-  ascendent: { name: 'Ascendent', domain: 'sposób bycia' },
-  'medium-coeli': { name: 'Medium Coeli', domain: 'kierunek w życiu' },
-};
-const pointInfo = (id: AstroPoint['id']) =>
-  POINT_NAMES[id] ?? {
-    name: PLANET_NAMES[id as PlanetId].name,
-    domain: getPlanetEntry(id)!.domain,
-  };
-
-const formatOrb = (orb: number): string => `${orb.toFixed(1).replace('.', ',')}°`;
 
 interface HoroscopeResultProps {
   horoscope: Horoscope;
@@ -477,17 +467,7 @@ function AspectReadings({ horoscope }: { horoscope: Horoscope }) {
 function TransitReadings({ horoscope }: { horoscope: Horoscope }) {
   const [now] = useState(() => getPositions(new Date()));
   const transits = useMemo(() => {
-    const { planets, angles } = horoscope;
-    const natal: AstroPoint[] = [
-      ...planets.filter((p) => angles || p.id !== 'ksiezyc'),
-      ...(angles
-        ? [
-            { id: 'ascendent' as const, longitude: angles.ascendant },
-            { id: 'medium-coeli' as const, longitude: angles.midheaven },
-          ]
-        : []),
-    ];
-    return getTransits(now, natal);
+    return getTransits(now, natalPoints(horoscope));
   }, [horoscope, now]);
 
   return (
@@ -524,5 +504,3 @@ function TransitReadings({ horoscope }: { horoscope: Horoscope }) {
     </>
   );
 }
-
-const capitalize = (text: string): string => text[0].toUpperCase() + text.slice(1);

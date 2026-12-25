@@ -55,7 +55,7 @@ const BODIES: Record<Exclude<PlanetId, 'slonce' | 'ksiezyc'>, Body> = {
 };
 
 /** Długość ekliptyczna widziana z Ziemi, w zodiaku zwrotnikowym (równonoc daty). */
-function getLongitude(id: PlanetId, date: Date): number {
+export function getLongitude(id: PlanetId, date: Date): number {
   if (id === 'slonce') return norm360(SunPosition(date).elon);
   if (id === 'ksiezyc') return norm360(EclipticGeoMoon(date).lon);
   const time = MakeTime(date);
@@ -115,9 +115,9 @@ function eclipticFromRa(ra: number, obliquity: number): number {
   return norm360(Math.atan2(Math.sin(ra * RAD), Math.cos(ra * RAD) * Math.cos(obliquity)) / RAD);
 }
 
-function getAngles(date: Date, latitude: number, longitude: number): Angles {
-  const { ramc, obliquity } = getFrame(date, longitude);
-  const ascendant = norm360(
+/** Ascendent dla danego południka i szerokości. */
+function ascendantOf(ramc: number, obliquity: number, latitude: number): number {
+  return norm360(
     Math.atan2(
       Math.cos(ramc * RAD),
       -(
@@ -126,7 +126,20 @@ function getAngles(date: Date, latitude: number, longitude: number): Angles {
       )
     ) / RAD
   );
+}
+
+function getAngles(date: Date, latitude: number, longitude: number): Angles {
+  const { ramc, obliquity } = getFrame(date, longitude);
+  const ascendant = ascendantOf(ramc, obliquity, latitude);
   return { ascendant, midheaven: eclipticFromRa(ramc, obliquity) };
+}
+
+/** Vertex: zachodni punkt przecięcia ekliptyki z pierwszym wertykałem. Na równiku nie istnieje. */
+export function getVertex(date: Date, latitude: number, longitude: number): number | null {
+  if (Math.abs(latitude) < 1) return null;
+  const { ramc, obliquity } = getFrame(date, longitude);
+  const colatitude = latitude > 0 ? 90 - latitude : -90 - latitude;
+  return ascendantOf(norm360(ramc + 180), obliquity, colatitude);
 }
 
 /**
@@ -172,7 +185,7 @@ function placidusCusps(frame: Frame, latitude: number, angles: Angles): number[]
 }
 
 /** Numer domu 1–12, w którym leży podana długość. */
-function houseOf(longitude: number, cusps: number[]): number {
+export function houseOf(longitude: number, cusps: number[]): number {
   for (let i = 0; i < 12; i += 1) {
     const width = norm360(cusps[(i + 1) % 12] - cusps[i]);
     if (norm360(longitude - cusps[i]) < width) return i + 1;
@@ -214,6 +227,13 @@ function aspectBetween(a: AstroPoint, b: AstroPoint, maxOrb?: number): Aspect | 
   return null;
 }
 
+/** Aspekty między punktami dwóch różnych układów, od najdokładniejszego. */
+export function getCrossAspects(first: AstroPoint[], second: AstroPoint[], maxOrb: number): Aspect[] {
+  return first
+    .flatMap((a) => second.flatMap((b) => aspectBetween(a, b, maxOrb) ?? []))
+    .sort((x, y) => x.orb - y.orb);
+}
+
 export function getAspects(points: AstroPoint[]): Aspect[] {
   return points
     .flatMap((a, i) => points.slice(i + 1).flatMap((b) => aspectBetween(a, b) ?? []))
@@ -239,6 +259,8 @@ export interface BirthMoment {
 export interface Horoscope {
   planets: Array<PlanetPosition & { house: number | null }>;
   northNode: number;
+  /** Wymaga godziny i miejsca, tak jak osie. */
+  vertex: number | null;
   angles: Angles | null;
   cusps: number[] | null;
   /** System użyty naprawdę; Placidus zawodzi blisko biegunów. */
@@ -281,6 +303,7 @@ export function getHoroscope({ date, place }: BirthMoment, requested: HouseSyste
   return {
     planets: positions.map((p) => ({ ...p, house: cusps ? houseOf(p.longitude, cusps) : null })),
     northNode: getNorthNode(date),
+    vertex: place && getVertex(date, place.latitude, place.longitude),
     angles,
     cusps,
     houseSystem,

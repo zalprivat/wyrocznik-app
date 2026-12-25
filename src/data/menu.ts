@@ -90,6 +90,13 @@ const SYMBOL_CARDS: Record<SymbolCategoryId, string> = {
   zodiak: '17-gwiazda',
 };
 
+const MORE_HOROSCOPES = [
+  { to: '/astrologia?dzial=horoskopy', label: 'Horoskop na dziś' },
+  { to: '/astrologia?dzial=horoskopy&rodzaj=okresy', label: 'Okresy i przejścia planet' },
+  { to: '/astrologia?dzial=horoskopy&rodzaj=dwoje', label: 'Porównanie dwóch osób' },
+  { to: '/astrologia?dzial=horoskopy&rodzaj=punkty', label: 'Vertex, Punkt Szczęścia i węzeł' },
+];
+
 export const MENU: MenuTab[] = [
   {
     id: 'index',
@@ -224,6 +231,24 @@ export const MENU: MenuTab[] = [
         card: '19-slonce',
       },
       {
+        to: '/numerologia?dzial=rytm',
+        label: 'Rytm dni',
+        text: 'Liczba dnia, miesiąca i roku',
+        card: '10-kolo-fortuny',
+      },
+      {
+        to: '/numerologia?dzial=imie',
+        label: 'Imię',
+        text: 'Trzy liczby z liter',
+        card: '1-mag',
+      },
+      {
+        to: '/numerologia?dzial=dwoje',
+        label: 'Dwie osoby',
+        text: 'Wspólna karta i liczba relacji',
+        card: 'dwojka-kielichow',
+      },
+      {
         to: '/numerologia?dzial=rozklad',
         label: 'W rozkładzie',
         text: 'Powtórzenia, ciągi, braki i suma',
@@ -257,6 +282,13 @@ export const MENU: MenuTab[] = [
         label: 'Horoskop',
         text: 'Kalkulator z opisem i kartami',
         card: '21-swiat',
+      },
+      {
+        to: '/astrologia?dzial=horoskopy',
+        label: 'Dzień i relacje',
+        text: 'Horoskopy z twoich danych',
+        card: '19-slonce',
+        items: MORE_HOROSCOPES,
       },
       {
         to: '/astrologia?dzial=niebo',

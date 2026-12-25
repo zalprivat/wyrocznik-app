@@ -6,7 +6,7 @@ import { NUMBERS_SUMMARY } from '../ai/summaries';
 import { getJourneyStation } from '../data/journey';
 import { getNumberEntry } from '../data/numerology';
 import type { TarotCard } from '../types/tarot';
-import { rememberBirth, useBirth } from '../utils/birthMemory';
+import { myBirth } from '../utils/birthMemory';
 import {
   formatReduction,
   getBirthNumbers,
@@ -20,7 +20,7 @@ import { BirthDateFields, type DateFieldValues } from './BirthDateFields';
 import { SavedBirth } from './SavedBirth';
 
 export function BirthNumbers() {
-  const fields = useBirth();
+  const fields = myBirth.useCurrent();
   const [touched, setTouched] = useState(false);
 
   const date = useMemo<BirthDate | null>(() => {
@@ -36,7 +36,7 @@ export function BirthNumbers() {
   const showError = isFilled && !date && (fields.year.length === 4 || touched);
 
   function update(changes: Partial<DateFieldValues>) {
-    rememberBirth(changes);
+    myBirth.remember(changes);
     setTouched(false);
   }
 
@@ -56,7 +56,7 @@ export function BirthNumbers() {
             ? 'Takiej daty nie ma w kalendarzu albo jeszcze nie nadeszła. Sprawdź dzień, miesiąc i czterocyfrowy rok.'
             : 'Obliczenia odbywają się na tym urządzeniu. Data nie jest nigdzie wysyłana.'}
         </p>
-        <SavedBirth canSave={date !== null} />
+        <SavedBirth store={myBirth} canSave={date !== null} />
       </div>
       {date && <Results date={date} />}
     </>
@@ -108,7 +108,7 @@ function Results({ date }: { date: BirthDate }) {
         <h2 id="birth-cards" className="section-title">
           Twoje karty
         </h2>
-        <p className="note">
+        <p className="note" data-private>
           {date.day} + {date.month} + {date.year} = {numbers.steps[0]},{' '}
           {formatReduction(numbers.steps)}
         </p>
@@ -187,7 +187,7 @@ function Results({ date }: { date: BirthDate }) {
             </button>
           </div>
         </div>
-        <p className="note">
+        <p className="note" data-private>
           {date.day} + {date.month} + {year} = {yearNumbers.steps[0]},{' '}
           {formatReduction(yearNumbers.steps)}
         </p>

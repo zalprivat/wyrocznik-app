@@ -1,8 +1,12 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { NUMBER_DAYS } from '../../data/daily';
 import { getNumberEntry } from '../../data/numerology';
 import { getNameSums, LETTER_ROWS, lettersOf } from '../../utils/nameNumbers';
-import { formatReduction, reduceToDigit } from '../../utils/numerology';
+import { formatReduction, getBirthNumbers, reduceToDigit } from '../../utils/numerology';
+import { parseBirthDate } from '../../utils/birthDate';
+import { myBirth } from '../../utils/birthMemory';
+import { saveName, useSavedName } from '../../utils/savedName';
 import { IconField } from '../IconField';
 
 const PARTS = [
@@ -13,7 +17,11 @@ const PARTS = [
 
 /** Trzy liczby imienia lub nazwiska, liczone na urządzeniu. */
 export function NameNumbers() {
-  const [name, setName] = useState('');
+  const saved = useSavedName();
+  const [typed, setTyped] = useState<string | null>(null);
+  const name = typed ?? saved;
+  const fields = myBirth.useCurrent();
+  const birth = useMemo(() => parseBirthDate(fields), [fields]);
   const used = new Set(lettersOf(name).map((letter) => letter.toUpperCase()));
   const sums = getNameSums(name);
 
@@ -29,10 +37,19 @@ export function NameNumbers() {
             autoComplete="off"
             placeholder="Na przykład: Zofia"
             value={name}
-            onChange={(e) => setName(e.target.value)}
+            onChange={(e) => setTyped(e.target.value)}
           />
         </IconField>
-        <p className="note">Imię nie jest zapisywane ani nigdzie wysyłane.</p>
+        <p className="note" role="status">
+          {name && name === saved
+            ? 'To imię zapisane w ustawieniach. Nie jest nigdzie wysyłane.'
+            : 'Imię zostaje na tym urządzeniu i nie jest nigdzie wysyłane.'}
+        </p>
+        {name.trim() && name !== saved && (
+          <button type="button" className="btn" onClick={() => saveName(name.trim())}>
+            {saved ? 'Zastąp zapisane imię' : 'Zapisz na stałe'}
+          </button>
+        )}
       </div>
       <table className="letter-table">
         <caption className="sr-only">Wartości liter od 1 do 9</caption>
@@ -87,6 +104,29 @@ export function NameNumbers() {
             );
           })}
         </dl>
+      )}
+      {birth && sums.all > 0 && (
+        <NameAndPath name={reduceToDigit(sums.all).at(-1)!} path={getBirthNumbers(birth).root} />
+      )}
+    </div>
+  );
+}
+
+/** Liczba imienia obok drogi życia, czyli sposób działania obok zadania. */
+function NameAndPath({ name, path }: { name: number; path: number }) {
+  return (
+    <div className="text-block">
+      <h3 className="serif-title">Imię i droga życia</h3>
+      {name === path ? (
+        <p>
+          Obie liczby to {path}. Sposób działania i zadanie mówią jednym głosem:{' '}
+          {NUMBER_DAYS[path].keywords}.
+        </p>
+      ) : (
+        <p>
+          Imię działa jak {name} ({NUMBER_DAYS[name].keywords}), a droga życia uczy tego, co niesie{' '}
+          {path} ({NUMBER_DAYS[path].keywords}). Pomyśl, kiedy pierwsza pomaga drugiej.
+        </p>
       )}
     </div>
   );

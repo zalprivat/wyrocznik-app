@@ -98,6 +98,14 @@ export function getYearNumbers({ day, month }: BirthDate, year: number) {
   };
 }
 
+/** Rok, miesiąc i dzień osobisty: do cyfry roku dochodzi miesiąc, a potem dzień. */
+export function getRhythm(birth: Pick<BirthDate, 'day' | 'month'>, date: Date) {
+  const last = (steps: number[]) => steps[steps.length - 1];
+  const year = last(reduceToDigit(birth.day + birth.month + date.getFullYear()));
+  const month = last(reduceToDigit(year + date.getMonth() + 1));
+  return { year, month, day: last(reduceToDigit(month + date.getDate())) };
+}
+
 /** Zapis redukcji, np. [1985, 23, 5] → „1 + 9 + 8 + 5 = 23, 2 + 3 = 5”. */
 export function formatReduction(steps: number[]): string {
   if (steps.length === 1) return String(steps[0]);

@@ -15,7 +15,8 @@ import {
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 import { useDialogFocus } from '../hooks/useDialogFocus';
 import { calculateHoroscope } from '../utils/birthHoroscope';
-import { EMPTY_BIRTH, forgetBirth, saveBirth, useSavedBirth } from '../utils/birthMemory';
+import { EMPTY_BIRTH, myBirth, otherBirth } from '../utils/birthMemory';
+import { saveName, useSavedName } from '../utils/savedName';
 import {
   changeSetting,
   closeSettings,
@@ -85,6 +86,13 @@ function Panel() {
               {hasGhost && (
                 <Switch name="nudges" label="Zaczepki w dymkach" text="Krótkie żarty z podpowiedzią, o co zapytać." />
               )}
+              {hasGhost && (
+                <Switch
+                  name="explain"
+                  label="Rozwijanie zaznaczonego tekstu"
+                  text="Zaznacz fragment, a duch rozwinie go w dymku. Każdy zużywa jedno zapytanie."
+                />
+              )}
             </section>
             <section className="settings-group" aria-labelledby="settings-summary">
               <h3 id="settings-summary" className="serif-title">
@@ -102,8 +110,8 @@ function Panel() {
               </h3>
               <p>
                 Do AI trafiają twoje pytania oraz karty, liczby lub położenia planet, których dotyczą.
-                Duch wysyła też tekst otwartej strony. Notatki, dziennik kart i pola formularzy, poza
-                pytaniem do kart, zostają na urządzeniu. Z położeń planet da się odtworzyć datę urodzenia.
+                Duch wysyła też tekst otwartej strony, również wtedy, gdy zaznaczysz jej fragment. Notatki, dziennik kart, zapisane imię i pola formularzy,
+                poza pytaniem do kart, zostają na urządzeniu. Z położeń planet da się odtworzyć datę urodzenia.
               </p>
               {(status === 'key' || status === 'setup') && (
                 <p>
@@ -122,7 +130,7 @@ function Panel() {
 
 /** Zapisują się od razu, tak jak pozostałe ustawienia. */
 function BirthSettings() {
-  const saved = useSavedBirth();
+  const saved = myBirth.useSaved();
   const values = saved ?? EMPTY_BIRTH;
   const { error, result } = calculateHoroscope(values);
   const group = useRef<HTMLElement>(null);
@@ -146,7 +154,7 @@ function BirthSettings() {
         values={values}
         invalid={Boolean(error)}
         describedBy="saved-birth-note"
-        onChange={saveBirth}
+        onChange={myBirth.save}
       />
       <p className="note" id="saved-birth-note" role="status">
         {error ??
@@ -157,11 +165,82 @@ function BirthSettings() {
               : 'Dane zapisują się od razu i zostają na tym urządzeniu.')}
       </p>
       {saved && (
-        <button type="button" className="text-btn" onClick={forgetBirth}>
+        <button type="button" className="text-btn" onClick={myBirth.forget}>
           Usuń dane urodzenia
         </button>
       )}
+      {saved && (
+        <Switch
+          name="daily"
+          label="Podpowiedź na stronie głównej"
+          text="Codziennie jedna krótka porada, wróżba albo horoskop z książek."
+        />
+      )}
+      <NameSettings />
+      <OtherSettings />
     </section>
+  );
+}
+
+function NameSettings() {
+  const name = useSavedName();
+  return (
+    <div className="settings-field">
+      <label htmlFor="saved-name">Imię do numerologii</label>
+      <input
+        id="saved-name"
+        type="text"
+        className="field"
+        autoComplete="off"
+        placeholder="Na przykład: Zofia"
+        value={name}
+        onChange={(e) => saveName(e.target.value)}
+      />
+      <p className="note">Nieobowiązkowe. Liczby imienia policzą się same.</p>
+    </div>
+  );
+}
+
+/** Zwinięte, bo potrzebne tylko w porównaniach. */
+function OtherSettings() {
+  const saved = otherBirth.useSaved();
+  const [isOpen, setIsOpen] = useState(() => openedSection() === 'other');
+  const group = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    if (openedSection() !== 'other') return;
+    const frame = requestAnimationFrame(() => {
+      group.current?.scrollIntoView();
+      group.current?.querySelector<HTMLElement>('input')?.focus({ preventScroll: true });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
+  const values = saved ?? EMPTY_BIRTH;
+  const { error, result } = calculateHoroscope(values);
+
+  return (
+    <details
+      ref={group}
+      className="settings-other"
+      open={isOpen}
+      onToggle={(e) => setIsOpen(e.currentTarget.open)}
+    >
+      <summary>Druga osoba do porównań</summary>
+      <BirthForm
+        prefix="saved-other-"
+        values={values}
+        invalid={Boolean(error)}
+        describedBy="saved-other-note"
+        onChange={otherBirth.save}
+      />
+      <p className="note" id="saved-other-note" role="status">
+        {error ?? (result ? 'Zapisane na tym urządzeniu.' : 'Do liczb wystarczy data, do horoskopu potrzebne jest też miejsce.')}
+      </p>
+      {saved && (
+        <button type="button" className="text-btn" onClick={otherBirth.forget}>
+          Usuń dane drugiej osoby
+        </button>
+      )}
+    </details>
   );
 }
 

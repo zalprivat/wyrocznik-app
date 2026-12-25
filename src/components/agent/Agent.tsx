@@ -2,12 +2,14 @@ import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { AGENT_RULES, agentContext } from '../../ai/agent';
 import { useAiChat, type AiQuestion } from '../../ai/chat';
+import { explainPrompt, useExplanation } from '../../ai/explain';
 import { screenTitle } from '../../ai/screen';
 import { topicFor } from '../../data/agent';
 import { openSettings, useSetting } from '../../utils/settings';
 import { AiProblem, AiText, ConnectButton, describePending, SubstituteNote } from '../AiPanel';
 import { AskField } from '../AskField';
 import { CloseIcon, RestartIcon, SettingsIcon } from '../icons';
+import { ExplainBubble } from './ExplainBubble';
 import { Ghost } from './Ghost';
 import { useNudges } from './useNudges';
 
@@ -57,7 +59,13 @@ export function Agent() {
     },
   });
   const { status, turns, pending, error, isReady } = ai;
-  const { nudge, silence } = useNudges(pathname, isOpen, turns.length > 0);
+  const canExplain = useSetting('explain');
+  const { explanation, dismiss } = useExplanation(isShown && canExplain && !isOpen, pathname, search);
+  const { nudge, silence } = useNudges(
+    pathname,
+    isOpen || explanation !== null,
+    turns.length > 0
+  );
 
   const opener = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLElement>(null);
@@ -118,10 +126,29 @@ export function Agent() {
     void ai.ask(question);
   }
 
+  /** Przenosi rozwiniętą myśl do rozmowy, żeby można było o nią dopytać. */
+  function discuss() {
+    if (!explanation) return;
+    const { quote: text, answer } = explanation;
+    ai.add([
+      { role: 'user', text: `Wyjaśnij: „${shorten(text)}”`, prompt: explainPrompt(text) },
+      { role: 'assistant', text: answer },
+    ]);
+    open();
+  }
+
   if (!isShown) return null;
   if (!isOpen) {
     return (
       <div className="agent">
+        {explanation && (
+          <ExplainBubble
+            explanation={explanation}
+            title={shorten(explanation.quote)}
+            onClose={dismiss}
+            onDiscuss={pending ? undefined : discuss}
+          />
+        )}
         {nudge && (
           <div className="agent-bubble">
             <button type="button" className="agent-bubble-text" onClick={() => open(nudge.ask)}>
@@ -139,7 +166,7 @@ export function Agent() {
           aria-label="Zapytaj ducha Wyrocznika"
           onClick={() => open()}
         >
-          <Ghost />
+          <Ghost isThinking={explanation !== null && !explanation.isDone} />
         </button>
       </div>
     );

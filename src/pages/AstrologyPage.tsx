@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { DecanWheel } from '../components/diagrams/DecanWheel';
 import { HoroscopeCalculator } from '../components/HoroscopeCalculator';
+import { MoreHoroscopes } from '../components/horoscopes/MoreHoroscopes';
 import { KnowledgeArticle } from '../components/KnowledgeArticle';
 import { SkyToday } from '../components/SkyToday';
 import { Tabs } from '../components/Tabs';
@@ -23,6 +24,7 @@ import { getDecan, getSignCard } from '../utils/astrology';
 
 const ASTROLOGY_TABS = [
   { id: 'horoskop' as const, label: 'Horoskop' },
+  { id: 'horoskopy' as const, label: 'Dzień i relacje' },
   { id: 'niebo' as const, label: 'Niebo dziś' },
   { id: 'kolo' as const, label: 'Koło roku' },
   { id: 'znaki' as const, label: 'Znaki' },
@@ -37,6 +39,8 @@ type AstrologyTab = (typeof ASTROLOGY_TABS)[number]['id'];
 const LEADS: Record<AstrologyTab, string> = {
   horoskop:
     'Podaj datę, godzinę i miejsce urodzenia, a zobaczysz koło horoskopu, jego opis i odpowiadające mu karty.',
+  horoskopy:
+    'Co mówi niebo na dziś, jakie okresy trwają, jak spotykają się dwa horoskopy i gdzie leżą punkty osobiste.',
   niebo: 'Gdzie są dziś planety, w jakiej fazie jest Księżyc i która karta patronuje tej dekadzie.',
   kolo: 'Rok podzielony na trzydzieści sześć dekad, a każda ma swoją kartę. Obróć koło albo wybierz dzień.',
   znaki: 'Dwanaście sposobów działania. Znak mówi, jak planeta się wyraża.',
@@ -87,6 +91,7 @@ export function AstrologyPage() {
 
       <div id="astrologia-panel" role="tabpanel" aria-labelledby={`astrologia-tab-${activeTab}`}>
         {activeTab === 'horoskop' && <HoroscopeCalculator />}
+        {activeTab === 'horoskopy' && <MoreHoroscopes />}
         {activeTab === 'niebo' && <SkyToday />}
         {activeTab === 'kolo' && <DecanWheel />}
         {activeTab === 'znaki' && <SignIndex />}

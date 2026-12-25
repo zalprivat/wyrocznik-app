@@ -182,6 +182,8 @@ export function useAiChat({
     continueFrom: (other: ChatTurn[]) => {
       if (other.length > 0 && (turns.length === 0 || isOutdated)) setChat({ key, turns: other });
     },
+    /** Dopisuje na końcu odpowiedź, która powstała poza rozmową. */
+    add: (more: ChatTurn[]) => setChat({ key, turns: [...(isOutdated ? [] : turns), ...more] }),
     clear: () => {
       setChat(undefined);
       setError(null);

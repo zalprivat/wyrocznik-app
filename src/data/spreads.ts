@@ -765,7 +765,7 @@ const CLASSIC_SPREADS: Array<Omit<TarotSpread, 'source'>> = [
     ],
     slots: [
       { position: 1, label: 'Punkt wyjścia (środek)', meaning: 'Serce zmiany — impuls, od którego rozpoczęła się obecna spirala doświadczeń.', question: 'Od czego naprawdę zaczął się ten ruch?', focus: 'past', x: 50, y: 50 },
-      { position: 2, label: 'Pierwsza reakcja', meaning: 'Twoje początkowe nastawienie i pierwsza odpowiedź na zmianę.', question: 'Jak zareagowałam/zareagowałem na impuls?', focus: 'present', x: 64, y: 46 },
+      { position: 2, label: 'Pierwsza reakcja', meaning: 'Twoje początkowe nastawienie i pierwsza odpowiedź na zmianę.', question: 'Jaka była moja reakcja na impuls?', focus: 'present', x: 64, y: 46 },
       { position: 3, label: 'Powracający wzorzec', meaning: 'Schemat, który powtarza się z przeszłości i prosi o świadome domknięcie.', question: 'Jaki dawny krąg chce się wreszcie zakończyć?', focus: 'warning', x: 64, y: 64 },
       { position: 4, label: 'Lekcja do przyjęcia', meaning: 'Kluczowe zrozumienie niezbędne, by przestać krążyć w miejscu.', question: 'Czego uczy mnie ten etap?', focus: 'spiritual', x: 38, y: 68 },
       { position: 5, label: 'Oczyszczenie i puszczenie', meaning: 'To, z czym warto się pożegnać, by odzyskać lekkość.', question: 'Co powinnam/powinienem puścić?', focus: 'advice', x: 30, y: 40 },

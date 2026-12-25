@@ -2,7 +2,7 @@
 
 const INLINE = new Set(['SPAN', 'A', 'STRONG', 'EM', 'B', 'I', 'SMALL', 'SUP', 'ABBR', 'MARK', 'TSPAN']);
 /** Pola formularzy i własne notatki nie trafiają do AI. */
-const PRIVATE = 'script, style, input, textarea, select, .saved-note, [aria-hidden="true"]';
+const PRIVATE = 'script, style, input, textarea, select, .saved-note, [data-private], [aria-hidden="true"]';
 const SCREEN_LIMIT = 7000;
 const REST_LIMIT = 9000;
 

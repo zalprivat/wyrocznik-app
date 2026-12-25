@@ -55,7 +55,7 @@ export const JOURNEY: JourneyStation[] = [
       'Na początku jest człowiek bezbronny. Żywioły odbierają mu jaskinię, jedyne znane schronienie, i nie dostaje niczego w zamian. Mógłby zostać na ziemi i czekać na koniec, ale coś w nim każe wstać. Nie wie jeszcze, że to intuicja. Rusza bez mapy i zbiera do sakwy wszystko, czego doświadcza, także to, czego nie rozumie. Upór, z jakim pyta świat o zasady, zmieni go wkrótce w Maga.',
     lesson: 'Utrata starego schronienia bywa jedynym sposobem, by zacząć się uczyć.',
     trap: 'Wieczne zaczynanie. Kto nie wyciąga wniosków z przygód, zbiera tylko ciężar.',
-    question: 'Co straciłem i co ta strata każe mi wreszcie zobaczyć?',
+    question: 'Co odeszło i co ta strata każe mi wreszcie zobaczyć?',
     message:
       'Możesz dziś zacząć w dowolnym kierunku. Nieznane rzadko okazuje się tak groźne jak to, czym dręczysz się od dawna, więc idź lekko i nie traktuj siebie zbyt poważnie.',
     otherNames: 'Błazen, Bezmyślny, Duch Eteru', astrology: 'Merkury i Bliźnięta', kabbalah: 'życie materialne',
@@ -121,7 +121,7 @@ export const JOURNEY: JourneyStation[] = [
       'Arcykapłan nadaje wspólnocie wspólny język świętości. Porządkuje obrzędy, uczy i spisuje, co wolno, a czego nie. Z czasem jego instytucja usuwa z drogi Maga i Kapłankę, bo ich wiedza nie potrzebuje pośrednika. Można jednak zakazać ksiąg i spotkań, ale nie da się zamknąć duszy, która szuka sama.',
     lesson: 'Tradycja jest drabiną, a nie sufitem.',
     trap: 'Przekonanie o własnej nieomylności i cenzura cudzych poszukiwań.',
-    question: 'Które z moich przekonań przyjąłem, nigdy ich nie sprawdzając?',
+    question: 'Których z moich przekonań nigdy nie udało mi się sprawdzić?',
     message:
       'Zobacz, z kim na karcie się utożsamiasz. Jeśli z uczniem, poszukaj nauczyciela i nie wstydź się prosić o pomoc. Jeśli z mistrzem, sprawdź, czy nie przemawia próżność.',
     otherNames: 'Papież, Hierofant, Mag Wieczności', astrology: 'Koziorożec i Saturn', kabbalah: 'pragnienie spokoju',
@@ -160,7 +160,7 @@ export const JOURNEY: JourneyStation[] = [
       'Zwycięzca musi rozliczyć drogę. Spotyka dwie postacie podobne z nazwy: Prawo, które ustalili rządzący, i Sprawiedliwość, która siedzi z zawiązanymi oczami i nie zna wyjątków. Pierwsze można obejść, przed drugą stoi się samemu. Wędrowiec po raz pierwszy ocenia nie wynik, lecz własne postępowanie.',
     lesson: 'Uczciwość wobec siebie jest warunkiem każdej innej uczciwości.',
     trap: 'Zasłanianie się przepisem albo surowość pozbawiona zrozumienia.',
-    question: 'Jaki wyrok wydałbym we własnej sprawie, nie wiedząc, że jest moja?',
+    question: 'Jaki wyrok zapadłby w mojej sprawie, gdyby dotyczyła kogoś obcego?',
     message:
       'Prawda mogła zabrać ci złudzenia, lecz to nie powód do rezygnacji. Zanim wprowadzisz zmiany, spłać stare długi, żeby nie szły za tobą.',
     otherNames: 'Prawodawstwo, Władczyni Równowagi', astrology: 'Waga i Koziorożec, Wenus i Saturn', kabbalah: 'sprawiedliwość',
@@ -212,7 +212,7 @@ export const JOURNEY: JourneyStation[] = [
       'Aby pójść dalej, trzeba się zatrzymać. Wędrowiec wisi głową w dół i widzi, że to, co uważał za szczyt, bywa dnem, a strata okazuje się miejscem na coś nowego. Modlitwa i cisza są tu metodą, nie ozdobą. Kokon jest jednak potrzebny tylko przez pewien czas, bo motyl, który w nim zostaje, nigdy nie poleci.',
     lesson: 'Czasem trzeba przestać działać, by zmienić sposób widzenia.',
     trap: 'Pozostanie w zawieszeniu, bo jest bezpieczne.',
-    question: 'Co zobaczyłbym, gdybym przyjął, że jest dokładnie odwrotnie?',
+    question: 'Co widać, gdy założę, że jest dokładnie odwrotnie?',
     message:
       'Jeśli świat stanął na głowie, spróbuj spojrzeć na niego z tej samej strony. Zachowaj spokój i gotowość do drogi, nie zamykaj się w przeżyciach i rusz, gdy przyjdzie czas.',
     otherNames: 'Powieszony, Duch Wszechmocnych Wód', astrology: 'Ryby i Neptun', kabbalah: 'doświadczenie',
@@ -266,7 +266,7 @@ export const JOURNEY: JourneyStation[] = [
     trap: 'Pozostanie w zachwycie albo odbudowa dokładnie tego samego.',
     question: 'Na jakim założeniu stoi to, co się teraz chwieje?',
     message:
-      'Spójrz na siebie odważnie, bez upiększeń. Nie odbudowuj ruiny. Przeżyj żal, a kiedy osłabnie, weź choćby stare narzędzia i zacznij stawiać coś nowego. Nie jesteś w tym sam.',
+      'Spójrz na siebie odważnie, bez upiększeń. Nie odbudowuj ruiny. Przeżyj żal, a kiedy osłabnie, weź choćby stare narzędzia i zacznij stawiać coś nowego. Nie musisz robić tego w pojedynkę.',
     otherNames: 'Wieża Boga, Przytułek', astrology: 'Ryby i Neptun', kabbalah: 'bojaźń Boża',
     figure: 'Fridtjof Nansen', places: 'szczyty, wieżowce, ruiny',
     personUpright: 'osoba w trakcie głębokiego rozwoju, zdolna do poświęceń', personReversed: 'ktoś po załamaniu, zamknięty na innych',
@@ -331,7 +331,7 @@ export const JOURNEY: JourneyStation[] = [
     trap: 'Uznanie się za skończonego i użycie wpływu w złej sprawie.',
     question: 'Komu lub czemu wciąż odmawiam miejsca w swoim świecie?',
     message:
-      'Masz swoje miejsce i robisz to, co powinieneś. Przyjmij świat bez złudzeń i podziałów, a radość z bycia w drodze podaj dalej.',
+      'Masz swoje miejsce i robisz to, co do ciebie należy. Przyjmij świat bez złudzeń i podziałów, a radość z bycia w drodze podaj dalej.',
     otherNames: 'Korona Magów, Wielki Pośród Nocy Czasu', astrology: 'Wodnik i Uran', kabbalah: 'prawda',
     figure: 'Jezus z Nazaretu', places: 'zagranica, przestrzeń kosmiczna',
     personUpright: 'człowiek spełniony, który przekroczył własne ograniczenia', personReversed: 'silna osobowość, która prowadzi innych na manowce',

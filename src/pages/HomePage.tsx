@@ -5,6 +5,7 @@ import { searchCards } from '../utils/search';
 import { searchSymbols } from '../utils/symbolLinks';
 import { CardGridItem } from '../components/CardGridItem';
 import { CardSpiral } from '../components/CardSpiral';
+import { DailyTip } from '../components/DailyTip';
 import { Logo } from '../components/Logo';
 import { SymbolList } from '../components/SymbolList';
 import { SUIT_TABS } from '../utils/cardLabels';
@@ -117,6 +118,7 @@ export function HomePage() {
               </button>
             )}
           </div>
+          {!hasQuery && <DailyTip />}
         </div>
 
         {!hasQuery && (
