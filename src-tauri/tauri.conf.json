@@ -50,7 +50,7 @@
   },
   "plugins": {
     "updater": {
-      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDc0OTkyRTgxOUJENEJBNzMKUldSenV0U2JnUzZaZEcvWFlsYUU1WXJyVTFxTVVCeGFTMGt6VWxGR2hyZ2hXTnJCbHRGaURvVksK",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEQwMTIwNzk1MEQ3MzY2NzQKUldSMFpuTU5sUWNTMEYxTy9Sc1B3WS9WbXBaV25nbUxJVlV5SFlRTmtHU3MxeTBCeUI4Ni9JQ04K",
       "endpoints": [
         "https://github.com/zalprivat/wyrocznik-app/releases/latest/download/latest.json"
       ]
