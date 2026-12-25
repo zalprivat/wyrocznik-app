@@ -1,9 +1,10 @@
 import { useEffect, useId, useState, type ReactNode } from 'react';
 import type { AiChat, AiQuestion } from '../ai/chat';
-import { aiName, isAutoSummary, setAutoSummary } from '../ai/client';
+import { aiName } from '../ai/client';
 import { ALL_CARDS } from '../data';
 import type { TarotCard } from '../types/tarot';
-import { AiProblem, AiSetup, AiText, describePending, plainText, SubstituteNote } from './AiPanel';
+import { AiProblem, AiText, ConnectButton, describePending, plainText, SubstituteNote } from './AiPanel';
+import { useSetting } from '../utils/settings';
 import { CardLink } from './CardLink';
 
 interface AiSummaryProps {
@@ -34,7 +35,7 @@ export function AiSummary(props: AiSummaryProps) {
   const { status, turns, pending, error, isReady } = ai;
   const saved = turns.at(-1)?.role === 'assistant' ? turns.at(-1)!.text : '';
   const text = pending ? pending.answer : saved;
-  const [auto, setAuto] = useState(isAutoSummary);
+  const auto = useSetting('autoSummary');
   const [talking, setTalking] = useState(false);
   const start = () => void ai.ask(question, true);
 
@@ -49,7 +50,7 @@ export function AiSummary(props: AiSummaryProps) {
   if (status === 'unavailable' || status === 'checking') return null;
 
   return (
-    <section className="ai-band" aria-labelledby={headingId}>
+    <section className={text || pending ? 'ai-band' : 'ai-band is-empty'} aria-labelledby={headingId}>
       <div className="container ai-band-layout">
         <div className="ai-band-head">
           <h2 id={headingId} className="section-title">
@@ -58,9 +59,9 @@ export function AiSummary(props: AiSummaryProps) {
           <p className="note">Podsumowanie AI, {aiName(status)}</p>
         </div>
         <div className="ai-band-body" aria-busy={pending !== null}>
-          {!text && !pending && <p className="lead">{props.invitation}</p>}
+          {!text && !pending && <p>{props.invitation}</p>}
           {status === 'setup' ? (
-            <Connect />
+            <ConnectButton />
           ) : (
             <>
               {text && <SummaryText text={text} {...props} />}
@@ -93,19 +94,6 @@ export function AiSummary(props: AiSummaryProps) {
                   }}
                 />
               )}
-              {!pending && props.canStartItself !== undefined && (
-                <label className="ai-auto">
-                  <input
-                    type="checkbox"
-                    checked={auto}
-                    onChange={(e) => {
-                      setAuto(e.target.checked);
-                      setAutoSummary(e.target.checked);
-                    }}
-                  />
-                  Twórz podsumowanie od razu po odkryciu wszystkich kart
-                </label>
-              )}
             </>
           )}
           {talking && props.conversation && status !== 'setup' ? (
@@ -130,7 +118,7 @@ function SummaryActions({
   if (!text) {
     return (
       <div className="ai-status">
-        <button type="button" className="btn" onClick={onStart}>
+        <button type="button" className="btn is-primary" onClick={onStart}>
           Utwórz podsumowanie
         </button>
         <button type="button" className="text-btn" onClick={onFollowUp}>
@@ -161,18 +149,6 @@ function SummaryActions({
           {notedText === text ? 'Dopisano do notatki' : 'Dopisz do notatki'}
         </button>
       )}
-    </div>
-  );
-}
-
-function Connect() {
-  const [open, setOpen] = useState(false);
-  if (open) return <AiSetup />;
-  return (
-    <div className="ai-status">
-      <button type="button" className="btn" onClick={() => setOpen(true)}>
-        Połącz z Gemini
-      </button>
     </div>
   );
 }

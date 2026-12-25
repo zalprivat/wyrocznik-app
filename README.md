@@ -20,9 +20,9 @@ W zakładce [Releases](https://github.com/zalprivat/wyrocznik-app/releases/lates
 
 ### Odczyty z AI
 
-W prawym dolnym rogu czeka duch Wyrocznika: rozmowa z AI, która widzi treść otwartej strony i ją objaśnia. Do modelu trafiają pytania i tekst strony, bez notatek i pól formularzy poza pytaniem do kart.
+W prawym dolnym rogu czeka duch Wyrocznika: rozmowa z AI, która widzi treść otwartej strony i ją objaśnia. Do modelu trafiają pytania i tekst strony, bez notatek i pól formularzy poza pytaniem do kart. Ducha i jego zaczepki można wyłączyć w ustawieniach.
 
-AI jest dodatkiem: bez niego aplikacja działa w całości. Odpowiada Gemini. W wyróżnionej sekcji pod rozkładem, horoskopem lub kartą wybierz „Połącz z Gemini” i wklej własny klucz z https://aistudio.google.com/apikey. Klucz zostaje w pamięci urządzenia, a pytania i karty trafiają wprost do Google. Strona otwarta w claude.ai nie może łączyć się z innymi serwerami, więc używa tam konta Claude i nie potrzebuje klucza.
+AI jest dodatkiem: bez niego aplikacja działa w całości. Odpowiada Gemini. Otwórz ustawienia (ikona suwaków w nagłówku) i wklej własny klucz z https://aistudio.google.com/apikey. Klucz zostaje w pamięci urządzenia, a pytania i karty trafiają wprost do Google. Strona otwarta w claude.ai nie może łączyć się z innymi serwerami, więc używa tam konta Claude i nie potrzebuje klucza.
 
 ### Na iPhonie
 

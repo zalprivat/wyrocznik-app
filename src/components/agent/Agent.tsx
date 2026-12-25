@@ -1,19 +1,13 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { AGENT_RULES, agentContext } from '../../ai/agent';
 import { useAiChat, type AiQuestion } from '../../ai/chat';
-import { aiName } from '../../ai/client';
 import { screenTitle } from '../../ai/screen';
 import { topicFor } from '../../data/agent';
-import {
-  AiProblem,
-  AiSettings,
-  AiSetup,
-  AiText,
-  describePending,
-  SubstituteNote,
-} from '../AiPanel';
-import { IconField } from '../IconField';
+import { openSettings, useSetting } from '../../utils/settings';
+import { AiProblem, AiText, ConnectButton, describePending, SubstituteNote } from '../AiPanel';
+import { AskField } from '../AskField';
+import { CloseIcon, RestartIcon, SettingsIcon } from '../icons';
 import { Ghost } from './Ghost';
 import { useNudges } from './useNudges';
 
@@ -46,8 +40,8 @@ const shorten = (text: string) => (text.length > 60 ? `${text.slice(0, 60).trim(
 /** Duch w rogu ekranu: widzi otwartą stronę i odpowiada na pytania o nią. */
 export function Agent() {
   const { pathname, search } = useLocation();
+  const isShown = useSetting('ghost');
   const [isOpen, setIsOpen] = useState(false);
-  const [hasSettings, setHasSettings] = useState(false);
   /** Pytanie z klikniętego dymka. */
   const [invited, setInvited] = useState('');
   const [title, setTitle] = useState('');
@@ -99,7 +93,7 @@ export function Agent() {
     if (!isOpen) return;
     function onKey(e: KeyboardEvent) {
       if (e.key !== 'Escape' || e.defaultPrevented) return;
-      if (document.querySelector('dialog[open], .full-panel, header [aria-expanded="true"]')) return;
+      if (document.querySelector('dialog[open], .full-panel, header [aria-expanded="true"], .settings-panel')) return;
       setIsOpen(false);
       window.setTimeout(() => opener.current?.focus({ preventScroll: true }));
     }
@@ -120,19 +114,11 @@ export function Agent() {
 
   function ask(question: AiQuestion) {
     isFollowing.current = true;
-    setHasSettings(false);
     setInvited('');
     void ai.ask(question);
   }
 
-  function submit(e: FormEvent) {
-    e.preventDefault();
-    const label = ai.draft.trim();
-    if (!label || pending) return;
-    ai.setDraft('');
-    ask({ label });
-  }
-
+  if (!isShown) return null;
   if (!isOpen) {
     return (
       <div className="agent">
@@ -141,7 +127,7 @@ export function Agent() {
             <button type="button" className="agent-bubble-text" onClick={() => open(nudge.ask)}>
               {nudge.text}
             </button>
-            <button type="button" className="agent-close" aria-label="Zamknij dymek i nie zaczepiaj mnie dziś" onClick={silence}>
+            <button type="button" className="icon-btn" aria-label="Zamknij dymek i nie zaczepiaj mnie dziś" onClick={silence}>
               <CloseIcon />
             </button>
           </div>
@@ -159,6 +145,7 @@ export function Agent() {
     );
   }
 
+  const isTalking = shown.length > 0 || error !== null;
   const topic = topicFor(pathname).questions;
   const asked = new Set(turns.map((turn) => turn.text));
   const questions = [
@@ -182,15 +169,28 @@ export function Agent() {
       aria-label="Rozmowa z duchem Wyrocznika"
       tabIndex={-1}
     >
-      <header className="agent-head">
-        <Ghost isThinking={pending !== null} />
-        <div>
-          <h2 className="serif-title">Duch Wyrocznika</h2>
-          <p className="note">{title ? `Widzę: ${title}` : 'Widzę otwartą stronę'}</p>
+      <header className={isTalking ? 'agent-head' : 'agent-head is-empty'}>
+        {isTalking && (
+          <>
+            <Ghost isThinking={pending !== null} />
+            <p className="note" title={title}>
+              {title && `Widzę: ${title}`}
+            </p>
+          </>
+        )}
+        <div className="agent-tools">
+          {turns.length > 0 && !pending && (
+            <button type="button" className="icon-btn" aria-label="Nowa rozmowa" title="Nowa rozmowa" onClick={ai.clear}>
+              <RestartIcon />
+            </button>
+          )}
+          <button type="button" className="icon-btn" aria-label="Ustawienia" title="Ustawienia" onClick={() => openSettings()}>
+            <SettingsIcon />
+          </button>
+          <button type="button" className="icon-btn" aria-label="Zamknij rozmowę" title="Zamknij" onClick={close}>
+            <CloseIcon />
+          </button>
         </div>
-        <button type="button" className="agent-close" aria-label="Zamknij rozmowę" onClick={close}>
-          <CloseIcon />
-        </button>
       </header>
 
       <div
@@ -205,28 +205,26 @@ export function Agent() {
           }
         }}
       >
-        {status === 'checking' && <p role="status">Sprawdzam połączenie z AI.</p>}
-        {status === 'unavailable' && (
-          <p>W tym podglądzie duch nie mówi. Otwórz stronę po zalogowaniu na konto Claude.</p>
-        )}
-        {status === 'setup' && (
-          <>
+        {!isTalking && (
+          <div className="agent-welcome">
+            <Ghost />
+            <h2 className="serif-title">
+              {status === 'setup' ? 'Podaj mi klucz, a przemówię' : 'Nie duś pytań w duchu'}
+            </h2>
             <p>
-              Żeby przemówić, potrzebuję klucza. Nie do drzwi, przez te przechodzę bez pukania. Do
-              Gemini.
+              {status === 'setup'
+                ? 'Nie do drzwi, przez te przechodzę bez pukania. Do Gemini.'
+                : status === 'unavailable'
+                  ? 'W tym podglądzie milczę. Otwórz stronę po zalogowaniu na konto Claude.'
+                  : status === 'checking'
+                    ? 'Zbieram myśli.'
+                    : `Widzę to, co ty${title ? `: ${title}` : ''}. Zaznacz fragment, a go objaśnię.`}
             </p>
-            <AiSetup />
-          </>
+            {status === 'setup' && <ConnectButton />}
+          </div>
         )}
-        {status === 'key' && hasSettings && <AiSettings />}
-        {isReady && !hasSettings && (
+        {isReady && (
           <>
-            {shown.length === 0 && (
-              <p>
-                Widzę tę samą stronę co ty i mogę ją objaśnić. Zaznacz fragment, wybierz pytanie albo
-                zadaj własne.
-              </p>
-            )}
             {shown.map((turn, i) =>
               turn.role === 'user' ? (
                 <h3 key={i} className="agent-question">
@@ -244,14 +242,7 @@ export function Agent() {
               </div>
             )}
             <div role="status" className="ai-status">
-              {pending && (
-                <>
-                  <p className="note">{describePending(ai)}</p>
-                  <button type="button" className="text-btn" onClick={ai.stop}>
-                    Zatrzymaj
-                  </button>
-                </>
-              )}
+              {pending && <p className="note">{describePending(ai)}</p>}
               {!pending && ai.truncated && (
                 <p className="note">Odpowiedź została ucięta. Poproś o ciąg dalszy.</p>
               )}
@@ -260,11 +251,11 @@ export function Agent() {
             {error && <AiProblem error={error} onRetry={() => ask(error.question)} />}
             {!pending && !error && (
               <ul className="agent-suggestions" aria-label="Gotowe pytania">
-                {questions.slice(0, 4).map((question) => (
+                {questions.slice(0, 3).map((question) => (
                   <li key={question.label}>
                     <button
                       type="button"
-                      className="btn"
+                      className="text-link"
                       onClick={() => {
                         if (question.prompt?.includes(quote)) forget();
                         ask(question);
@@ -281,58 +272,18 @@ export function Agent() {
       </div>
 
       {isReady && (
-        <form className="agent-form" onSubmit={submit}>
-          <label htmlFor="agent-input" className="sr-only">
-            Pytanie do ducha
-          </label>
-          <IconField kind="write">
-            <textarea
-              ref={input}
-              id="agent-input"
-              className="field"
-              rows={2}
-              placeholder="Zapytaj o to, co widzisz"
-              value={ai.draft}
-              onChange={(e) => ai.setDraft(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) submit(e);
-              }}
-            />
-          </IconField>
-          <div className="ai-actions">
-            <button type="submit" className="btn" disabled={pending !== null || !ai.draft.trim()}>
-              Zapytaj
-            </button>
-            {turns.length > 0 && !pending && (
-              <button type="button" className="text-btn" onClick={ai.clear}>
-                Nowa rozmowa
-              </button>
-            )}
-            {status === 'key' && (
-              <button
-                type="button"
-                className="text-btn"
-                aria-expanded={hasSettings}
-                onClick={() => setHasSettings(!hasSettings)}
-              >
-                {hasSettings ? 'Wróć do rozmowy' : 'Ustawienia AI'}
-              </button>
-            )}
-          </div>
-          <p className="note">
-            Do {aiName(status)} trafiają pytania i tekst otwartej strony, także pytanie do kart. Notatki
-            i pozostałe pola zostają na urządzeniu. AI może się mylić.
-          </p>
-        </form>
+        <div className="agent-foot">
+          <AskField
+            ai={ai}
+            id="agent-input"
+            label="Pytanie do ducha"
+            placeholder="Zapytaj o to, co widzisz"
+            onAsk={ask}
+            inputRef={input}
+          />
+          <p className="note">Czytam otwartą stronę, ale nie notatki. Mogę się mylić.</p>
+        </div>
       )}
     </section>
-  );
-}
-
-function CloseIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden="true">
-      <path d="M6.5 6.5l11 11M17.5 6.5l-11 11" />
-    </svg>
   );
 }

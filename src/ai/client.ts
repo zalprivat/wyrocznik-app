@@ -29,9 +29,9 @@ export type AiStatus =
 
 /** Nazwy „latest” wskazują zawsze najnowszą wersję danego modelu. */
 export const AI_MODELS = [
-  { id: 'gemini-flash-latest', label: 'Gemini Flash, szybki' },
-  { id: 'gemini-pro-latest', label: 'Gemini Pro, dokładniejszy i droższy' },
-  { id: 'gemini-flash-lite-latest', label: 'Gemini Flash-Lite, najtańszy' },
+  { id: 'gemini-flash-latest', label: 'Gemini Flash', text: 'Szybki, dobry na co dzień' },
+  { id: 'gemini-pro-latest', label: 'Gemini Pro', text: 'Dokładniejszy i droższy' },
+  { id: 'gemini-flash-lite-latest', label: 'Gemini Flash-Lite', text: 'Najtańszy' },
 ] as const;
 export type AiModel = (typeof AI_MODELS)[number]['id'];
 
@@ -91,18 +91,6 @@ export function chooseModel(next: AiModel) {
     localStorage.setItem(MODEL, next);
   } catch {
     // Bez pamięci przeglądarki wybór działa do zamknięcia strony.
-  }
-}
-
-const AUTO = 'arkana_ai_auto';
-/** Zgoda na podsumowanie bez pytania, gdy wszystkie karty są odkryte. Domyślnie wyłączona. */
-export const isAutoSummary = () => read(AUTO) === '1';
-export function setAutoSummary(on: boolean) {
-  try {
-    if (on) localStorage.setItem(AUTO, '1');
-    else localStorage.removeItem(AUTO);
-  } catch {
-    // Bez pamięci przeglądarki podsumowanie tworzy się tylko przyciskiem.
   }
 }
 
@@ -482,15 +470,15 @@ function describeGeminiError({ status, reason }: GeminiError): string {
     return 'Bezpłatny plan nie działa dla tego klucza lub kraju. Włącz płatności w Google AI Studio.';
   }
   if (status === 403 || status === 404) {
-    return 'Ten klucz nie ma dostępu do wybranego modelu. Zmień model albo klucz w ustawieniach AI.';
+    return 'Ten klucz nie ma dostępu do wybranego modelu. Zmień model albo klucz w ustawieniach.';
   }
   if (status === 429) {
-    return 'Limit zapytań Gemini jest wyczerpany. Odczekaj minutę, a jeśli to nie pomoże, zmień model w ustawieniach AI albo spróbuj jutro.';
+    return 'Limit zapytań Gemini jest wyczerpany. Odczekaj minutę, a jeśli to nie pomoże, zmień model w ustawieniach albo spróbuj jutro.';
   }
   if (status >= 500) {
     return 'Serwery Gemini są teraz przeciążone. To kłopot po stronie Google, a nie Twojego internetu. Spróbuj ponownie za kilka minut.';
   }
-  return 'Gemini odrzucił zapytanie. Spróbuj ująć je inaczej lub zmień model w ustawieniach AI.';
+  return 'Gemini odrzucił zapytanie. Spróbuj ująć je inaczej lub zmień model w ustawieniach.';
 }
 
 export function describeAiError(error: unknown): string {

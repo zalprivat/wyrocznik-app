@@ -16,6 +16,7 @@ import { SpreadsPage } from './pages/SpreadsPage';
 import { SymbolDetailPage } from './pages/SymbolDetailPage';
 import { SymbolsPage } from './pages/SymbolsPage';
 import { CardDetailPage } from './pages/CardDetailPage';
+import { SettingsPanel } from './components/SettingsPanel';
 import { UpdateNotifier } from './components/UpdateNotifier';
 
 function isOpaqueOriginSandbox(): boolean {
@@ -59,6 +60,7 @@ function App() {
       <Footer />
       <UpdateNotifier />
       <Agent />
+      <SettingsPanel />
     </Router>
   );
 }

@@ -82,26 +82,26 @@ export function Ghost({ isThinking = false }: GhostProps) {
       <svg viewBox="0 0 120 130" className="ghost-body">
         <defs>
           <linearGradient id={`${id}core`} x1="0.1" y1="0.15" x2="0.95" y2="0.8">
-            <stop offset="0" stopColor="#c08bff" />
-            <stop offset="0.4" stopColor="#7f3bf2" />
-            <stop offset="1" stopColor="#3b17dc" />
+            <stop offset="0" stopColor="#c3a6ea" />
+            <stop offset="0.4" stopColor="#8c6cbd" />
+            <stop offset="1" stopColor="#523a7c" />
           </linearGradient>
-          <linearGradient id={`${id}sky`} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#56b4ff" />
-            <stop offset="1" stopColor="#4a5bff" />
+          <linearGradient id={`${id}coral`} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#f08a80" />
+            <stop offset="1" stopColor="#c9628c" />
           </linearGradient>
-          <linearGradient id={`${id}rose`} x1="0" y1="1" x2="1" y2="0">
-            <stop offset="0" stopColor="#f0a6ff" />
-            <stop offset="1" stopColor="#8a3cf5" />
+          <linearGradient id={`${id}peach`} x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stopColor="#f7c9a4" />
+            <stop offset="1" stopColor="#d98aa8" />
           </linearGradient>
           <linearGradient id={`${id}rim`} x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stopColor="#ffffff" stopOpacity="0.1" />
-            <stop offset="0.5" stopColor="#f3dcff" stopOpacity="0.85" />
+            <stop offset="0.5" stopColor="#ffeada" stopOpacity="0.85" />
             <stop offset="1" stopColor="#ffffff" stopOpacity="0" />
           </linearGradient>
         </defs>
-        {veil(1, 7, `url(#${id}sky)`, 'ghost-veil is-sky')}
-        {veil(2, 9, `url(#${id}rose)`, 'ghost-veil is-rose')}
+        {veil(1, 7, `url(#${id}coral)`, 'ghost-veil is-coral')}
+        {veil(2, 9, `url(#${id}peach)`, 'ghost-veil is-peach')}
         {veil(0, 8, `url(#${id}core)`, 'ghost-core')}
         <g fill="none" stroke={`url(#${id}rim)`} strokeLinecap="round">
           <path d="M66 21C84 24 94 41 93 66" strokeWidth="2.5" />

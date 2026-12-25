@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
+import { openSettings } from '../utils/settings';
+import { SettingsIcon } from './icons';
 import { Logo } from './Logo';
 import { MegaMenu, MobileMegaMenu } from './MegaMenu';
 import { ThemeToggle } from './ThemeToggle';
@@ -44,6 +46,15 @@ export function Header() {
         <MegaMenu />
 
         <div className="header-actions">
+          <button
+            type="button"
+            className="icon-btn"
+            aria-label="Ustawienia"
+            title="Ustawienia"
+            onClick={() => openSettings()}
+          >
+            <SettingsIcon />
+          </button>
           <ThemeToggle />
           <Link to={CTA_TARGET} className="btn header-cta">
             Postaw tarota

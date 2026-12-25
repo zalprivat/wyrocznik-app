@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ANYWHERE, topicFor, type Nudge } from '../../data/agent';
 import { pickOne } from '../../utils/deviceMemory';
+import { useSetting } from '../../utils/settings';
 
 const QUIET = 'arkana_agent_quiet';
 const FIRST_MS = 7_000;
@@ -23,11 +24,13 @@ function isQuietToday(): boolean {
 const isBusy = (typedAt: number) =>
   document.hidden ||
   Date.now() - typedAt < FIRST_MS ||
-  document.querySelector('dialog[open], .full-panel, .update-toast, header [aria-expanded="true"]') !== null;
+  document.querySelector('dialog[open], .full-panel, .settings-panel, .update-toast, header [aria-expanded="true"]') !== null;
 
 export function useNudges(path: string, isOpen: boolean, wasUsed: boolean) {
   const [nudge, setNudge] = useState<Nudge | null>(null);
-  const [isQuiet, setIsQuiet] = useState(isQuietToday);
+  const isAllowed = useSetting('nudges');
+  const [isMuted, setIsMuted] = useState(isQuietToday);
+  const isQuiet = isMuted || !isAllowed;
   const told = useRef(new Set<string>());
   const isFirst = useRef(true);
   const place = useRef(path);
@@ -77,7 +80,7 @@ export function useNudges(path: string, isOpen: boolean, wasUsed: boolean) {
     nudge: isOpen || isQuiet ? null : nudge,
     /** Zamknięty dymek ucisza zaczepki do końca dnia. */
     silence: () => {
-      setIsQuiet(true);
+      setIsMuted(true);
       try {
         localStorage.setItem(QUIET, today());
       } catch {
