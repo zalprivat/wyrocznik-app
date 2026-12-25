@@ -120,6 +120,49 @@ const wordsOf = (text: string) => normalizePolish(text).split(' ');
 /** Słowa każdego hasła, policzone przy pierwszym szukaniu. */
 let index: Array<{ entry: Entry; title: string[]; text: string[][] }> | null = null;
 
+function getIndex() {
+  index ??= ENTRIES.map((entry) => ({
+    entry,
+    title: wordsOf(entry.title),
+    text: entry.text.map(wordsOf),
+  }));
+  return index;
+}
+
+const has = (words: string[], stem: string) =>
+  words.some((word) => (stem.length < 3 ? word === stem : word.startsWith(stem)));
+
+export const isKnowledgePlace = (to: string) => ENTRIES.some((entry) => entry.to === to);
+
+/** Słowa tak częste, że niczego nie wskazują. */
+const COMMON = new Set(
+  ['karta', 'karty', 'kart', 'tarot', 'tarota', 'wyjasnij', 'znaczy', 'oznacza', 'strona', 'jeden', 'liczba']
+    .map(stemPolish)
+);
+
+/** Całe rozdziały pasujące do pytania zadanego zwykłym zdaniem. */
+export function findKnowledge(question: string, limit: number) {
+  const stems = [...new Set(wordsOf(question).filter((word) => word.length > 3).map(stemPolish))]
+    .filter((stem) => !COMMON.has(stem));
+  return getIndex()
+    .map(({ entry, title, text }) => ({
+      entry,
+      score: stems.reduce(
+        (sum, stem) => sum + (has(title, stem) ? 4 : 0) + (text.some((words) => has(words, stem)) ? 1 : 0),
+        0
+      ),
+    }))
+    .filter(({ score }) => score >= 4)
+    .sort((x, y) => y.score - x.score)
+    .slice(0, limit)
+    .map(({ entry }) => ({
+      to: entry.to,
+      title: entry.title,
+      place: entry.place,
+      text: entry.text.join('\n').slice(0, 1800),
+    }));
+}
+
 const EXCERPT = 170;
 
 function shorten(text: string): string {
@@ -133,15 +176,8 @@ export function searchKnowledge(query: string): KnowledgeHit[] {
     .filter((word) => word.length > 1 || /\d/.test(word))
     .map(stemPolish);
   if (stems.length === 0) return [];
-  index ??= ENTRIES.map((entry) => ({
-    entry,
-    title: wordsOf(entry.title),
-    text: entry.text.map(wordsOf),
-  }));
-  const has = (words: string[], stem: string) =>
-    words.some((word) => (stem.length < 3 ? word === stem : word.startsWith(stem)));
 
-  return index
+  return getIndex()
     .flatMap(({ entry, title, text }) => {
       const inTitle = stems.filter((stem) => has(title, stem)).length;
       const all = text.flat();

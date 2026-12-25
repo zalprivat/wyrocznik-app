@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { HashRouter, MemoryRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { Agent } from './components/agent/Agent';
 import { AstroDetailPage } from './pages/AstroDetailPage';
 import { AstrologyPage } from './pages/AstrologyPage';
 import { CollageBackground } from './components/CollageBackground';
@@ -57,6 +58,7 @@ function App() {
 
       <Footer />
       <UpdateNotifier />
+      <Agent />
     </Router>
   );
 }

@@ -16,7 +16,9 @@ import {
   useAiStatus,
 } from '../ai/client';
 import { ALL_CARDS } from '../data';
+import { MENU } from '../data/menu';
 import { TAROT_SPREADS } from '../data/spreads';
+import { isKnowledgePlace } from '../utils/knowledgeSearch';
 import { IconField } from './IconField';
 
 interface AiPanelProps {
@@ -163,15 +165,7 @@ export function AiPanel({ ai, questions, placeholder, sends, onAddToNote, backUr
         </div>
       </form>
 
-      {status === 'key' && editing && (
-        <div className="ai-setup">
-          <ModelChoice />
-          <ConnectionTest />
-          <button type="button" className="text-btn" onClick={forgetKey}>
-            Usuń klucz z tego urządzenia
-          </button>
-        </div>
-      )}
+      {status === 'key' && editing && <AiSettings />}
       <p className="note">
         {sends} Odpowiedzi tworzy {name}, model AI firmy {name === 'Claude' ? 'Anthropic' : 'Google'}.
         Może się mylić, więc traktuj je jako punkt wyjścia do własnego odczytu.
@@ -263,6 +257,18 @@ function ConnectionTest() {
             : 'Żaden krok nie zakończył się odpowiedzią. Kod obok mówi, co odpowiedział serwer.'}
         </p>
       )}
+    </div>
+  );
+}
+
+export function AiSettings() {
+  return (
+    <div className="ai-setup">
+      <ModelChoice />
+      <ConnectionTest />
+      <button type="button" className="text-btn" onClick={forgetKey}>
+        Usuń klucz z tego urządzenia
+      </button>
     </div>
   );
 }
@@ -363,16 +369,46 @@ export function AiSetup() {
 
 /** Odpowiedź bez znaków formatowania, do zwykłej notatki. */
 export const plainText = (text: string) =>
-  text.replace(/^#+ /gm, '').replace(/(\*{1,2})(\S[^*\n]*)\1/g, '$2');
+  text
+    .replace(/^#+ /gm, '')
+    .replace(/\[([^\]\n]+)\]\([^()\s]+\)/g, '$1')
+   .replace(/(\*{1,2})(\S[^*\n]*)\1/g, '$2');
 
 const LINKS = new Map<string, string>([
   ...ALL_CARDS.map((card) => [card.name.toLowerCase(), `/karta/${card.slug}`] as const),
   ...TAROT_SPREADS.map((s) => [s.name.toLowerCase(), `/rozklady?rozklad=${s.id}`] as const),
 ]);
 
+/** Miejsca, do których AI może odesłać zapisem [nazwa](adres). */
+const PLACES = new Set([
+  '/',
+  ...MENU.flatMap((tab) => [
+    tab.to,
+    ...tab.sections.flatMap((section) => [
+      section.to,
+      ...(section.items ?? []).map((item) => item.to),
+    ]),
+  ]),
+  ...LINKS.values(),
+]);
+const isPlace = (to: string) => PLACES.has(to) || isKnowledgePlace(to);
+
 /** Pogrubienia i kursywa; pogrubiona nazwa karty lub rozkładu staje się odnośnikiem. */
 function inline(text: string, backUrl?: string): ReactNode[] {
-  return text.split(/(\*\*[^*]+\*\*|\*[^*\s][^*]*\*)/).map((part, i) => {
+  return text.split(/(\[[^\]\n]+\]\([^()\s]+\)|\*\*[^*]+\*\*|\*[^*\s][^*]*\*)/).map((part, i) => {
+    const link = /^\[(.+)\]\((.+)\)$/.exec(part);
+    if (link) {
+      const label = link[1].replace(/\*/g, '');
+      const to = link[2].replace(/^#/, '');
+      // Adres spoza aplikacji zostaje zwykłym tekstem.
+      return isPlace(to) ? (
+        <Link key={i} to={to} state={{ fromMenu: true }} className="ai-link">
+          {label}
+        </Link>
+      ) : (
+        label
+      );
+    }
     if (part.startsWith('**') && part.length > 4) {
       const label = part.slice(2, -2);
       const to = LINKS.get(label.replace(/\s*\((odwrócona|prosta)\)$/, '').toLowerCase());

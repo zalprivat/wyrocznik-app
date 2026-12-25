@@ -387,6 +387,7 @@ export function SpreadTable({ spread: baseSpread, reading }: SpreadTableProps) {
               <IconField kind="write">
                 <input
                   id="spread-intention-input"
+                  data-agent=""
                   type="text"
                   className="field"
                   placeholder="Wpisz pytanie (opcjonalnie)"

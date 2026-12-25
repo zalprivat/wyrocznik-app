@@ -3838,7 +3838,7 @@ select.field {
 .update-toast {
   position: fixed;
   right: 24px;
-  bottom: 24px;
+  bottom: 128px;
   z-index: 30;
   display: flex;
   flex-direction: column;
@@ -4864,7 +4864,7 @@ select.field {
 
 /* Na barwnym pasku przyciski i pola potrzebują jaśniejszego tła niż sam pasek. */
 :is(.wash-strip, .ai-band) :is(.ai-panel, .ai-setup, .ai-band-body) :is(.btn, .field) {
-  background: var(--bg-canvas);
+  background-color: var(--bg-canvas);
 }
 
 .ai-turns {
@@ -4912,6 +4912,361 @@ select.field {
 
 .ai-link:hover {
   color: var(--accent-hover);
+}
+
+/* ---------- Duch Wyrocznika ----------
+   Jedyne miejsce ze światłem i przejściami barw; reszta aplikacji pozostaje płaska. */
+
+.agent,
+.agent-panel {
+  /* Duch świeci na nocnym tle w obu motywach. */
+  --bg-canvas: #160c3a;
+  --bg-wash-soft: #21134f;
+  --bg-wash-lavender: #2b1a63;
+  --text-primary: #f4f0ff;
+  --text-secondary: #c3b8e6;
+  --text-muted: #b3a7da;
+  --accent-primary: #c9b2ff;
+  --accent-hover: #e3d6ff;
+  --accent-glyph: #7a62c4;
+  --divider-subtle: #34236f;
+  color-scheme: dark;
+  color: var(--text-primary);
+}
+
+.agent {
+  position: fixed;
+  right: calc(20px + env(safe-area-inset-right));
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  z-index: 15;
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.agent > * {
+  pointer-events: auto;
+}
+
+.agent-opener {
+  flex: none;
+  width: 84px;
+  height: 91px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: 40px;
+}
+
+.agent-opener:focus-visible {
+  outline: 2px solid #7b5ea7;
+  outline-offset: 4px;
+}
+
+.ghost {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 120 / 130;
+  pointer-events: none;
+}
+
+.ghost > * {
+  position: absolute;
+}
+
+.ghost-halo {
+  inset: -32%;
+  border-radius: 50%;
+  background: conic-gradient(#7c3cff, #46a4ff, #6a2cf0, #e07bff, #4320e6, #7c3cff);
+  -webkit-mask: radial-gradient(closest-side, #000 25%, rgb(0 0 0 / 0.42) 58%, transparent);
+  mask: radial-gradient(closest-side, #000 25%, rgb(0 0 0 / 0.42) 58%, transparent);
+  opacity: 0.55;
+  animation: ghost-turn 16s linear infinite;
+}
+
+.ghost-halo.is-second {
+  inset: -14%;
+  background: conic-gradient(#b67bff, #5b2bff, #58c0ff, #b67bff);
+  opacity: 0.5;
+  animation: ghost-turn 11s linear infinite reverse, ghost-pulse 4.5s ease-in-out infinite;
+}
+
+.ghost-orbits {
+  inset: -16%;
+  width: 132%;
+  stroke: #9a7cf0;
+  stroke-width: 0.6;
+  opacity: 0.55;
+  animation: ghost-turn 24s linear infinite reverse;
+}
+
+.ghost-body {
+  inset: 0;
+  width: 100%;
+  overflow: visible;
+  animation: ghost-float 5s ease-in-out infinite;
+}
+
+.ghost-veil {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.ghost-veil.is-sky {
+  opacity: 0.6;
+  transform: rotate(-7deg) translate(-4px, 1px) scale(1.05);
+}
+
+.ghost-veil.is-rose {
+  opacity: 0.5;
+  transform: rotate(6deg) translate(3px, -1px) scale(1.06);
+}
+
+.ghost-gaze {
+  transform: translate(var(--look-x, 0), var(--look-y, 0));
+  transition: transform 180ms ease-out;
+}
+
+.ghost-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ghost-blink 6.5s infinite;
+}
+
+.agent-opener:hover .ghost-halo {
+  opacity: 0.8;
+}
+
+.ghost.is-thinking .ghost-halo {
+  animation-duration: 3s;
+}
+
+.ghost.is-thinking .ghost-gaze {
+  transform: translate(3px, -7px);
+}
+
+@keyframes ghost-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes ghost-pulse {
+  50% {
+    opacity: 0.75;
+  }
+}
+
+@keyframes ghost-float {
+  50% {
+    transform: translateY(-5%) rotate(2deg);
+  }
+}
+
+@keyframes ghost-blink {
+  0%,
+  92%,
+  100% {
+    transform: none;
+  }
+
+  96% {
+    transform: scaleY(0.1);
+  }
+}
+
+.agent-bubble {
+  display: flex;
+  align-items: flex-start;
+  max-width: min(272px, calc(100vw - 140px));
+  margin-bottom: 44px;
+  border-radius: 14px 14px 2px 14px;
+  background: var(--bg-wash-soft);
+  animation: agent-in 180ms ease;
+}
+
+.agent-bubble-text {
+  flex: 1;
+  padding: 14px 0 14px 16px;
+  border: 0;
+  background: none;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  text-align: left;
+  text-wrap: pretty;
+  cursor: pointer;
+}
+
+.agent-close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color var(--ease);
+}
+
+.agent-close:hover {
+  color: var(--text-primary);
+}
+
+.agent-close svg {
+  width: 20px;
+}
+
+.agent-bubble .agent-close svg {
+  width: 16px;
+}
+
+@keyframes agent-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.agent-panel {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 35;
+  display: flex;
+  flex-direction: column;
+  width: 420px;
+  height: min(680px, calc(100dvh - var(--header-height) - 40px));
+  overflow: hidden;
+  border-radius: 16px;
+  outline: none;
+  background: var(--bg-canvas);
+  animation: agent-in 180ms ease;
+}
+
+.agent-head {
+  display: grid;
+  flex: none;
+  grid-template-columns: 60px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+  padding: 20px 12px 20px 28px;
+}
+
+.agent-head .note {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+
+.agent-log {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 20px;
+  min-height: 0;
+  padding: 8px 24px 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.agent-log > * {
+  flex: none;
+}
+
+.agent-log :is(.btn, .field) {
+  background-color: var(--bg-wash-lavender);
+}
+
+.agent-question {
+  align-self: flex-end;
+  max-width: 88%;
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 14px 14px 2px 14px;
+  background: var(--bg-wash-lavender);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.agent-suggestions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.agent-suggestions .btn {
+  text-align: left;
+}
+
+.agent-form {
+  flex: none;
+  padding: 16px 24px calc(16px + env(safe-area-inset-bottom));
+  background: var(--bg-wash-soft);
+}
+
+.agent-form .field {
+  background-color: var(--bg-wash-lavender);
+}
+
+.agent-form .btn {
+  background: var(--accent-primary);
+  color: var(--bg-canvas);
+}
+
+.agent-form .btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.agent-form .note {
+  margin-top: 8px;
+  font-size: 0.75rem;
+}
+
+/* Na węższym ekranie duch stałby na wersji i aktualizacjach w stopce. */
+@media (max-width: 1279px) {
+  .site-footer {
+    padding-bottom: 112px;
+  }
+}
+
+@media (max-width: 767px) {
+  .agent {
+    right: calc(12px + env(safe-area-inset-right));
+    bottom: calc(14px + env(safe-area-inset-bottom));
+    gap: 8px;
+  }
+
+  .agent-opener {
+    width: 64px;
+    height: 69px;
+  }
+
+  .agent-bubble {
+    margin-bottom: 36px;
+  }
+
+  .agent-panel {
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: auto;
+    height: min(86dvh, 760px);
+    border-radius: 16px 16px 0 0;
+  }
 }
 
 .spread-advisor {

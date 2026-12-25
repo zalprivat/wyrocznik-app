@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { searchKnowledge } from '../../utils/knowledgeSearch';
+import { useUrlQuery } from '../../utils/urlQuery';
 import { IconField } from '../IconField';
 
 const PAGE = 8;
@@ -9,11 +10,11 @@ const EXAMPLES = ['cień', 'odwrócone', 'żywioły', 'retrogradacja', 'jedenaś
 /** Jedno pole dla rozdziałów, liczb, astrologii, symboli i słownika. */
 export function KnowledgeSearch() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const query = searchParams.get('szukaj') ?? '';
+  const [query, search] = useUrlQuery(searchParams.get('szukaj') ?? '', write);
   const [limit, setLimit] = useState(PAGE);
   const hits = useMemo(() => searchKnowledge(query), [query]);
 
-  function search(value: string) {
+  function write(value: string) {
     const next = new URLSearchParams(searchParams);
     if (value) next.set('szukaj', value);
     else next.delete('szukaj');

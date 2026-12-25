@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { SymbolMap } from '../components/diagrams/SymbolMap';
 import { SymbolList } from '../components/SymbolList';
@@ -6,6 +6,7 @@ import { Tabs } from '../components/Tabs';
 import { getCardBySlug } from '../data';
 import { SYMBOL_CATEGORIES, TAROT_SYMBOLS } from '../data/symbols';
 import { searchSymbols } from '../utils/symbolLinks';
+import { useUrlQuery } from '../utils/urlQuery';
 import { IconField } from '../components/IconField';
 
 const SYMBOL_TABS = [
@@ -19,11 +20,9 @@ export function SymbolsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const requested = searchParams.get('kategoria');
   const activeTab: SymbolTab = SYMBOL_TABS.find((tab) => tab.id === requested)?.id ?? 'wszystkie';
-  const requestedQuery = searchParams.get('szukaj') ?? '';
-  const [query, setQuery] = useState(requestedQuery);
-
-  // Odnośnik z menu zmienia adres bez udziału pola, więc pole musi za nim nadążyć.
-  useEffect(() => setQuery(requestedQuery), [requestedQuery]);
+  const [query, setQuery] = useUrlQuery(searchParams.get('szukaj') ?? '', (value) =>
+    setParam('szukaj', value)
+  );
 
   useEffect(() => {
     document.title = 'Symbole | Wyrocznik';
@@ -82,10 +81,7 @@ export function SymbolsPage() {
               placeholder="Szukaj, np. wąż, Hermes, nadzieja"
               autoComplete="off"
               value={query}
-              onChange={(e) => {
-                setQuery(e.target.value);
-                setParam('szukaj', e.target.value);
-              }}
+              onChange={(e) => setQuery(e.target.value)}
             />
           </IconField>
         </div>
