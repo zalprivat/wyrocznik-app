@@ -1,0 +1,1 @@
+# wyrocznik-app
