@@ -1,11 +1,11 @@
-Pierwsza pełna wersja Wyrocznika.
+Nowe ilustracje całej talii.
 
-- 78 kart z autorskimi ilustracjami i wyszukiwarką, która rozumie polską odmianę i literówki
-- 32 rozkłady z losowaniem, omówieniem i zapisem odczytów
-- Słownik 133 symboli, numerologia oraz astrologia z kalkulatorem horoskopu
-- Dział Wiedza z planem ćwiczeń na 31 dni
-- Odczyty z AI: cały rozkład, powiązania kart, wzorce w zapisanych odczytach, horoskop i liczby (wymaga własnego klucza API Gemini)
-- Tryb jasny i ciemny
+- 78 kart opracowanych na podstawie rycin Pameli Colman Smith z 1910 roku: czysta kreska, płaskie kolory Wyrocznika i gwieździste niebo
+- Nowy, symetryczny rewers
+- Opisy kart i lista źródeł dopasowane do nowych ilustracji
+- Lepsze kadry kart w siatce liczb
+
+**Aktualizacja z wersji 1.0.0:** w programie na Windows lub macOS wybierz w stopce sprawdzenie aktualizacji. Zapisane odczyty zostają.
 
 **Pliki:** `.exe` dla Windows, `.dmg` dla macOS i `wyrocznik-offline.html`, który otwiera się w przeglądarce bez internetu.
 
