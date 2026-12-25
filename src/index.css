@@ -5022,6 +5022,18 @@ select.field {
   gap: 20px;
 }
 
+.settings-birth .horoscope-form {
+  margin-block: 0;
+}
+
+.settings-birth > .text-btn {
+  align-self: flex-start;
+}
+
+.settings-panel .settings-group {
+  scroll-margin-top: 24px;
+}
+
 .settings-form > .btn {
   align-self: flex-start;
 }

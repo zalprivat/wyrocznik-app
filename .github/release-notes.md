@@ -3,6 +3,7 @@ Duch Wyrocznika, naprawione połączenie z Gemini i większa, uporządkowana wie
 - Duch w prawym dolnym rogu: rozmowa z AI, która widzi otwartą stronę, objaśnia ją i prowadzi po aplikacji
 - AI: gdy wybrany model jest zajęty, aplikacja sama próbuje kolejnych. Przycisk „Sprawdź połączenie” pokazuje dokładną przyczynę błędu
 - Nowy panel ustawień w nagłówku: klucz, model, test połączenia, duch i podsumowania w jednym miejscu
+- Dane do horoskopu zapisane w ustawieniach: wpisane raz, same wypełniają horoskop i numerologię
 - Podsumowania AI w wyróżnionej sekcji przy rozkładach, horoskopie, liczbach, kartach i zapisanych odczytach
 - Wiedza: wspólne wyszukiwanie, cztery ścieżki nauki, spisy rozdziałów i słownik pojęć
 - Ćwiczenia: fiszki, karty łatwe do pomylenia i odczyt na próbę

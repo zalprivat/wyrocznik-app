@@ -6,7 +6,7 @@ import { NUMBERS_SUMMARY } from '../ai/summaries';
 import { getJourneyStation } from '../data/journey';
 import { getNumberEntry } from '../data/numerology';
 import type { TarotCard } from '../types/tarot';
-import { birthMemory, rememberBirth } from '../utils/birthMemory';
+import { rememberBirth, useBirth } from '../utils/birthMemory';
 import {
   formatReduction,
   getBirthNumbers,
@@ -17,13 +17,10 @@ import {
 import { AiPanel } from './AiPanel';
 import { AiSummary } from './AiSummary';
 import { BirthDateFields, type DateFieldValues } from './BirthDateFields';
+import { SavedBirth } from './SavedBirth';
 
 export function BirthNumbers() {
-  const [fields, setFields] = useState<DateFieldValues>(() => ({
-    day: birthMemory.day,
-    month: birthMemory.month,
-    year: birthMemory.year,
-  }));
+  const fields = useBirth();
   const [touched, setTouched] = useState(false);
 
   const date = useMemo<BirthDate | null>(() => {
@@ -41,7 +38,6 @@ export function BirthNumbers() {
   function update(changes: Partial<DateFieldValues>) {
     rememberBirth(changes);
     setTouched(false);
-    setFields((previous) => ({ ...previous, ...changes }));
   }
 
   return (
@@ -58,8 +54,9 @@ export function BirthNumbers() {
         <p className="note" id="birth-note" role="status">
           {showError
             ? 'Takiej daty nie ma w kalendarzu albo jeszcze nie nadeszła. Sprawdź dzień, miesiąc i czterocyfrowy rok.'
-            : 'Obliczenia odbywają się na tym urządzeniu. Data nie jest zapisywana ani nigdzie wysyłana.'}
+            : 'Obliczenia odbywają się na tym urządzeniu. Data nie jest nigdzie wysyłana.'}
         </p>
+        <SavedBirth canSave={date !== null} />
       </div>
       {date && <Results date={date} />}
     </>

@@ -9,6 +9,7 @@ const KEYS = {
   nudges: 'arkana_agent_nudges',
 } as const;
 export type Setting = keyof typeof KEYS;
+export type SettingsSection = 'top' | 'birth';
 
 const DEFAULTS: Record<Setting, boolean> = { autoSummary: false, ghost: true, nudges: true };
 
@@ -27,6 +28,8 @@ const values: Record<Setting, boolean> = {
   nudges: read('nudges'),
 };
 let isOpen = false;
+/** Część panelu, od której zaczyna się po otwarciu. */
+let section: SettingsSection = 'top';
 /** Kody ostatniego nieudanego pytania; panel pokazuje je obok testu połączenia. */
 let problem: string[] = [];
 
@@ -50,9 +53,11 @@ export function changeSetting(name: Setting, on: boolean) {
 }
 
 export const useSettingsOpen = () => useSyncExternalStore(subscribe, () => isOpen);
+export const openedSection = () => section;
 export const useLastProblem = () => useSyncExternalStore(subscribe, () => problem);
 
-export function openSettings(codes: string[] = []) {
+export function openSettings(codes: string[] = [], start: SettingsSection = 'top') {
+  section = start;
   isOpen = true;
   problem = codes;
   notify();

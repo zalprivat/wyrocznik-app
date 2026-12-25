@@ -12,7 +12,7 @@ Polska aplikacja do nauki i czytania tarota. Działa w przeglądarce, jako jeden
 - **Astrologia:** kalkulator horoskopu, niebo na dziś, koło dekad, znaki, planety i domy.
 - **Wiedza:** wspólne wyszukiwanie, cztery ścieżki nauki, ćwiczenia (fiszki, podobne karty, odczyt na próbę), Droga Głupca, Drzewo Życia, Intuicja z planem na 31 dni, praktyka, czytanie kart, etyka, historia i słownik pojęć.
 
-Aplikacja nie ma konta ani serwera. Notatki i odczyty zostają na urządzeniu, a dane urodzenia nie są zapisywane.
+Aplikacja nie ma konta ani serwera. Notatki i odczyty zostają na urządzeniu, tak samo dane do horoskopu, jeśli zapiszesz je w ustawieniach.
 
 ## Pobieranie
 

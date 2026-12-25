@@ -10,19 +10,20 @@ interface BirthDateFieldsProps {
   values: DateFieldValues;
   invalid: boolean;
   describedBy: string;
+  prefix?: string;
   onChange: (changes: Partial<DateFieldValues>) => void;
   onLeave: () => void;
 }
 
 export function BirthDateFields(props: BirthDateFieldsProps) {
-  const { values, invalid, describedBy, onChange, onLeave } = props;
+  const { values, invalid, describedBy, onChange, onLeave, prefix = '' } = props;
   return (
     <div className="birth-fields" role="group" aria-label="Data urodzenia" onBlur={onLeave}>
       {FIELDS.map((field) => (
         <div key={field.id}>
-          <label htmlFor={`birth-${field.id}`}>{field.label}</label>
+          <label htmlFor={`${prefix}birth-${field.id}`}>{field.label}</label>
           <input
-            id={`birth-${field.id}`}
+            id={`${prefix}birth-${field.id}`}
             className="field"
             inputMode="numeric"
             autoComplete="off"

@@ -21,7 +21,7 @@ export function useDialogFocus<T extends HTMLElement>(open: boolean, onClose: ()
       }
       if (e.key !== 'Tab' || !dialogRef.current) return;
       const focusable = dialogRef.current.querySelectorAll<HTMLElement>(
-        'a[href], button:not([disabled]), input, textarea, [tabindex="0"]'
+        'a[href], button:not([disabled]), input, select, textarea, [tabindex="0"]'
       );
       if (focusable.length === 0) return;
       const first = focusable[0];

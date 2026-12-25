@@ -14,14 +14,18 @@ import {
 } from '../ai/client';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 import { useDialogFocus } from '../hooks/useDialogFocus';
+import { calculateHoroscope } from '../utils/birthHoroscope';
+import { EMPTY_BIRTH, forgetBirth, saveBirth, useSavedBirth } from '../utils/birthMemory';
 import {
   changeSetting,
   closeSettings,
+  openedSection,
   useLastProblem,
   useSetting,
   useSettingsOpen,
   type Setting,
 } from '../utils/settings';
+import { BirthForm } from './BirthForm';
 import { CloseIcon } from './icons';
 
 export function SettingsPanel() {
@@ -69,6 +73,8 @@ function Panel() {
           {status === 'key' && <Connection />}
         </section>
 
+        <BirthSettings />
+
         {status !== 'unavailable' && (
           <>
             <section className="settings-group" aria-labelledby="settings-ghost">
@@ -97,7 +103,7 @@ function Panel() {
               <p>
                 Do AI trafiają twoje pytania oraz karty, liczby lub położenia planet, których dotyczą.
                 Duch wysyła też tekst otwartej strony. Notatki, dziennik kart i pola formularzy, poza
-                pytaniem do kart, zostają na urządzeniu.
+                pytaniem do kart, zostają na urządzeniu. Z położeń planet da się odtworzyć datę urodzenia.
               </p>
               {(status === 'key' || status === 'setup') && (
                 <p>
@@ -111,6 +117,51 @@ function Panel() {
         )}
       </section>
     </div>
+  );
+}
+
+/** Zapisują się od razu, tak jak pozostałe ustawienia. */
+function BirthSettings() {
+  const saved = useSavedBirth();
+  const values = saved ?? EMPTY_BIRTH;
+  const { error, result } = calculateHoroscope(values);
+  const group = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (openedSection() !== 'birth') return;
+    const frame = requestAnimationFrame(() => {
+      group.current?.scrollIntoView();
+      group.current?.querySelector<HTMLElement>('input')?.focus({ preventScroll: true });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
+  return (
+    <section ref={group} className="settings-group settings-birth" aria-labelledby="settings-birth">
+      <h3 id="settings-birth" className="serif-title">
+        Dane do horoskopu
+      </h3>
+      <p>Wpisz je raz, a horoskop i numerologia same z nich skorzystają.</p>
+      <BirthForm
+        prefix="saved-"
+        values={values}
+        invalid={Boolean(error)}
+        describedBy="saved-birth-note"
+        onChange={saveBirth}
+      />
+      <p className="note" id="saved-birth-note" role="status">
+        {error ??
+          (result
+            ? 'Zapisane na tym urządzeniu. To komplet danych do horoskopu.'
+            : saved
+              ? 'Zapisane na tym urządzeniu. Do pełnego horoskopu brakuje jeszcze części danych.'
+              : 'Dane zapisują się od razu i zostają na tym urządzeniu.')}
+      </p>
+      {saved && (
+        <button type="button" className="text-btn" onClick={forgetBirth}>
+          Usuń dane urodzenia
+        </button>
+      )}
+    </section>
   );
 }
 
@@ -147,7 +198,12 @@ function KeyForm() {
     details: [],
   });
   const input = useRef<HTMLInputElement>(null);
-  useEffect(() => input.current?.focus(), []);
+  useEffect(() => {
+    if (openedSection() !== 'top') return;
+    // Panel przy otwarciu sam ustawia fokus na przycisku zamykania, więc pole czeka na swoją kolej.
+    const frame = requestAnimationFrame(() => input.current?.focus());
+    return () => cancelAnimationFrame(frame);
+  }, []);
 
   async function submit(e: FormEvent) {
     e.preventDefault();
