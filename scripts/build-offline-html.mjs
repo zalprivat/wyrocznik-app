@@ -69,8 +69,8 @@ function buildSingleFileHtml({ outputPath, maxW, maxH, quality, title }) {
   // Safe escaping for inline <script>
   js = js.replace(/<\/script/gi, '<\\/script');
 
-  const favicon =
-    "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'%3E%3Crect width='32' height='32' rx='8' fill='%23EFEAF7'/%3E%3Cpath d='M16 5L18.9 13.1L27 16L18.9 18.9L16 27L13.1 18.9L5 16L13.1 13.1L16 5Z' fill='%237B5EA7'/%3E%3C/svg%3E";
+  // Ta sama ikona co w wersji przeglądarkowej.
+  const favicon = fs.readFileSync(path.join(DIST_DIR, 'index.html'), 'utf8').match(/data:image\/svg\+xml,[^"]*/)[0];
 
   // Tiny defensive shim ensures HashRouter never throws in sandboxed srcdoc iframes
   const safeShim = `(function(){try{var h=window.history;if(h){var ps=h.pushState,rs=h.replaceState;if(ps)h.pushState=function(){try{return ps.apply(this,arguments)}catch(e){}};if(rs)h.replaceState=function(){try{return rs.apply(this,arguments)}catch(e){}};}}catch(e){}})();`;
