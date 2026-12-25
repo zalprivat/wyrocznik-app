@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAiChat } from '../ai/chat';
 import { numbersContext } from '../ai/contexts';
+import { NUMBERS_SUMMARY } from '../ai/summaries';
 import { getJourneyStation } from '../data/journey';
 import { getNumberEntry } from '../data/numerology';
 import type { TarotCard } from '../types/tarot';
@@ -14,6 +15,7 @@ import {
   type BirthDate,
 } from '../utils/numerology';
 import { AiPanel } from './AiPanel';
+import { AiSummary } from './AiSummary';
 import { BirthDateFields, type DateFieldValues } from './BirthDateFields';
 
 export function BirthNumbers() {
@@ -70,11 +72,41 @@ function Results({ date }: { date: BirthDate }) {
   const yearNumbers = getYearNumbers(date, year);
   const entry = getNumberEntry(numbers.root)!;
   const master = numbers.steps.find((n) => n === 11 || n === 22);
-  const ai = useAiChat({ context: numbersContext(numbers, year, yearNumbers) });
+  const context = numbersContext(numbers, year, yearNumbers);
+  const ai = useAiChat({ context });
+  const summary = useAiChat({ context, thread: 'podsumowanie' });
   const isSingle = numbers.personality.id === numbers.soul.id;
 
   return (
     <>
+      <AiSummary
+        ai={summary}
+        question={NUMBERS_SUMMARY}
+        title="Twoje liczby w skrócie"
+        invitation="Karty osobowości, duszy i roku połączone w jedną krótką opowieść."
+        sends="Do AI trafiają obliczone liczby i karty, bez daty urodzenia."
+        backUrl="/numerologia?dzial=twoje"
+        onFollowUp={() => ai.continueFrom(summary.turns)}
+        conversation={
+          <AiPanel
+            ai={ai}
+            questions={[
+              {
+                label: 'Połącz moje karty',
+                prompt:
+                  'Pokaż, jak karta osobowości, karta duszy i liczba drogi życia łączą się w jedną opowieść: co się wspiera, a co ściera. Podaj przykład z codzienności.',
+              },
+              {
+                label: `Co wnosi rok ${year}?`,
+                prompt: `Odczytaj kartę i liczbę roku ${year} na tle kart urodzenia. Powiedz, na co zwrócić uwagę i co można w tym roku ćwiczyć.`,
+              },
+            ]}
+            placeholder="Na przykład: jak te karty widać w mojej pracy?"
+            sends="Do AI trafiają obliczone liczby i karty, bez daty urodzenia."
+            backUrl="/numerologia?dzial=twoje"
+          />
+        }
+      />
       <section className="container birth-section" aria-labelledby="birth-cards">
         <h2 id="birth-cards" className="section-title">
           Twoje karty
@@ -174,33 +206,6 @@ function Results({ date }: { date: BirthDate }) {
           minionym roku i wybrać ten, który lepiej oddaje twój rytm.
         </p>
       </section>
-
-      {ai.status !== 'unavailable' && (
-        <section className="wash-strip" aria-labelledby="birth-ai">
-          <div className="container">
-            <h2 id="birth-ai" className="section-title">
-              Odczyt z AI
-            </h2>
-            <AiPanel
-              ai={ai}
-              questions={[
-                {
-                  label: 'Połącz moje karty',
-                  prompt:
-                    'Pokaż, jak karta osobowości, karta duszy i liczba drogi życia łączą się w jedną opowieść: co się wspiera, a co ściera. Podaj przykład z codzienności.',
-                },
-                {
-                  label: `Co wnosi rok ${year}?`,
-                  prompt: `Odczytaj kartę i liczbę roku ${year} na tle kart urodzenia. Powiedz, na co zwrócić uwagę i co można w tym roku ćwiczyć.`,
-                },
-              ]}
-              placeholder="Na przykład: jak te karty widać w mojej pracy?"
-              sends="Do AI trafiają obliczone liczby i karty, bez daty urodzenia."
-              backUrl="/numerologia?dzial=twoje"
-            />
-          </div>
-        </section>
-      )}
     </>
   );
 }

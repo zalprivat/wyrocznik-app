@@ -5,6 +5,7 @@ import { HoroscopeCalculator } from '../components/HoroscopeCalculator';
 import { KnowledgeArticle } from '../components/KnowledgeArticle';
 import { SkyToday } from '../components/SkyToday';
 import { Tabs } from '../components/Tabs';
+import { SignPair } from '../components/tools/SignPair';
 import { ASPECT_INFO, ASPECT_NOTES, ASTRO_BASICS, ASTRO_TAROT } from '../data/astrology/articles';
 import {
   PLANET_NAMES,
@@ -93,6 +94,15 @@ export function AstrologyPage() {
         {activeTab === 'domy' && <HouseIndex />}
         {activeTab === 'aspekty' && (
           <div className="container knowledge">
+            <KnowledgeArticle
+              section={{
+                id: 'dwa-znaki',
+                title: 'Porównaj dwa znaki',
+                intro:
+                  'Aspekt bierze się z odległości między znakami. Wskaż dwa na kole albo wybierz je z listy i zobacz, jak ze sobą rozmawiają.',
+              }}
+              tool={<SignPair />}
+            />
             {Object.entries(ASPECT_INFO).map(([id, aspect]) => (
               <section key={aspect.name} className="knowledge-section" aria-label={aspect.name}>
                 <div className="text-block">

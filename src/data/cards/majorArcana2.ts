@@ -106,7 +106,7 @@ export const MAJOR_ARCANA_2: TarotCard[] = [
     generalMeaning: {
       upright: {
         summary:
-          'W pozycji prostej Sprawiedliwość zapowiada moment rozliczenia, przywrócenia równowagi oraz uzyskania odpowiedzi dokładnie odpowiadającej wcześniejszym wyborom. Jest to karta uczciwości, umów, spraw urzędowych i sądowych, ale przede wszystkim etycznej dojrzałości. Jeśli działałeś rzetelnie, przynosi satysfakcję, oczyszczenie z pomówień lub sprawiedliwy werdykt; jeśli coś zostało zaniedbane, wymaga wzięcia pełnej odpowiedzialności.',
+          'W pozycji prostej Sprawiedliwość zapowiada moment rozliczenia, przywrócenia równowagi oraz uzyskania odpowiedzi dokładnie odpowiadającej wcześniejszym wyborom. Jest to karta uczciwości, umów, spraw urzędowych i sądowych, ale przede wszystkim etycznej dojrzałości. Jeśli twoje działania były rzetelne, przynosi satysfakcję, oczyszczenie z pomówień lub sprawiedliwy werdykt; jeśli coś zostało zaniedbane, wymaga wzięcia pełnej odpowiedzialności.',
         lifeSituation:
           'Na planie codziennym karta często pojawia się przy podpisywaniu kontraktów, rozwodach, podziale majątku, egzaminach, decyzjach administracyjnych czy negocjacjach. Może również sygnalizować konieczność przecięcia niejasnej sytuacji stanowczą, uczciwą rozmową. Wszelkie półprawdy przestają działać, ponieważ energia Sprawiedliwości wydobywa fakty na światło dzienne.',
         attitudesAndEnergy:
@@ -651,7 +651,7 @@ export const MAJOR_ARCANA_2: TarotCard[] = [
       },
       workAndCareer: {
         currentPath:
-          'Zapowiada koniec etatu, reorganizację firmy, zamknięcie projektu lub radykalną zmianę specjalizacji. Choć pierwsze chwile bywają stresujące, Śmierć usuwa miejsca pozbawione przyszłości i otwiera przestrzeń dla zawodu znacznie lepiej odpowiadającego temu, kim się stałeś.',
+          'Zapowiada koniec etatu, reorganizację firmy, zamknięcie projektu lub radykalną zmianę specjalizacji. Choć pierwsze chwile bywają stresujące, Śmierć usuwa miejsca pozbawione przyszłości i otwiera przestrzeń dla zawodu znacznie lepiej odpowiadającego temu, kim jesteś teraz.',
         professionsAndRoles:
           'Archetyp ten obejmuje profesje związane z przemianą, końcem i odnową: lekarzy medycyny paliatywnej, chirurgów, terapeutów traumy i żałoby, pracowników branży pogrzebowej, patomorfologów, specjalistów od restrukturyzacji i upadłości, konserwatorów zabytków, ekologów recyklingu oraz archeologów.',
         reversed:
@@ -1392,13 +1392,13 @@ export const MAJOR_ARCANA_2: TarotCard[] = [
         blockagesAndDelays:
           'Kryzys wisi w powietrzu i nie daje spać, ale wszyscy udają, że nie widzą pęknięć w ścianie. Zamiast raz oczyścić atmosferę, napięcie przeciąga się tygodniami, drenując zdrowie i nerwy.',
         internalVsExternal:
-          'Na zewnątrz straty mogą okazać się mniejsze, niż się obawiałeś, lub ograniczyć do opóźnień i usterek. Wewnątrz jednak wali się dotychczasowy światopogląd, rośnie lęk przed stratą kontroli albo poczucie, że nie możesz nikomu zaufać.',
+          'Na zewnątrz straty mogą okazać się mniejsze, niż w twoich obawach, lub ograniczyć do opóźnień i usterek. Wewnątrz jednak wali się dotychczasowy światopogląd, rośnie lęk przed stratą kontroli albo poczucie, że nie możesz nikomu zaufać.',
         pathToBalance:
           'Nie czekaj na uderzenie pioruna — sam wykonaj kontrolowany demontaż tego, co niezdrowe. Powiedz niewygodną prawdę, zabezpiecz dokumenty i finanse, zadbaj o spokój układu nerwowego i przyjmij, że czasem jedyną stałą rzeczą jest Twoja zdolność wstawania z kolan.',
       },
       adviceAndCardOfTheDay: {
         uprightAdvice:
-          'Gdy grunt usuwa się spod nóg, przestań trzymać się sypiących się murów. Oddychaj spokojnie, chroń to, co naprawdę żywe, i pozwól kłamstwom opaść — niedługo zobaczysz, jak wiele powietrza zyskałeś.',
+          'Gdy grunt usuwa się spod nóg, przestań trzymać się sypiących się murów. Oddychaj spokojnie, chroń to, co naprawdę żywe, i pozwól kłamstwom opaść — niedługo zobaczysz, jak wiele masz teraz powietrza.',
         reversedAdvice:
           'Nie zamiataj pęknięć pod dywan. Jeśli wyczuwasz nadchodzącą burzę, wprowadź dziś uczciwe, odważne zmiany na własnych warunkach, zamiast czekać, aż życie wymusi je krzykiem.',
       },
@@ -1416,7 +1416,7 @@ export const MAJOR_ARCANA_2: TarotCard[] = [
       },
       workAndCareer: {
         currentPath:
-          'W pracy grozi nagłe zwolnienie, upadek firmy, zmiana zarządu, awaria sprzętu, konflikt z szefem albo rewolucyjny pomysł, który unieważnia dotychczasową strategię. Jeśli budowałeś karierę na miejscu sprzecznym z Twoją naturą, Wieża gwałtownie wypycha Cię ku właściwej ścieżce.',
+          'W pracy grozi nagłe zwolnienie, upadek firmy, zmiana zarządu, awaria sprzętu, konflikt z szefem albo rewolucyjny pomysł, który unieważnia dotychczasową strategię. Jeśli budujesz karierę na miejscu sprzecznym z Twoją naturą, Wieża gwałtownie wypycha Cię ku właściwej ścieżce.',
         professionsAndRoles:
           'Karta odpowiada zawodom operującym w kryzysie i burzeniu starego: strażakom, ratownikom medycznym, saperom, inżynierom rozbiórek, chirurgom urazowym, specjalistom ds. zarządzania kryzysowego, kontrolerom bezpieczeństwa, programistom usuwającym krytyczne awarie oraz demaskatorskim dziennikarzom śledczym.',
         reversed:
@@ -1634,7 +1634,7 @@ export const MAJOR_ARCANA_2: TarotCard[] = [
         summary:
           'Gwiazda jest jednym z najpiękniejszych znaków pocieszenia, nadziei i odnowy w całym Tarocie. Pojawia się po burzy, by szepnąć: „najgorsze już za tobą, teraz możesz spokojnie oddychać”. Przynosi uzdrowienie duszy i ciała, przypływ natchnienia, wiarę w sens przyszłości oraz głębokie poczucie, że wszechświat sprzyja Twoim szczerym marzeniom.',
         lifeSituation:
-          'W codzienności karta zapowiada spokojny okres rekonwalescencji, pojednania, twórczego rozkwitu lub pojawienie się szansy, na którą długo czekałeś. To idealny czas na formułowanie dalekosiężnych planów, dzielenie się talentem ze światem, pracę w internecie i mediach oraz wychodzenie do ludzi bez udawania.',
+          'W codzienności karta zapowiada spokojny okres rekonwalescencji, pojednania, twórczego rozkwitu lub pojawienie się szansy, na którą długo się czekało. To idealny czas na formułowanie dalekosiężnych planów, dzielenie się talentem ze światem, pracę w internecie i mediach oraz wychodzenie do ludzi bez udawania.',
         attitudesAndEnergy:
           'Energia Gwiazdy jest lekka, hojna i pozbawiona gorączkowego przymusu. Kobieta przelewa wodę nie po to, by coś na siłę gromadzić, lecz z ufnością, że źródło nigdy nie wyschnie. Taka sama postawa przyciąga teraz właściwych ludzi i sprzyjające okoliczności.',
         shadowOrWarning:
@@ -1652,7 +1652,7 @@ export const MAJOR_ARCANA_2: TarotCard[] = [
       },
       adviceAndCardOfTheDay: {
         uprightAdvice:
-          'Otwórz się dzisiaj na dobrą wiadomość, inspirację i pomoc. Bądź autentyczny, podziel się swoją wizją z innymi i zaufaj, że nawet jeśli jeszcze nie widzisz całego planu, idziesz pod szczęśliwą gwiazdą.',
+          'Otwórz się dzisiaj na dobrą wiadomość, inspirację i pomoc. Bądź sobą, podziel się swoją wizją z innymi i zaufaj, że nawet jeśli jeszcze nie widzisz całego planu, idziesz pod szczęśliwą gwiazdą.',
         reversedAdvice:
           'Nie pozwól, by chwilowe zmęczenie przekonało Cię do porzucenia marzeń. Zrób dziś coś małego, co odżywia duszę i przypomina o Twojej wartości — nadzieja wraca krok po kroku.',
       },
@@ -1897,7 +1897,7 @@ export const MAJOR_ARCANA_2: TarotCard[] = [
       },
       reversed: {
         summary:
-          'Odwrócony Księżyc przynosi stopniowe przejaśnienie mgły — ukryta prawda wychodzi na światło dzienne, męczące niepokoje słabną i zaczynasz rozumieć, czego naprawdę się bałeś. W drugim wariancie (gdy napięcie długo było tłumione) może oznaczać gwałtowne nasilenie lęków, bezsenność, oszukiwanie samego siebie albo celowe zatajanie prawdy.',
+          'Odwrócony Księżyc przynosi stopniowe przejaśnienie mgły — ukryta prawda wychodzi na światło dzienne, męczące niepokoje słabną i zaczynasz rozumieć, co naprawdę budziło lęk. W drugim wariancie (gdy napięcie długo było tłumione) może oznaczać gwałtowne nasilenie lęków, bezsenność, oszukiwanie samego siebie albo celowe zatajanie prawdy.',
         blockagesAndDelays:
           'Niejasne komunikaty, niedopowiedzenia lub niechęć do otwartej rozmowy przedłużają atmosferę podejrzliwości. Prawda powoli przebija się jednak przez zasłonę milczenia.',
         internalVsExternal:
@@ -2024,7 +2024,7 @@ export const MAJOR_ARCANA_2: TarotCard[] = [
     practicalGuidance: {
       dailyEnergyWork: [
         'Połóż przy łóżku notatnik i tuż po przebudzeniu zapisz każdy okruch snu lub pierwszego porannego uczucia — bez interpretacji, jedynie jako czystą wiadomość z głębi.',
-        'Wieczorem wykonaj test rzeczywistości: oddziel na kartce to, co widziałeś na własne oczy, od tego, co dopowiedziała Twoja wyobraźnia w zmęczeniu.',
+        'Wieczorem wykonaj test rzeczywistości: oddziel na kartce to, co widać na własne oczy, od tego, co dopowiedziała Twoja wyobraźnia w zmęczeniu.',
         'Sprawdź obecną fazę księżyca i dopasuj do niej rytm dnia: w nowiu sadź ciche intencje, w pełni kończ i uwalniaj to, co obciąża emocje.',
       ],
       readingInSpreadTip:
@@ -2415,7 +2415,7 @@ export const MAJOR_ARCANA_2: TarotCard[] = [
       },
       adviceAndCardOfTheDay: {
         uprightAdvice:
-          'Wsłuchaj się w to, co dziś wyraźnie Cię woła. Zamknij starą sprawę z wybaczeniem, wyjdź ze skorupy starych przekonań i podejmij decyzję godną człowieka, którym naprawdę się stałeś.',
+          'Wsłuchaj się w to, co dziś wyraźnie Cię woła. Zamknij starą sprawę z wybaczeniem, wyjdź ze skorupy starych przekonań i podejmij decyzję godną człowieka, którym naprawdę jesteś.',
         reversedAdvice:
           'Przestań się sądzić bezlitosnym wyrokiem za dawne pomyłki. Nie uciekaj przed szansą tylko dlatego, że wymaga odwagi — druga szansa właśnie puka do drzwi.',
       },
@@ -2425,7 +2425,7 @@ export const MAJOR_ARCANA_2: TarotCard[] = [
         inRelationship:
           'Karta zwiastuje wielką odnowę związku poprzez szczere wybaczenie i wejście na wyższy poziom zaangażowania — albo dojrzałe, wyzwalające zakończenie z poszanowaniem wspólnej historii. Często wraca temat z przeszłości, który trzeba ostatecznie wyjaśnić, by znów oddychać lekko.',
         single:
-          'Dla singli bardzo często oznacza spotkanie „przeznaczeniowe”, powrót ważnej osoby z przeszłości w zupełnie nowej energii albo moment całkowitego uzdrowienia starych ran, po którym wreszcie jesteś gotowy na dojrzałą miłość.',
+          'Dla singli bardzo często oznacza spotkanie „przeznaczeniowe”, powrót ważnej osoby z przeszłości w zupełnie nowej energii albo moment całkowitego uzdrowienia starych ran, po którym wreszcie jest w tobie gotowość na dojrzałą miłość.',
         feelingsAndIntentions:
           'Druga osoba przechodzi głębokie otrzeźwienie i rewizję własnych uczuć. Dojrzewa w niej ważna decyzja o przyszłości waszej relacji — może poczuć nieodparty impuls, by się odezwać, przeprosić i powiedzieć całą prawdę.',
         reversed:
@@ -2665,11 +2665,11 @@ export const MAJOR_ARCANA_2: TarotCard[] = [
         internalVsExternal:
           'Na zewnątrz świat czeka na Twój ostatni krok, ale wewnątrz możesz bać się zamknąć znany etap i stanąć wobec otwartego pytania: „co dalej?”. Innym razem przeszkadza perfekcjonizm odbierający prawo do świętowania.',
         pathToBalance:
-          'Zidentyfikuj ten jeden niedokończony element i domknij go bez odkładania. Zatrzymaj się na prawdziwe świętowanie — uznaj, jak długą drogę przeszedłeś — i dopiero potem otwórz mapę na następną podróż.',
+          'Zidentyfikuj ten jeden niedokończony element i domknij go bez odkładania. Zatrzymaj się na prawdziwe świętowanie — uznaj, jak długa droga jest za tobą — i dopiero potem otwórz mapę na następną podróż.',
       },
       adviceAndCardOfTheDay: {
         uprightAdvice:
-          'Świętuj dziś swoje osiągnięcia z pełnym sercem i podziękuj za drogę, którą przeszedłeś. Otwórz się na świat — podróż, współpracę międzynarodową lub nowy, wielki etap, który już woła zza horyzontu.',
+          'Świętuj dziś swoje osiągnięcia z pełnym sercem i podziękuj za drogę, która jest za tobą. Otwórz się na świat — podróż, współpracę międzynarodową lub nowy, wielki etap, który już woła zza horyzontu.',
         reversedAdvice:
           'Nie zostawiaj spraw otwartych na pół kroku przed metą. Domknij dziś jedno zaległe zakończenie, porzuć zbędny perfekcjonizm i pozwól sobie naprawdę odetchnąć po długim biegu.',
       },
@@ -2679,7 +2679,7 @@ export const MAJOR_ARCANA_2: TarotCard[] = [
         inRelationship:
           'W relacji Świat oznacza głęboką, spełnioną harmonię, partnerstwo dojrzałe, pełne szacunku i radości ze wspólnego istnienia. Para ma poczucie, że jest „swoim własnym domem i światem”. Często zapowiada ślub, wspólną przeprowadzkę, wielką podróż lub rozpoczęcie wspaniałego nowego rozdziału razem.',
         single:
-          'Jesteś w pełni gotowy na miłość, ponieważ najpierw stałeś się całością sam w sobie. Karta często zapowiada poznanie partnera podczas podróży, przez internet, z innego kręgu kulturowego lub kraju — relację dającą poczucie wolności i przynależności zarazem.',
+          'Jest w tobie pełna gotowość na miłość, bo czujesz się całością także bez drugiej osoby. Karta często zapowiada poznanie partnera podczas podróży, przez internet, z innego kręgu kulturowego lub kraju — relację dającą poczucie wolności i przynależności zarazem.',
         feelingsAndIntentions:
           'Druga osoba uważa Cię za kogoś wyjątkowo kompletnego, inspirującego i cennego — jesteś dla niej „całym światem”. Jej intencje są szczere, poważne i zmierzają do trwałego, spełnionego połączenia lub pięknego zamknięcia wspólnego cyklu.',
         reversed:
@@ -2691,7 +2691,7 @@ export const MAJOR_ARCANA_2: TarotCard[] = [
         professionsAndRoles:
           'Doskonale oddaje zawody o zasięgu globalnym i integrującym: dyplomatów, pilotów i stewardesy, specjalistów od handlu międzynarodowego i logistyki, tłumaczy, podróżników, tancerzy, reżyserów, naukowców, architektów systemów, ekspertów ds. globalnych sieci cyfrowych oraz koordynatorów dużych projektów.',
         reversed:
-          'Mówi o przeciągającym się finiszu projektu, poczuciu braku uznania mimo wielkiej pracy, strachu przed wyjściem na szerszy rynek albo o tkwieniu w firmie, z której dawno już wyrosłeś.',
+          'Mówi o przeciągającym się finiszu projektu, poczuciu braku uznania mimo wielkiej pracy, strachu przed wyjściem na szerszy rynek albo o tkwieniu w firmie, która dawno zrobiła się za ciasna.',
       },
       finances: {
         upright:

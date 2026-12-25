@@ -1,9 +1,11 @@
-import { useEffect } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { BirthNumbers } from '../components/BirthNumbers';
 import { NumberGrid } from '../components/diagrams/NumberGrid';
 import { KnowledgeArticle } from '../components/KnowledgeArticle';
 import { Tabs } from '../components/Tabs';
+import { NameNumbers } from '../components/tools/NameNumbers';
+import { NumberReducer } from '../components/tools/NumberReducer';
 import {
   ARCANA_FAMILIES,
   COMPOUND_NUMBERS,
@@ -24,6 +26,12 @@ const NUMEROLOGY_TABS = [
   { id: 'rozklad' as const, label: 'W rozkładzie' },
   { id: 'podstawy' as const, label: 'Podstawy' },
 ];
+/** Narzędzia stojące nad treścią rozdziałów. */
+const TOOLS: Record<string, ReactNode> = {
+  redukcja: <NumberReducer />,
+  imie: <NameNumbers />,
+};
+
 type NumerologyTab = (typeof NUMEROLOGY_TABS)[number]['id'];
 
 const LEADS: Record<NumerologyTab, string> = {
@@ -91,7 +99,7 @@ export function NumerologyPage() {
         {(activeTab === 'rozklad' || activeTab === 'podstawy') && (
           <div className="container knowledge">
             {(activeTab === 'rozklad' ? SPREAD_NUMBERS : NUMEROLOGY_BASICS).map((section) => (
-              <KnowledgeArticle key={section.id} section={section} />
+              <KnowledgeArticle key={section.id} section={section} tool={TOOLS[section.id]} />
             ))}
           </div>
         )}

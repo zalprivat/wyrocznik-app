@@ -10,12 +10,26 @@ import { KnowledgeArticle } from '../components/KnowledgeArticle';
 import { MonthPlan } from '../components/MonthPlan';
 import { QuestionHelper } from '../components/QuestionHelper';
 import { Tabs } from '../components/Tabs';
+import { CardQuiz } from '../components/tools/CardQuiz';
+import { ChanceTool } from '../components/tools/ChanceTool';
+import { ChapterList } from '../components/tools/ChapterList';
+import { FactOrLegend } from '../components/tools/FactOrLegend';
+import { Glossary } from '../components/tools/Glossary';
+import { KnowledgeSearch } from '../components/tools/KnowledgeSearch';
+import { LearningPaths } from '../components/tools/LearningPaths';
+import { PairExplorer } from '../components/tools/PairExplorer';
+import { PracticeReading } from '../components/tools/PracticeReading';
+import { ReplyPractice } from '../components/tools/ReplyPractice';
+import { SignificatorFinder } from '../components/tools/SignificatorFinder';
+import { SimilarCards } from '../components/tools/SimilarCards';
 import { getCardBySlug } from '../data';
 import { JOURNEY, JOURNEY_CIRCLES, type JourneyStation } from '../data/journey';
 import { KNOWLEDGE } from '../data/knowledge';
 import { cardNumeral } from '../utils/cardLabels';
 
 const KNOWLEDGE_TABS = [
+  { id: 'start' as const, label: 'Start' },
+  { id: 'cwiczenia' as const, label: 'Ćwiczenia' },
   { id: 'droga' as const, label: 'Droga Głupca' },
   { id: 'drzewo' as const, label: 'Drzewo Życia' },
   { id: 'intuicja' as const, label: 'Intuicja' },
@@ -23,20 +37,23 @@ const KNOWLEDGE_TABS = [
   { id: 'czytanie' as const, label: 'Czytanie kart' },
   { id: 'etyka' as const, label: 'Etyka' },
   { id: 'historia' as const, label: 'Historia' },
+  { id: 'slownik' as const, label: 'Słownik' },
 ];
 type KnowledgeTab = (typeof KNOWLEDGE_TABS)[number]['id'];
 
-const DIAGRAM_LEADS = {
+const OWN_LEADS = {
   droga:
     'Wielkie Arkana jako jedna opowieść: wędrówka Głupca przez trzy kręgi, od lęku do miłości bez wyjątków.',
   drzewo:
     'Dziesięć sefir i dwadzieścia dwie ścieżki, na których leżą wszystkie karty talii. Wybierz miejsce na drzewie.',
+  slownik: 'Najważniejsze pojęcia w jednym miejscu, z odnośnikiem do rozdziału, który je rozwija.',
 };
 
 /** Rozdziały, których treść pokazuje diagram. */
 const DIAGRAMS: Record<string, ReactNode> = {
   'zywioly-w-parach': <ElementWheel />,
   'os-czasu': <TarotTimeline />,
+  sygnifikator: <SignificatorFinder />,
 };
 
 /** Narzędzia, pod którymi zostaje cała treść rozdziału. */
@@ -45,14 +62,23 @@ const TOOLS: Record<string, ReactNode> = {
   pytania: <QuestionHelper />,
   dworskie: <CourtTable />,
   odwrocone: <ReversedMethods />,
+  laczenie: <PairExplorer />,
+  przypadek: <ChanceTool />,
+  'szukaj-w-wiedzy': <KnowledgeSearch />,
+  sciezki: <LearningPaths />,
+  fiszki: <CardQuiz />,
+  'podobne-karty': <SimilarCards />,
+  'odczyt-na-probe': <PracticeReading />,
+  'co-odpowiesz': <ReplyPractice />,
+  'fakt-czy-legenda': <FactOrLegend />,
 };
 
 export function KnowledgePage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const requested = searchParams.get('dzial');
   const activeTab: KnowledgeTab =
-    KNOWLEDGE_TABS.find((tab) => tab.id === requested)?.id ?? 'droga';
-  const currentUrl = activeTab === 'droga' ? '/wiedza' : `/wiedza?dzial=${activeTab}`;
+    KNOWLEDGE_TABS.find((tab) => tab.id === requested)?.id ?? 'start';
+  const currentUrl = activeTab === 'start' ? '/wiedza' : `/wiedza?dzial=${activeTab}`;
 
   useEffect(() => {
     document.title = 'Wiedza | Wyrocznik';
@@ -73,15 +99,15 @@ export function KnowledgePage() {
         <div className="page-head">
           <h1>Wiedza</h1>
           <p className="lead">
-            {activeTab === 'droga' || activeTab === 'drzewo'
-              ? DIAGRAM_LEADS[activeTab]
+            {activeTab === 'droga' || activeTab === 'drzewo' || activeTab === 'slownik'
+              ? OWN_LEADS[activeTab]
               : KNOWLEDGE[activeTab].lead}
           </p>
         </div>
         <Tabs
           items={KNOWLEDGE_TABS}
           value={activeTab}
-          onChange={(id) => setSearchParams(id === 'droga' ? {} : { dzial: id }, { replace: true })}
+          onChange={(id) => setSearchParams(id === 'start' ? {} : { dzial: id }, { replace: true })}
           label="Działy wiedzy"
           idPrefix="wiedza"
         />
@@ -92,17 +118,24 @@ export function KnowledgePage() {
           <Journey />
         ) : activeTab === 'drzewo' ? (
           <TreeOfLife />
+        ) : activeTab === 'slownik' ? (
+          <Glossary />
         ) : (
-          <div className="container knowledge">
-            {KNOWLEDGE[activeTab].sections.map((section) => (
-              <KnowledgeArticle
-                key={section.id}
-                section={section}
-                diagram={DIAGRAMS[section.id]}
-                tool={TOOLS[section.id]}
-              />
-            ))}
-          </div>
+          <>
+            {KNOWLEDGE[activeTab].groups && (
+              <ChapterList part={KNOWLEDGE[activeTab]} base={`/wiedza?dzial=${activeTab}`} />
+            )}
+            <div className="container knowledge">
+              {KNOWLEDGE[activeTab].sections.map((section) => (
+                <KnowledgeArticle
+                  key={section.id}
+                  section={section}
+                  diagram={DIAGRAMS[section.id]}
+                  tool={TOOLS[section.id]}
+                />
+              ))}
+            </div>
+          </>
         )}
       </div>
     </main>
@@ -183,7 +216,7 @@ function Station({ station }: { station: JourneyStation }) {
       <span className="journey-dot" aria-hidden="true" />
       <CardLink
         to={`/karta/${card.slug}`}
-        state={{ fromSearch: '/wiedza', fromLabel: 'Wróć do drogi Głupca' }}
+        state={{ fromSearch: '/wiedza?dzial=droga', fromLabel: 'Wróć do drogi Głupca' }}
         className="card-tile"
       >
         <img

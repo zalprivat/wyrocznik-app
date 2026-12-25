@@ -1,5 +1,6 @@
 import { ELEMENT_PAIRS } from './elementPairs';
 import { INTUITION_SECTIONS } from './intuition';
+import { PRACTICE_SECTIONS, START_SECTIONS } from './learning';
 import {
   DECK_SECTIONS,
   ETHICS_SECTIONS,
@@ -7,6 +8,7 @@ import {
   READING_SECTIONS,
 } from './readingCraft';
 import { TAROK_SECTION } from './tarok';
+import { TIMELINE } from './timeline';
 
 /**
  * Dział „Wiedza”: intuicja, praktyka, czytanie, etyka i historia tarota.
@@ -29,14 +31,50 @@ export interface KnowledgeSection {
   link?: { to: string; label: string };
 }
 
-export type KnowledgeTabId = 'intuicja' | 'praktyka' | 'czytanie' | 'etyka' | 'historia';
+export type KnowledgeTabId =
+  | 'start'
+  | 'cwiczenia'
+  | 'intuicja'
+  | 'praktyka'
+  | 'czytanie'
+  | 'etyka'
+  | 'historia';
 
-export const KNOWLEDGE: Record<KnowledgeTabId, { lead: string; sections: KnowledgeSection[] }> = {
-  intuicja: {
+export interface KnowledgePart {
+  lead: string;
+  sections: KnowledgeSection[];
+  /** Podział spisu rozdziałów; każdy rozdział należy do jednej grupy. */
+  groups?: Array<{ title: string; ids: string[] }>;
+}
+
+/** Układa rozdziały w kolejności grup, żeby spis i strona zawsze się zgadzały. */
+function inGroups(part: Required<KnowledgePart>): KnowledgePart {
+  const order = part.groups.flatMap(({ ids }) => ids);
+  return {
+    ...part,
+    sections: [...part.sections].sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id)),
+  };
+}
+
+export const KNOWLEDGE: Record<KnowledgeTabId, KnowledgePart> = {
+  start: {
+    lead: 'Znajdź temat albo wybierz drogę, która poprowadzi cię przez całą wiedzę krok po kroku.',
+    sections: START_SECTIONS,
+  },
+  cwiczenia: {
+    lead: 'Fiszki, porównania i odczyt na próbę. Najlepiej po kilka minut, za to często.',
+    sections: PRACTICE_SECTIONS,
+  },
+  intuicja: inGroups({
     lead: 'Jak łączyć wiedzę o kartach z własnym spojrzeniem. Ćwiczenia na każdy dzień i plan na cały miesiąc.',
     sections: INTUITION_SECTIONS,
-  },
-  praktyka: {
+    groups: [
+      { title: 'Punkt wyjścia', ids: ['miesiac', 'dwa-zrodla', 'przeczucie-czy-zyczenie'] },
+      { title: 'Praca z obrazem', ids: ['historia-z-karty', 'medytacja', 'slownik-symboli'] },
+      { title: 'Na co dzień', ids: ['karta-dnia', 'dziennik', 'watpliwosci'] },
+    ],
+  }),
+  praktyka: inGroups({
     lead: 'Jak oswoić talię, ćwiczyć na co dzień i przygotować miejsce, w którym dobrze się myśli.',
     sections: [
       {
@@ -73,10 +111,10 @@ export const KNOWLEDGE: Record<KnowledgeTabId, { lead: string; sections: Knowled
         steps: [
           'Usiądź tam, gdzie nikt ci nie przeszkodzi, i połóż przed sobą jedną kartę. Idź po kolei, bez losowania.',
           'Przez kilka minut tylko patrz. Nazwij w myślach kolory, przedmioty, kierunek spojrzenia postaci.',
-          'Wejdź w scenę. Sprawdź, co słychać, jaka jest pogoda i gdzie sam byś stanął.',
+          'Wejdź w scenę. Sprawdź, co słychać, jaka jest pogoda i w którym miejscu obrazu chcesz stanąć.',
           'Zapytaj postać o jedną rzecz i zanotuj pierwszą odpowiedź, nawet jeśli wydaje się bez sensu.',
           'Dopiero teraz przeczytaj opis karty. Zaznacz, co się zgadza, a co jest twoim własnym skojarzeniem.',
-          'Wieczorem dopisz, gdzie w ciągu dnia spotkałeś temat tej karty.',
+          'Wieczorem dopisz, gdzie w ciągu dnia pojawił się temat tej karty.',
         ],
       },
       {
@@ -106,7 +144,7 @@ export const KNOWLEDGE: Record<KnowledgeTabId, { lead: string; sections: Knowled
           {
             term: 'Kiedy odłożyć karty',
             text: [
-              'Nie czytaj, gdy jesteś chory, zmęczony, wzburzony lub po alkoholu. W takim stanie widzi się w kartach głównie siebie.',
+              'Nie czytaj w chorobie, zmęczeniu i wzburzeniu ani po alkoholu. W takim stanie widzi się w kartach głównie siebie.',
             ],
           },
           {
@@ -121,7 +159,7 @@ export const KNOWLEDGE: Record<KnowledgeTabId, { lead: string; sections: Knowled
         id: 'zasady-pracy',
         title: 'Dziesięć zasad na start',
         steps: [
-          'Pytaj o sprawy, na których odpowiedź jesteś gotów.',
+          'Pytaj o sprawy, na które umiesz przyjąć każdą odpowiedź.',
           'Nie popisuj się. Tarot nie jest sztuczką towarzyską.',
           'Nie powtarzaj pytania, dopóki nie zmieniły się okoliczności.',
           'W trakcie odczytu odłóż książki i zaufaj temu, co widzisz. Opisy sprawdzaj później.',
@@ -134,8 +172,13 @@ export const KNOWLEDGE: Record<KnowledgeTabId, { lead: string; sections: Knowled
         ],
       },
     ],
-  },
-  czytanie: {
+    groups: [
+      { title: 'Talia', ids: ['pierwsza-talia', 'poznanie-talii'] },
+      { title: 'Przygotowanie', ids: ['cztery-przestrzenie', 'miejsce-i-czas', 'zasady-pracy'] },
+      { title: 'Ćwiczenia', ids: ['codzienna-kontemplacja', 'karta-jako-lustro'] },
+    ],
+  }),
+  czytanie: inGroups({
     lead: 'Od pytania, przez tasowanie, po łączenie kart w jedną opowieść.',
     sections: [
       QUESTION_SECTION,
@@ -183,34 +226,21 @@ export const KNOWLEDGE: Record<KnowledgeTabId, { lead: string; sections: Knowled
         ],
       },
       TAROK_SECTION,
+      ...READING_SECTIONS,
       {
-        id: 'cztery-kroki',
-        title: 'Cztery kroki interpretacji',
-        intro: 'Najczęstszy błąd to czytanie rozkładu jak listy haseł. Lepiej przechodzić od szczegółu do całości.',
+        id: 'przypadek',
+        title: 'Ile w tym przypadku',
+        intro:
+          'Trzy Wielkie Arkana na stole robią wrażenie, ale czy to rzadkie? Przesuń suwak i sprawdź, jak często dany układ wychodzi z dobrze potasowanej talii. Im rzadszy, tym więcej uwagi mu się należy.',
         topics: [
           {
-            term: 'Pojedyncze karty',
-            text: ['Nazwij każdą kartę jednym zdaniem i odnieś je do pozycji, na której leży.'],
-          },
-          {
-            term: 'Sąsiedzi',
+            term: 'Jak z tego korzystać',
             text: [
-              'Porównaj karty leżące obok siebie. Zobacz, czy postacie patrzą na siebie, czy w przeciwne strony, i czy ich żywioły się wspierają.',
-            ],
-          },
-          {
-            term: 'Trójki',
-            text: ['Połącz karty po trzy. Środkowa staje się tematem, a boczne wyjaśniają, skąd się wziął i dokąd zmierza.'],
-          },
-          {
-            term: 'Całość',
-            text: [
-              'Na końcu policz, co przeważa. Dużo Wielkich Arkanów wskazuje na ważny etap. Przewaga jednego koloru pokazuje pole, na którym toczy się sprawa, a brak żywiołu mówi, czego w niej brakuje.',
+              'Częsty układ czytaj jako tło, a rzadki jako główny temat. To zabezpiecza przed dopatrywaniem się znaku w każdym szczególe.',
             ],
           },
         ],
       },
-      ...READING_SECTIONS,
       {
         id: 'zywioly-w-parach',
         title: 'Żywioły obok siebie',
@@ -253,8 +283,14 @@ export const KNOWLEDGE: Record<KnowledgeTabId, { lead: string; sections: Knowled
         },
       },
     ],
-  },
-  etyka: {
+    groups: [
+      { title: 'Zanim odkryjesz karty', ids: ['pytania', 'sygnifikator', 'tasowanie'] },
+      { title: 'Pojedyncza karta', ids: ['poziomy', 'dworskie', 'dwie-strony', 'odwrocone'] },
+      { title: 'Karty razem', ids: ['laczenie', 'zywioly-w-parach', 'wielkie-i-male', 'przypadek'] },
+      { title: 'Cały rozkład', ids: ['caly-odczyt', 'bez-pozycji', 'kolejne-karty', 'krzyz-zaleznosci', 'trygony', 'czas'] },
+    ],
+  }),
+  etyka: inGroups({
     lead: 'Karty mówią o ludziach, dlatego sposób mówienia jest ważniejszy od efektownej przepowiedni.',
     sections: [
       {
@@ -310,6 +346,12 @@ export const KNOWLEDGE: Record<KnowledgeTabId, { lead: string; sections: Knowled
         ],
       },
       {
+        id: 'co-odpowiesz',
+        title: 'Co odpowiesz',
+        intro:
+          'Osiem zdań, które naprawdę padają przy stole. Wybierz odpowiedź i zobacz, co może z niej wyniknąć.',
+      },
+      {
         id: 'siedem-pytan',
         title: 'Siedem pytań do siebie',
         intro: 'Zanim zaczniesz czytać innym, odpowiedz sobie szczerze.',
@@ -319,55 +361,72 @@ export const KNOWLEDGE: Record<KnowledgeTabId, { lead: string; sections: Knowled
           'Czy potrafię zachować tajemnicę?',
           'Czy mam cierpliwość, by słuchać dłużej, niż mówię?',
           'Czy szanuję przekonania inne niż moje?',
-          'Czy sam jestem teraz w równowadze?',
+          'Czy mam teraz dość spokoju, by słuchać kogoś innego?',
           'Czy chcę się uczyć przez lata, a nie przez weekend?',
         ],
       },
       ...ETHICS_SECTIONS,
     ],
-  },
-  historia: {
+    groups: [
+      { title: 'Postawa', ids: ['siedem-pytan', 'postawa', 'granice'] },
+      { title: 'Rozmowa', ids: ['co-odpowiesz', 'dla-innych', 'trudne-sytuacje', 'informacja-zwrotna'] },
+      { title: 'Własne odczyty', ids: ['dla-siebie'] },
+    ],
+  }),
+  historia: inGroups({
     lead: 'Co wiemy z dokumentów, co jest legendą i dlaczego obie wersje są ciekawe.',
     sections: [
       {
         id: 'os-czasu',
         title: 'Oś czasu',
+        topics: TIMELINE.map(({ label, title, text }) => ({
+          term: label,
+          text: [`${title}. ${text}`],
+        })),
+      },
+      {
+        id: 'fakt-czy-legenda',
+        title: 'Fakt czy legenda',
+        intro: 'Osiem zdań, które krążą o tarocie. Zdecyduj, które potwierdzają dokumenty.',
+      },
+      {
+        id: 'trzy-tradycje',
+        title: 'Trzy tradycje talii',
+        intro:
+          'Większość talii w sprzedaży wywodzi się z jednej z trzech rodzin. Warto wiedzieć, z której pochodzi twoja, bo różnią się numerami, nazwami i sposobem czytania Małych Arkanów.',
+        table: {
+          caption: 'Porównanie tarota marsylskiego, talii Waite’a i Smith oraz talii Thota',
+          head: ['Tradycja', 'Małe Arkana', 'Numery i nazwy', 'Jak się ją czyta'],
+          rows: [
+            ['Marsylska', 'Bez scen, tylko znaki koloru', 'Sprawiedliwość 8, Moc 11', 'Przez liczbę, kolor i kierunek spojrzeń'],
+            ['Waite i Smith', 'Każda karta ma scenę', 'Moc 8, Sprawiedliwość 11', 'Przez opowieść na obrazie; tak jak w tej aplikacji'],
+            ['Thota', 'Układy znaków z tytułem karty', 'Zmienione nazwy, na przykład Żądza zamiast Mocy', 'Przez astrologię, kabałę i barwy'],
+          ],
+        },
+      },
+      {
+        id: 'nazwy',
+        title: 'Skąd wzięły się nazwy',
         topics: [
           {
-            term: 'XV wiek',
-            text: [
-              'Najstarsze zachowane karty powstały w północnych Włoszech, w pierwszej połowie i w połowie stulecia. Malowano je ręcznie dla dworów takich jak mediolański ród Viscontich i Sforzów. Służyły do gry w triumfy, czyli trionfi.',
-            ],
+            term: 'Tarot',
+            text: ['Po włosku mówiono najpierw o triumfach, a od początku XVI wieku o tarocchi. Francuzi skrócili to słowo do tarot. Jego dalsze pochodzenie pozostaje niepewne, a opowieści o Egipcie dopisano później.'],
           },
           {
-            term: 'XVI i XVII wiek',
-            text: [
-              'Druk drzeworytniczy upowszechnia talię. We Francji utrwala się wzór nazwany później tarotem marsylskim, ze Sprawiedliwością pod numerem VIII i Mocą pod XI.',
-            ],
+            term: 'Arkana',
+            text: ['Od łacińskiego arcanum, czyli rzecz zamknięta lub tajemna. W odniesieniu do kart nazwa przyjęła się dopiero w XIX wieku, w kręgach okultystów.'],
           },
           {
-            term: 'XVIII wiek',
-            text: [
-              'W 1781 roku Antoine Court de Gébelin ogłasza, że tarot jest egipską księgą mądrości. Dowodów brak, a hieroglifów nikt jeszcze wtedy nie umie czytać. Wkrótce Etteilla publikuje pierwszą talię przeznaczoną do wróżenia.',
-            ],
+            term: 'Buławy',
+            text: ['Dawniej były to kije do gry. Dziś spotkasz też nazwy Różdżki, Laski i Pałki. To zawsze ten sam kolor.'],
           },
           {
-            term: 'XIX wiek',
-            text: [
-              'Éliphas Lévi łączy 22 karty z 22 literami alfabetu hebrajskiego. Stowarzyszenie Złotego Brzasku dodaje przypisania do planet i znaków, z których do dziś korzysta większość szkół.',
-            ],
+            term: 'Denary',
+            text: ['Monety z włoskich talii. W innych taliach noszą nazwę Pentakle, Monety albo Dyski.'],
           },
           {
-            term: '1909',
-            text: [
-              'W Londynie wychodzi talia zaprojektowana przez Arthura Edwarda Waite’a i narysowana przez Pamelę Colman Smith. Po raz pierwszy w talii tak popularnej każda karta Małych Arkanów ma własną scenę. Moc i Sprawiedliwość zamieniają się numerami.',
-            ],
-          },
-          {
-            term: 'Współczesność',
-            text: [
-              'Pod wpływem prac Carla Gustava Junga tarot coraz częściej traktuje się jako zbiór archetypów i narzędzie rozmowy z sobą.',
-            ],
+            term: 'Kapłanka i Kapłan',
+            text: ['Na dawnych kartach byli to Papieżyca i Papież. Nowe nazwy przyjęły się w taliach angielskich na początku XX wieku.'],
           },
         ],
       },
@@ -454,5 +513,10 @@ export const KNOWLEDGE: Record<KnowledgeTabId, { lead: string; sections: Knowled
         ],
       },
     ],
-  },
+    groups: [
+      { title: 'Dzieje', ids: ['os-czasu', 'trzy-tradycje', 'nazwy'] },
+      { title: 'Prawda i opowieść', ids: ['fakt-czy-legenda', 'legendy', 'dwie-numeracje'] },
+      { title: 'Skąd to wiemy', ids: ['zrodla'] },
+    ],
+  }),
 };

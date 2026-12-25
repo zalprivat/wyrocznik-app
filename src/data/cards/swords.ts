@@ -881,7 +881,7 @@ export const SWORDS_CARDS: TarotCard[] = [
         uprightAdvice:
           'Wyłącz powiadomienia, odwołaj zbędne spotkania i podaruj dziś umysłowi pełną ciszę – bezczynność jest teraz najmądrzejszym działaniem.',
         reversedAdvice:
-          'Nie ignoruj zmęczenia, bo wymusi ono postój siłą; jeśli jednak odpocząłeś już wystarczająco, wykonaj pierwszy spokojny krok z powrotem do świata.',
+          'Nie ignoruj zmęczenia, bo wymusi ono postój siłą; jeśli jednak masz już dość odpoczynku, wykonaj pierwszy spokojny krok z powrotem do świata.',
       },
     },
     contextualInterpretations: {
@@ -1747,7 +1747,7 @@ export const SWORDS_CARDS: TarotCard[] = [
       dailyEnergyWork: [
         'Sprawdź hasła, kopie zapasowe oraz drobne ustalenia w dokumentach – zrób dziś jeden krok wzmacniający twoje bezpieczeństwo.',
         'Przyjrzyj się jednej wymówce, której ostatnio używasz, i zapisz surową prawdę, którą ta wymówka zasłania.',
-        'Zanim podejmiesz sprytne obejście problemu, sprawdź, czy mógłbyś spokojnie opisać swój ruch ludziom, których szanujesz.',
+        'Zanim podejmiesz sprytne obejście problemu, sprawdź, czy potrafisz spokojnie opisać swój ruch ludziom, których szanujesz.',
         'Nie opowiadaj dziś obcym o swoich nieukończonych planach i pomysłach – chroń je jak dojrzały strateg.',
       ],
       readingInSpreadTip:
@@ -1757,7 +1757,7 @@ export const SWORDS_CARDS: TarotCard[] = [
         'Co zostawiłem za sobą – jakie dwa niedokończone „miecze” wciąż czekają na moją decyzję?',
         'Czy nie trzymam zbyt wielu spraw naraz tak niezdarnie, że sam siebie ranię?',
         'Gdzie w moim życiu potrzebuję dziś więcej strategicznej dyskrecji, a gdzie więcej odwagi i przejrzystości?',
-        'Czy sam przed sobą jestem całkowicie szczery co do moich prawdziwych intencji?',
+        'Czy mówię sobie całą prawdę co do moich prawdziwych intencji?',
       ],
       affirmation:
         'Łączę błyskotliwość umysłu z uczciwością; działam mądrze i bezpiecznie, nie musząc ukrywać się przed prawdą.',
@@ -1865,7 +1865,7 @@ export const SWORDS_CARDS: TarotCard[] = [
     generalMeaning: {
       upright: {
         summary:
-          'Ósemka Mieczy przedstawia stan głębokiego poczucia uwięzienia, bezradności i mentalnego paraliżu. Czujesz się osaczony przez okoliczności, oczekiwania rodziny lub własne błędy tak mocno, że wydaje ci się, iż każdy ruch sprowadzi katastrofę. Tymczasem symbolika RWS mówi jasno: pętla jest luźniejsza, niż sądzisz, i nawet mały krok naprzód burzy iluzję braku wyjścia.',
+          'Ósemka Mieczy przedstawia stan głębokiego poczucia uwięzienia, bezradności i mentalnego paraliżu. Osaczają cię okoliczności, oczekiwania rodziny lub własne błędy tak mocno, że wydaje ci się, iż każdy ruch sprowadzi katastrofę. Tymczasem symbolika RWS mówi jasno: pętla jest luźniejsza, niż sądzisz, i nawet mały krok naprzód burzy iluzję braku wyjścia.',
         lifeSituation:
           'Karta pojawia się w sytuacjach nadmiernej zależności finansowej lub emocjonalnej, w toksycznej pracy, w poczuciu winy czy po serii drobnych porażek, które odebrały wiarę w sprawczość. Czasami opisuje faktyczne ograniczenia formalne (np. chorobę, opiekę nad bliskim, umowę), lecz podkreśla, że największą klatką pozostaje narracja „nie mogę nic zrobić”.',
         attitudesAndEnergy:
@@ -2260,7 +2260,7 @@ export const SWORDS_CARDS: TarotCard[] = [
         'Jak wyglądałby mój dzień, gdybym pozwolił sobie odłożyć jedną niepotrzebną obawę?',
       ],
       affirmation:
-        'Jestem bezpieczny tu i teraz; oddzielam spokojnie fakty od lęku i pozwalam mojej głowie odpocząć aż do jasnego świtu.',
+        'Czuję się bezpiecznie tu i teraz; oddzielam spokojnie fakty od lęku i pozwalam mojej głowie odpocząć aż do jasnego świtu.',
     },
   },
 
@@ -2375,7 +2375,7 @@ export const SWORDS_CARDS: TarotCard[] = [
       },
       reversed: {
         summary:
-          'Odwrócona Dziesiątka Mieczy ma wyraźny wydźwięk ocalenia i regeneracji: przetrwałeś najgorszy cios, zaczynasz podnosić głowę i wyciągać wnioski z klęski. W trudniejszym wariancie wskazuje jednak na kurczowe odwlekanie nieuchronnego końca – próby reanimacji relacji lub pomysłu, który dawno stracił życie, co tylko przedłuża ból.',
+          'Odwrócona Dziesiątka Mieczy ma wyraźny wydźwięk ocalenia i regeneracji: najgorszy cios jest za tobą, zaczynasz podnosić głowę i wyciągać wnioski z klęski. W trudniejszym wariancie wskazuje jednak na kurczowe odwlekanie nieuchronnego końca – próby reanimacji relacji lub pomysłu, który dawno stracił życie, co tylko przedłuża ból.',
         blockagesAndDelays:
           'Odbudowę hamuje strach przed pustką po rozstaniu, pragnienie zemsty albo niedowierzanie, że to naprawdę koniec.',
         internalVsExternal:
@@ -2387,7 +2387,7 @@ export const SWORDS_CARDS: TarotCard[] = [
         uprightAdvice:
           'Przestań reanimować to, co ostatecznie się skończyło – zaakceptuj punkt zerowy, odpocznij i poczekaj spokojnie na pierwszy promień świtu.',
         reversedAdvice:
-          'Doceń fakt, że przetrwałeś najgorsze, wyjmij ostatnie ostrze goryczy z pamięci i nie wracaj do tego, co cię zniszczyło.',
+          'Doceń to, że najgorsze jest za tobą, wyjmij ostatnie ostrze goryczy z pamięci i nie wracaj do tego, co cię zniszczyło.',
       },
     },
     contextualInterpretations: {
@@ -2504,7 +2504,7 @@ export const SWORDS_CARDS: TarotCard[] = [
         'Zrób prosty rytuał zamknięcia: napisz, co ostatecznie dobiegło końca, podziękuj za lekcję i bezpiecznie zniszcz kartkę.',
         'Wyjdź rano na kilka minut, by zobaczyć prawdziwe światło dnia i przypomnieć ciału, że noc się kończy.',
         'Nie podejmuj dziś zemsty ani prób ratowania czegoś siłą – odpocznij, napij się ciepłej wody i pozwól emocjom opaść.',
-        'Zapisz jedno drobne marzenie lub cel, który chciałbyś zacząć budować, gdy już zbierzesz siły.',
+        'Zapisz jedno drobne marzenie lub cel, który chcesz zacząć budować, gdy już zbierzesz siły.',
       ],
       readingInSpreadTip:
         'To jedna z kart najbardziej zależnych od otoczenia: z Głupcem lub Asem (zwłaszcza As Buław czy Denarów) oznacza fenomenalny nowy start zaraz po zamknięciu starej sprawy. Z Trójką Kielichów lub Gwiazdą łagodzi cios i podkreśla szybkie odrodzenie.',
@@ -2516,7 +2516,7 @@ export const SWORDS_CARDS: TarotCard[] = [
         'Jak wygląda mój pierwszy mały krok ku życiu po tej historii?',
       ],
       affirmation:
-        'Z pokojem zamykam to, co dobiegło końca; jestem bezpieczny w chwili przejścia i otwieram się na nowy, jasny świt.',
+        'Z pokojem zamykam to, co dobiegło końca; czuję się bezpiecznie w chwili przejścia i otwieram się na nowy, jasny świt.',
     },
   },
 
@@ -2755,7 +2755,7 @@ export const SWORDS_CARDS: TarotCard[] = [
       dailyEnergyWork: [
         'Przeczytaj uważnie przynajmniej jedną ważną umowę, wiadomość lub artykuł źródłowy zamiast opierać się na nagłówkach.',
         'Wyjdź na dziesięciominutowy spacer na wietrze bez słuchawek i poobserwuj detale otoczenia oczami zwiadowcy.',
-        'Zapisz trzy pytania, których wcześniej bałeś się zadać, i wybierz jedno, by postawić je dziś z szacunkiem.',
+        'Zapisz trzy pytania, które wcześniej budziły lęk, i wybierz jedno, by postawić je dziś z szacunkiem.',
         'Zrób krótką przerwę od mediów społecznościowych, by uspokoić rozproszoną uwagę.',
       ],
       readingInSpreadTip:

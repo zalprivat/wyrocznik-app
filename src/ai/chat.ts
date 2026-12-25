@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { askAi, describeAiError, useAiStatus, type AiMessage } from './client';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { aiErrorDetails, askAi, describeAiError, useAiStatus, type AiMessage } from './client';
 import { AI_RULES } from './rules';
 
 export interface ChatTurn {
@@ -35,33 +35,57 @@ export function parseChat(raw: unknown): SavedChat | undefined {
   return turns.length > 0 ? { key: chat.key, turns } : undefined;
 }
 
+/** Rozmowy bez własnego miejsca zapisu; zostają do zamknięcia aplikacji. */
+const sessionChats = new Map<string, SavedChat>();
+
 interface AiChatOptions {
   /** Wiedza z aplikacji, na której opiera się odpowiedź. */
   context: string;
-  /** Rozmowa przechowywana poza panelem; bez niej znika po wyjściu ze strony. */
+  /** Osobny wątek o tej samej treści, na przykład podsumowanie obok rozmowy. */
+  thread?: string;
+  /** Rozmowa przechowywana poza panelem; bez niej znika po zamknięciu aplikacji. */
   saved?: { chat: SavedChat | undefined; onChange: (chat: SavedChat | undefined) => void };
 }
 
-export function useAiChat({ context, saved }: AiChatOptions) {
+export function useAiChat({ context, thread = 'rozmowa', saved }: AiChatOptions) {
   const status = useAiStatus();
-  const [ownChat, setOwnChat] = useState<SavedChat>();
+  const key = useMemo(() => hash(context), [context]);
+  const sessionKey = `${thread}-${key}`;
+  const [ownChat, setOwnChat] = useState(() => sessionChats.get(sessionKey));
   const chat = saved ? saved.chat : ownChat;
-  const setChat = saved ? saved.onChange : setOwnChat;
+  const setChat = saved
+    ? saved.onChange
+    : (next: SavedChat | undefined) => {
+        if (next) sessionChats.set(sessionKey, next);
+        else sessionChats.delete(sessionKey);
+        setOwnChat(next);
+      };
 
   const [draft, setDraft] = useState('');
-  const [pending, setPending] = useState<{ question: ChatTurn; answer: string } | null>(null);
-  const [error, setError] = useState<{ text: string; question: AiQuestion } | null>(null);
+  const [pending, setPending] = useState<{
+    question: ChatTurn;
+    answer: string;
+    /** Wybrany model zawiódł i odpowiada inny. */
+    switched?: boolean;
+  } | null>(null);
+  const [error, setError] = useState<{
+    text: string;
+    details: string[];
+    question: AiQuestion;
+  } | null>(null);
+  /** Model zapasowy, który odpowiedział zamiast wybranego. */
+  const [substitute, setSubstitute] = useState('');
   const [truncated, setTruncated] = useState(false);
   const running = useRef<AbortController | null>(null);
 
   useEffect(() => () => running.current?.abort(), []);
 
-  const key = hash(context);
   const turns = chat?.turns ?? [];
   const isOutdated = chat !== undefined && chat.key !== key;
   const isReady = status === 'account' || status === 'key';
 
-  async function ask({ label, prompt }: AiQuestion) {
+  /** `fresh` zaczyna od nowa, bez wcześniejszych pytań. */
+  async function ask({ label, prompt }: AiQuestion, fresh = false) {
     if (running.current) return;
     if (!isReady) {
       setDraft(label);
@@ -70,11 +94,13 @@ export function useAiChat({ context, saved }: AiChatOptions) {
     const controller = new AbortController();
     running.current = controller;
     const question: ChatTurn = { role: 'user', text: label, ...(prompt && { prompt }) };
-    const earlier = isOutdated ? [] : turns;
+    const earlier = isOutdated || fresh ? [] : turns;
     let answer = '';
+    let switched = false;
     setPending({ question, answer });
     setError(null);
     setTruncated(false);
+    setSubstitute('');
 
     const messages: AiMessage[] = [...earlier, question].map((turn, i) => {
       const text = turn.prompt ?? turn.text;
@@ -94,7 +120,11 @@ export function useAiChat({ context, saved }: AiChatOptions) {
         onText: (text) => {
           if (controller.signal.aborted) return;
           answer = text;
-          setPending({ question, answer });
+          setPending({ question, answer, switched });
+        },
+        onSwitch: () => {
+          switched = true;
+          setPending({ question, answer: '', switched });
         },
       });
       answer = result.text.trim();
@@ -102,12 +132,17 @@ export function useAiChat({ context, saved }: AiChatOptions) {
       if (!answer) throw new Error('empty answer');
       keep();
       setTruncated(result.truncated === true);
+      setSubstitute(result.model ?? '');
     } catch (reason) {
       // Zatrzymana odpowiedź zostaje w takiej postaci, w jakiej zdążyła przyjść.
       if (controller.signal.aborted) {
         if (controller.signal.reason === 'stop' && answer.trim()) keep();
       } else {
-        setError({ text: describeAiError(reason), question: { label, prompt } });
+        setError({
+          text: describeAiError(reason),
+          details: aiErrorDetails(reason),
+          question: { label, prompt },
+        });
       }
     } finally {
       running.current = null;
@@ -119,13 +154,19 @@ export function useAiChat({ context, saved }: AiChatOptions) {
     status,
     turns,
     pending,
+    isReady,
     error,
     truncated,
+    substitute,
     isOutdated,
     draft,
     setDraft,
     ask,
     stop: () => running.current?.abort('stop'),
+    /** Zaczyna rozmowę od treści innego wątku, na przykład podsumowania. */
+    continueFrom: (other: ChatTurn[]) => {
+      if (other.length > 0 && (turns.length === 0 || isOutdated)) setChat({ key, turns: other });
+    },
     clear: () => {
       setChat(undefined);
       setError(null);

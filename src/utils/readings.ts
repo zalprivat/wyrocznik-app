@@ -21,6 +21,8 @@ export interface TableState {
   startedAt: string;
   /** Rozmowa z AI o tym układzie. */
   chat?: SavedChat;
+  /** Podsumowanie AI tego układu. */
+  summary?: SavedChat;
 }
 
 export interface SavedReading extends TableState {
@@ -85,6 +87,7 @@ function parseTable(raw: Partial<TableState>, uprightOnly = false): TableState {
     variant: text(raw.variant),
     startedAt: Number.isNaN(Date.parse(text(raw.startedAt))) ? '' : text(raw.startedAt),
     chat: parseChat(raw.chat),
+    summary: parseChat(raw.summary),
   };
 }
 

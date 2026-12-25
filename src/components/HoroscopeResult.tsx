@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAiChat } from '../ai/chat';
 import { horoscopeContext } from '../ai/contexts';
+import { HOROSCOPE_SUMMARY } from '../ai/summaries';
 import { ASPECT_INFO } from '../data/astrology/articles';
 import {
   ELEMENTS,
@@ -30,6 +31,7 @@ import {
 } from '../utils/astrology';
 import { getAccents, getRuledHouses } from '../utils/chartReading';
 import { AiPanel } from './AiPanel';
+import { AiSummary } from './AiSummary';
 import { Tabs } from './Tabs';
 
 const CARD_STATE = { fromSearch: '/astrologia', fromLabel: 'Wróć do horoskopu' };
@@ -37,7 +39,7 @@ const BACK_STATE = { backTo: '/astrologia', backLabel: 'Wróć do horoskopu' };
 
 const RESULT_TABS = [
   { id: 'planety' as const, label: 'Planety' },
-  { id: 'ai' as const, label: 'Odczyt z AI' },
+  { id: 'ai' as const, label: 'Rozmowa z AI' },
   { id: 'domy' as const, label: 'Domy i władcy' },
   { id: 'aspekty' as const, label: 'Aspekty' },
   { id: 'tranzyty' as const, label: 'Tranzyty na dziś' },
@@ -73,6 +75,7 @@ export function HoroscopeResult({ horoscope, uncertain, requestedSystem }: Horos
     [horoscope, uncertain]
   );
   const ai = useAiChat({ context });
+  const summary = useAiChat({ context, thread: 'podsumowanie' });
   const tabs = RESULT_TABS.filter(
     (item) => (cusps || item.id !== 'domy') && (ai.status !== 'unavailable' || item.id !== 'ai')
   );
@@ -81,6 +84,21 @@ export function HoroscopeResult({ horoscope, uncertain, requestedSystem }: Horos
 
   return (
     <>
+      <AiSummary
+        ai={summary}
+        question={HOROSCOPE_SUMMARY}
+        title="Horoskop w skrócie"
+        invitation="Główny temat, to, co wspiera, najważniejsze napięcie i jedna podpowiedź na dziś."
+        sends="Do AI trafiają położenia planet, z których da się odtworzyć datę urodzenia. Miejscowość nie jest wysyłana."
+        backUrl="/astrologia"
+        onFollowUp={() => {
+          ai.continueFrom(summary.turns);
+          setTab('ai');
+          requestAnimationFrame(() =>
+            document.getElementById('horoskop-panel')?.scrollIntoView({ block: 'start' })
+          );
+        }}
+      />
       <section className="container birth-section" aria-labelledby="horoscope-core">
         <h2 id="horoscope-core" className="section-title">
           Punkty wyjścia

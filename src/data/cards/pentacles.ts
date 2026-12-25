@@ -248,7 +248,7 @@ export const PENTACLES_CARDS: TarotCard[] = [
         'As Denarów silnie wzmacnia sąsiednie karty Dworu Denarów, obiecując trwały sukces finansowy; w towarzystwie Wieży lub Pięciu Denarów ostrzega, że nowa szansa wyłoni się dopiero po koniecznym rozpadzie przestarzałego układu.',
       reflectionQuestions: [
         'Jaka konkretna okazja czeka tuż przed moimi oczami, choć z przyzwyczajenia nazywam ją zbyt skromną?',
-        'Czy jestem gotów naprawdę przyjąć dostatek i związaną z nim odpowiedzialność, czy nieświadomie go odrzucam?',
+        'Czy naprawdę umiem przyjąć dostatek i związaną z nim odpowiedzialność, czy nieświadomie go odrzucam?',
         'Jakie pierwsze małe działanie zamieni dziś mój pomysł w namacalny fakt?',
         'Czym dla mnie różni się prawdziwe poczucie bezpieczeństwa od gromadzenia rzeczy ze strachu?',
         'Jakie wartości reprezentuje „lilia” czystych intencji w moich obecnych celach zawodowych?',
@@ -1019,7 +1019,7 @@ export const PENTACLES_CARDS: TarotCard[] = [
         'W której sferze mylę kontrolę nad otoczeniem z wewnętrznym spokojem?',
       ],
       affirmation:
-        'Jestem bezpieczny nawet w ruchu; mądrze chronię swoje zasoby, lecz pozwalam życiu i obfitości swobodnie przeze mnie przepływać.',
+        'Czuję się bezpiecznie nawet w ruchu; mądrze chronię swoje zasoby, lecz pozwalam życiu i obfitości swobodnie przeze mnie przepływać.',
     },
   },
   {
@@ -1274,7 +1274,7 @@ export const PENTACLES_CARDS: TarotCard[] = [
         'Kto idzie teraz obok mnie w chłodzie i jak możemy ogrzać się nawzajem?',
       ],
       affirmation:
-        'Nawet w trudnym czasie nie jestem sam; pozwalam sobie unieść wzrok, zobaczyć drzwi wsparcia i przyjąć pomoc z godnością.',
+        'Nawet w trudnym czasie mam przy sobie innych; pozwalam sobie unieść wzrok, zobaczyć drzwi wsparcia i przyjąć pomoc z godnością.',
     },
   },
   {
@@ -1391,7 +1391,7 @@ export const PENTACLES_CARDS: TarotCard[] = [
         summary:
           'Odwrócona Szóstka Denarów ujawnia skrzywienie na szalkach wagi: nieuczciwy podział, długi trudne do spłacenia, pomoc z ukrytym warunkiem lub poczucie, że stale dajesz więcej, niż dostajesz w zamian.',
         blockagesAndDelays:
-          'Często wskazuje na odmowę kredytu lub dofinansowania, niewdzięczność ze strony osoby, której pomogłeś, zaniżoną pensję, wyzysk albo próbę wyłudzenia pieniędzy. Może też oznaczać nadmierne rozdawanie siebie do punktu wyczerpania własnych zasobów.',
+          'Często wskazuje na odmowę kredytu lub dofinansowania, niewdzięczność ze strony osoby, która dostała od ciebie pomoc, zaniżoną pensję, wyzysk albo próbę wyłudzenia pieniędzy. Może też oznaczać nadmierne rozdawanie siebie do punktu wyczerpania własnych zasobów.',
         internalVsExternal:
           'Na zewnątrz widzisz niesprawiedliwość lub brak równego wkładu. Wewnątrz jednak sprawdź, czy nie pomagasz ludziom dlatego, że boisz się zostać odrzuconym, albo czy z dumy nie odrzucasz uczciwego wsparcia.',
         pathToBalance:
@@ -1636,7 +1636,7 @@ export const PENTACLES_CARDS: TarotCard[] = [
         summary:
           'Siódemka Denarów jest kartą cierpliwości, długofalowego inwestowania i spokojnej oceny dotychczasowych rezultatów. Skye Alexander porównuje ją do chwili, gdy po miesiącach starań robisz krok w tył i zadajesz trzeźwe pytanie: „czy mój zwrot z inwestycji energii jest wystarczający?”. W ujęciu otylia.pl karta zapowiada stopniowy rozwój, oczekiwanie na pieniądze, wyniki egzaminów lub decyzję urzędową, a także przestrzega przed poganianiem procesów, które muszą dojrzeć we własnym tempie.',
         lifeSituation:
-          'Włożyłeś już sporo czasu, pieniędzy albo serca w określony projekt, związek lub naukę i zbliżasz się do punktu kontrolnego. Efekty już kiełkują, ale nie są jeszcze pełne — dlatego pojawia się lekkie znużenie lub pokusa, by wszystko rzucić. Karta radzi usiąść z faktami, ocenić, co działa świetnie, a co wymaga przycięcia pędów.',
+          'Projekt, związek lub nauka kosztowały cię już sporo czasu, pieniędzy albo serca, a teraz zbliżasz się do punktu kontrolnego. Efekty już kiełkują, ale nie są jeszcze pełne — dlatego pojawia się lekkie znużenie lub pokusa, by wszystko rzucić. Karta radzi usiąść z faktami, ocenić, co działa świetnie, a co wymaga przycięcia pędów.',
         attitudesAndEnergy:
           'Dominuje rozwaga, wytrwałość i pragmatyczna samoocena. Nie ulegasz już gorączce początkowego entuzjazmu; patrzysz oczami doświadczonego ogrodnika, który szanuje prawa wzrostu.',
         shadowOrWarning:
@@ -1654,7 +1654,7 @@ export const PENTACLES_CARDS: TarotCard[] = [
       },
       adviceAndCardOfTheDay: {
         uprightAdvice:
-          'Zatrzymaj się dziś na moment i zrób uczciwy bilans: co już urosło dzięki twojej pracy? Bądź cierpliwy — nie wyrywaj rośliny, by sprawdzać korzenie.',
+          'Zatrzymaj się dziś na moment i zrób uczciwy bilans: co już urosło dzięki twojej pracy? Zachowaj cierpliwość — nie wyrywaj rośliny, by sprawdzać korzenie.',
         reversedAdvice:
           'Nie działaj pod wpływem frustracji ani nie podejmuj dziś gwałtownych rezygnacji, ale nazwij jasno, gdzie marnujesz energię na coś bez przyszłości. Czas na mądrą korektę kursu.',
       },
@@ -1772,7 +1772,7 @@ export const PENTACLES_CARDS: TarotCard[] = [
       readingInSpreadTip:
         'W towarzystwie Ósemki Denarów zachęca do kontynuowania pracy i szlifowania umiejętności; przy Ósemce Kielichów sygnalizuje, że bilans wypadł ujemnie i pora odejść w poszukiwaniu żyźniejszej gleby.',
       reflectionQuestions: [
-        'Czy jestem naprawdę cierpliwy, czy jedynie boję się podjąć decyzję o zmianie kursu?',
+        'Czy to naprawdę cierpliwość, czy jedynie boję się podjąć decyzję o zmianie kursu?',
         'Które owoce mojego wysiłku już leżą „u moich stóp”, choć nie doceniam ich rozmiaru?',
         'Jaką rzecz w moim życiu muszę po prostu zostawić w spokoju, by mogła dojrzeć?',
         'Czy za rok będę wdzięczny sobie za kontynuowanie tego projektu w obecnej formie?',
@@ -1893,7 +1893,7 @@ export const PENTACLES_CARDS: TarotCard[] = [
       },
       reversed: {
         summary:
-          'Odwrócona Ósemka Denarów sygnalizuje spadek jakości lub wypalenie w rutynie: albo pracujesz bez serca, niedbale i po łebkach, albo przeciwnie — wpadłeś w pułapkę pracoholizmu i jałowego poprawiania drobiazgów.',
+          'Odwrócona Ósemka Denarów sygnalizuje spadek jakości lub wypalenie w rutynie: albo pracujesz bez serca, niedbale i po łebkach, albo przeciwnie — wpadasz w pułapkę pracoholizmu i jałowego poprawiania drobiazgów.',
         blockagesAndDelays:
           'Błędy wynikające z nudy i pośpiechu, brak poczucia sensu w powtarzalnej pracy, nieukończony kurs lub rozproszenie na zbyt wiele błahych zajęć. Może również wskazywać na brak właściwego wynagrodzenia za ogromny nakład rzetelnej roboty.',
         internalVsExternal:
@@ -1905,7 +1905,7 @@ export const PENTACLES_CARDS: TarotCard[] = [
         uprightAdvice:
           'Skup się dziś na jednej konkretnej rzeczy i wykonaj ją najlepiej, jak potrafisz. Zainwestuj czas w naukę detalu — cierpliwa praktyka przyniesie ci spokój i wymierną korzyść.',
         reversedAdvice:
-          'Nie poprawiaj w nieskończoność czegoś, co jest już wystarczająco dobre — albo przerwij rutynę, w której dawno zgubiłeś entuzjazm. Zrób sobie przerwę i spójrz na swoją pracę z daleka.',
+          'Nie poprawiaj w nieskończoność czegoś, co jest już wystarczająco dobre — albo przerwij rutynę, w której od dawna brakuje entuzjazmu. Zrób sobie przerwę i spójrz na swoją pracę z daleka.',
       },
     },
     contextualInterpretations: {
@@ -2134,9 +2134,9 @@ export const PENTACLES_CARDS: TarotCard[] = [
         summary:
           'Dziewiątka Denarów to karta samowystarczalności, dobrobytu wypracowanego własnym wysiłkiem, wewnętrznej elegancji oraz spokojnego cieszenia się życiem. Skye Alexander nazywa ją symbolem kobiety (i każdego człowieka), który nie musi już niczego nikomu udowadniać ani polegać na czyjejś łasce. Tradycja otylia.pl często podkreśla, że karta zapowiada nagrodę finansową, wysoki standard życia, komfort, samodzielne mieszkanie, podróż z klasą, niezależność zawodową i miłość do przyrody.',
         lifeSituation:
-          'Zebrałeś już owoce dyscypliny z Ósemki Denarów i możesz nareszcie odetchnąć w swoim ogrodzie. Masz własne pieniądze, ugruntowaną pozycję, poczucie godności i czas na małe luksusy — dobrą kawę, sztukę, ogród, spokojny wyjazd. Cieszysz się również własnym towarzystwem, bo nie potrzebujesz tłumów, by czuć się w pełni wartościowo.',
+          'Masz już owoce dyscypliny z Ósemki Denarów i możesz nareszcie odetchnąć w swoim ogrodzie. Masz własne pieniądze, ugruntowaną pozycję, poczucie godności i czas na małe luksusy — dobrą kawę, sztukę, ogród, spokojny wyjazd. Cieszysz się również własnym towarzystwem, bo nie potrzebujesz tłumów, by czuć się w pełni wartościowo.',
         attitudesAndEnergy:
-          'To postawa dojrzałego spokoju, samokontroli, estetyki i zdrowych granic. Jesteś życzliwy, lecz wybredny — wybierasz wyłącznie to, co naprawdę ma jakość.',
+          'To postawa dojrzałego spokoju, samokontroli, estetyki i zdrowych granic. Masz w sobie życzliwość, ale też wymagania — wybierasz wyłącznie to, co naprawdę ma jakość.',
         shadowOrWarning:
           'Cieniem Dziewiątki Denarów bywa emocjonalne odgrodzenie się od świata w zbyt doskonałym ogrodzie lub przekonanie, że prosić kogoś o pomoc to słabość. Czasem warto uchylić furtkę winnicy i zaprosić do środka drugiego człowieka.',
       },
@@ -2152,7 +2152,7 @@ export const PENTACLES_CARDS: TarotCard[] = [
       },
       adviceAndCardOfTheDay: {
         uprightAdvice:
-          'Zatrzymaj się dziś i świadomie naciesz tym, co już osiągnąłeś. Podaruj sobie odrobinę piękna, ciszy i wysokiej jakości — zapracowałeś na ten spokój.',
+          'Zatrzymaj się dziś i świadomie naciesz tym, co już masz. Podaruj sobie odrobinę piękna, ciszy i wysokiej jakości — ten spokój to efekt twojej pracy.',
         reversedAdvice:
           'Zrezygnuj dziś z jednego wydatku „dla efektu” i sprawdź, co naprawdę daje ci poczucie godności i wolności. Nie szukaj ratunku na zewnątrz tam, gdzie możesz odbudować własny grunt.',
       },
@@ -2269,7 +2269,7 @@ export const PENTACLES_CARDS: TarotCard[] = [
     practicalGuidance: {
       dailyEnergyWork: [
         'Spraw sobie dziś jeden mały rytuał wysokiej jakości bez pośpiechu: dobrą herbatę w ulubionej filiżance, spacer w parku, muzykę na żywo lub zadbanie o przestrzeń wokół siebie.',
-        'Wypisz trzy obszary życia, w których osiągnąłeś już pełną samowystarczalność, i wyraźnie doceń swoją drogę.',
+        'Wypisz trzy obszary życia, w których masz już pełną samowystarczalność, i wyraźnie doceń swoją drogę.',
         'Obserwuj jedną rzecz w swoim zachowaniu niczym „sokoła” — gdzie zachowujesz dyscyplinę, która naprawdę służy twojej wolności?',
         'Jeśli zwykle wszystko robisz sam, zrób dziś mały eksperyment i zaproś zaufaną osobę do swojego „ogrodu” na spokojną rozmowę.',
       ],
@@ -2282,7 +2282,7 @@ export const PENTACLES_CARDS: TarotCard[] = [
         'Czym dla mnie jest prawdziwy luksus — rzeczą do kupienia czy stanem spokoju i autonomii?',
       ],
       affirmation:
-        'Z wdzięcznością smakuję owoce mojej dyscypliny; jestem samowystarczalny, spokojny i otwarty na prawdziwe piękno życia.',
+        'Z wdzięcznością smakuję owoce mojej dyscypliny; mam w sobie samodzielność, spokój i otwartość na prawdziwe piękno życia.',
     },
   },
   {
@@ -2537,7 +2537,7 @@ export const PENTACLES_CARDS: TarotCard[] = [
         'Jakie dziedzictwo chcę po sobie zostawić w pamięci ludzi, których kocham?',
       ],
       affirmation:
-        'Jestem zakorzeniony w obfitości i mądrości; z miłością buduję trwały fundament służący mnie i przyszłym pokoleniom.',
+        'Mam korzenie w obfitości i mądrości; z miłością buduję trwały fundament służący mnie i przyszłym pokoleniom.',
     },
   },
   {
@@ -3168,7 +3168,7 @@ export const PENTACLES_CARDS: TarotCard[] = [
         summary:
           'Odwrócona Królowa Denarów mówi o przeciążeniu i utracie równowagi między pracą a troską o siebie, albo o cieniu: nadmiernym skupieniu na komforcie i wyglądzie, zazdrości, niegospodarności i manipulowaniu poprzez opiekę.',
         blockagesAndDelays:
-          'Chaos w finansach domowych, trudność w pogodzeniu obowiązków zawodowych z rodziną, lęk przed brakiem bezpieczeństwa albo poczucie, że jesteś wykorzystywany przez bliskich jako darmowe wsparcie.',
+          'Chaos w finansach domowych, trudność w pogodzeniu obowiązków zawodowych z rodziną, lęk przed brakiem bezpieczeństwa albo poczucie, że bliscy wykorzystują cię jako darmowe wsparcie.',
         internalVsExternal:
           'Zewnętrznie wciąż możesz robić dobrą minę i obsługiwać wszystkich wokół. Wewnątrz jednak rośnie wyczerpanie, rozżalenie i poczucie, że nikt nie pyta, czego ty sam potrzebujesz.',
         pathToBalance:
@@ -3176,7 +3176,7 @@ export const PENTACLES_CARDS: TarotCard[] = [
       },
       adviceAndCardOfTheDay: {
         uprightAdvice:
-          'Stwórz dziś wokół siebie ciepło i konkretny porządek. Ugotuj odżywczy posiłek, uporządkuj domowy budżet, bądź życzliwy dla bliskich i zwierząt — i pamiętaj, że troska o ciało to również troska o duszę.',
+          'Stwórz dziś wokół siebie ciepło i konkretny porządek. Ugotuj odżywczy posiłek, uporządkuj domowy budżet, okaż życzliwość bliskim i zwierzętom — i pamiętaj, że troska o ciało to również troska o duszę.',
         reversedAdvice:
           'Przestań ratować i wyręczać wszystkich wokół kosztem własnych sił. Zadbaj dziś najpierw o siebie: odpocznij, odmów jednemu nadprogramowemu zadaniu i wróć do spokojnej prostoty.',
       },
@@ -3433,7 +3433,7 @@ export const PENTACLES_CARDS: TarotCard[] = [
         uprightAdvice:
           'Podejmij dziś decyzję jak spokojny, dalekowzroczny strateg. Kieruj się jakością, dotrzymuj umów, chroń swoje zasoby i nie wahaj się zainwestować w coś, co ma solidne fundamenty.',
         reversedAdvice:
-          'Uważaj dziś na pokusę nieuczciwego skrótu lub surowego narzucania innym swojej woli. Sprawdź, czy pieniądze służą twoim wartościom — czy to ty stałeś się ich sługą.',
+          'Uważaj dziś na pokusę nieuczciwego skrótu lub surowego narzucania innym swojej woli. Sprawdź, czy pieniądze służą twoim wartościom — czy to ty służysz im.',
       },
     },
     contextualInterpretations: {

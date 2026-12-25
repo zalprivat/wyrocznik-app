@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from
 import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom';
 import { useAiChat } from '../ai/chat';
 import { cardContext } from '../ai/contexts';
+import { CARD_SUMMARY } from '../ai/summaries';
 import { NUMBER_GENITIVE } from '../data/numerology';
 import { ALL_CARDS, getAdjacentCards, getCardBySlug, getRelatedNumerologyCards } from '../data';
 import { getCardTone } from '../data/cardTones';
@@ -12,6 +13,7 @@ import { cardMetadata, cardNumeral, numberedCardName, SUIT_TABS } from '../utils
 import { getCorrespondenceSymbols, getSymbolsForDetail } from '../utils/symbolLinks';
 import type { TarotCard } from '../types/tarot';
 import { AiPanel } from '../components/AiPanel';
+import { AiSummary } from '../components/AiSummary';
 import { CollageBackground } from '../components/CollageBackground';
 import { CardLink } from '../components/CardLink';
 import { ResonanceShape } from '../components/diagrams/ResonanceShape';
@@ -58,33 +60,41 @@ function backLabel(url: string): string {
   return 'Wróć do wyszukiwarki';
 }
 
-function CardConversation({ card, isReversed }: { card: TarotCard; isReversed: boolean }) {
-  const ai = useAiChat({ context: cardContext(card, isReversed) });
-  if (ai.status === 'unavailable') return null;
+function CardAi({ card, isReversed }: { card: TarotCard; isReversed: boolean }) {
+  const context = cardContext(card, isReversed);
+  const ai = useAiChat({ context });
+  const summary = useAiChat({ context, thread: 'podsumowanie' });
+  const backUrl = `/karta/${card.slug}${isReversed ? '?orientacja=odwrocona' : ''}`;
   return (
-    <section className="container section" aria-labelledby="card-ai">
-      <h2 id="card-ai" className="section-title">
-        Zapytaj AI o tę kartę
-      </h2>
-      <AiPanel
-        ai={ai}
-        questions={[
-          {
-            label: 'Pokaż ją na przykładach',
-            prompt:
-              'Podaj trzy krótkie scenki z codzienności, w których widać tę kartę w oglądanej pozycji: w relacji, w pracy i w pracy nad sobą. Przy każdej wskaż symbol z obrazu, który to pokazuje.',
-          },
-          {
-            label: 'Pomóż mi ją zapamiętać',
-            prompt:
-              'Pomóż nauczyć się tej karty. Wskaż na obrazie trzy zaczepienia dla pamięci i jedno zdanie, które łączy je ze znaczeniem prostym i odwróconym. Potem zadaj jedno pytanie sprawdzające i poczekaj na odpowiedź.',
-          },
-        ]}
-        placeholder="Na przykład: czym różni się od podobnej karty?"
-        sends="Do AI trafiają opis karty i Twoje pytania. Dziennik karty zostaje na urządzeniu."
-        backUrl={`/karta/${card.slug}${isReversed ? '?orientacja=odwrocona' : ''}`}
-      />
-    </section>
+    <AiSummary
+      ai={summary}
+      question={CARD_SUMMARY}
+      title="Karta w skrócie"
+      invitation="Sedno karty w oglądanej pozycji, przykład ze zwykłego dnia, jeden szczegół obrazu i mała rzecz do zrobienia."
+      sends="Do AI trafiają opis karty i Twoje pytania. Dziennik karty zostaje na urządzeniu."
+      backUrl={backUrl}
+      onFollowUp={() => ai.continueFrom(summary.turns)}
+      conversation={
+        <AiPanel
+          ai={ai}
+          questions={[
+            {
+              label: 'Pokaż ją na przykładach',
+              prompt:
+                'Podaj trzy krótkie scenki z codzienności, w których widać tę kartę w oglądanej pozycji: w relacji, w pracy i w pracy nad sobą. Przy każdej wskaż symbol z obrazu, który to pokazuje.',
+            },
+            {
+              label: 'Pomóż mi ją zapamiętać',
+              prompt:
+                'Pomóż nauczyć się tej karty. Wskaż na obrazie trzy zaczepienia dla pamięci i jedno zdanie, które łączy je ze znaczeniem prostym i odwróconym. Potem zadaj jedno pytanie sprawdzające i poczekaj na odpowiedź.',
+            },
+          ]}
+          placeholder="Na przykład: czym różni się od podobnej karty?"
+          sends="Do AI trafiają opis karty i Twoje pytania. Dziennik karty zostaje na urządzeniu."
+          backUrl={backUrl}
+        />
+      }
+    />
   );
 }
 
@@ -457,7 +467,7 @@ export function CardDetailPage() {
                         ))}
                     </dl>
                   </div>
-                  <Link to="/wiedza" className="text-link">
+                  <Link to="/wiedza?dzial=droga" className="text-link">
                     Zobacz całą drogę Głupca
                   </Link>
                 </div>
@@ -632,6 +642,8 @@ export function CardDetailPage() {
         </section>
       </div>
 
+      <CardAi key={card.slug} card={card} isReversed={isReversed} />
+
       <section className="wash-strip" aria-labelledby="spheres-heading">
         <h2 id="spheres-heading" className="sr-only">
           Sfery życia
@@ -717,8 +729,6 @@ export function CardDetailPage() {
           </div>
         </div>
       </section>
-
-      <CardConversation key={card.slug} card={card} isReversed={isReversed} />
 
       <nav className="container deck-nav" aria-labelledby="deck-nav-heading">
         <h2 id="deck-nav-heading">Następne karty w talii</h2>

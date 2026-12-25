@@ -207,7 +207,7 @@ export const OBJECT_SYMBOLS: TarotSymbol[] = [
       'Święty Paweł zalecał zbroję z wiary i sprawiedliwości. W psychologii Wilhelm Reich nazwał pancerzem charakteru napięcia, które chronią przed uczuciem.',
     light: 'Gotowość, dyscyplina, zdrowa odporność.',
     shadow: 'Ciągła mobilizacja, niedostępność, walka po zakończeniu wojny.',
-    question: 'Przed kim jestem uzbrojony, chociaż już nie walczymy?',
+    question: 'Przed kim noszę zbroję, chociaż już nie walczymy?',
     related: ['jezdziec', 'miecz', 'nagosc'],
     cards: { by: 'detail', pattern: /zbroj\w*|pancerz/ },
   },

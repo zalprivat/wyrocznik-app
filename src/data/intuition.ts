@@ -198,7 +198,7 @@ export const MONTH_DAYS: MonthDay[] = [
   { title: 'Światło trudnej karty', task: 'Wróć do karty, którą w pierwszym dniu trudno było polubić. Znajdź sytuację, w której byłaby dobrą wiadomością.', link: { to: '/spis?grupa=major', label: 'Otwórz Wielkie Arkana' } },
   { title: 'Cztery asy', task: 'Połóż obok siebie cztery asy. Każdemu daj jedno zdanie, zaczynające się kolejno od: chcę, czuję, myślę, mam.', link: { to: '/wiedza?dzial=czytanie&rozdzial=poziomy', label: 'Poznaj cztery poziomy' } },
   { title: 'Liczba i kolor', task: 'Wybierz liczbę od jednego do dziesięciu i prześledź ją w czterech kolorach. Zapisz, co się powtarza.', link: { to: '/numerologia?dzial=siatka', label: 'Otwórz siatkę liczb' } },
-  { title: 'Droga Głupca', task: 'Przeczytaj jeden krąg Wielkich Arkanów i zaznacz stację, na której jesteś teraz.', link: { to: '/wiedza', label: 'Wejdź na drogę' } },
+  { title: 'Droga Głupca', task: 'Przeczytaj jeden krąg Wielkich Arkanów i zaznacz stację, na której jesteś teraz.', link: { to: '/wiedza?dzial=droga', label: 'Wejdź na drogę' } },
   { title: 'Szesnaście postaci', task: 'Dopasuj karty dworskie do czterech osób z książek lub filmów. Potem znajdź tę, która dziś najlepiej opisuje ciebie.', link: { to: '/wiedza?dzial=czytanie&rozdzial=dworskie', label: 'Poznaj dwór' } },
   { title: 'Rozmowa przy stole', task: 'Wylosuj dwie karty dworskie i napisz krótki dialog. O co by się spierały, a w czym by sobie pomogły?', link: { to: '/wiedza?dzial=czytanie&rozdzial=dworskie', label: 'Porównaj postacie' } },
   { title: 'Karta do góry nogami', task: 'Odwróć kartę dnia i przeczytaj ją czterema metodami. Wybierz tę, która mówi do ciebie najwyraźniej.', link: { to: '/wiedza?dzial=czytanie&rozdzial=odwrocone', label: 'Wypróbuj cztery metody' } },

@@ -3,13 +3,17 @@ import { Link } from 'react-router-dom';
 import type { AiChat, AiQuestion } from '../ai/chat';
 import {
   AI_MODELS,
+  aiErrorDetails,
   aiName,
   chooseModel,
   connectKey,
   currentModel,
   describeAiError,
   forgetKey,
+  testConnection,
   type AiModel,
+  type ConnectionStep,
+  useAiStatus,
 } from '../ai/client';
 import { ALL_CARDS } from '../data';
 import { TAROT_SPREADS } from '../data/spreads';
@@ -88,7 +92,7 @@ export function AiPanel({ ai, questions, placeholder, sends, onAddToNote, backUr
                     type="button"
                     className="text-btn"
                     onClick={() => {
-                      onAddToNote(turn.text.replace(/^#+ /gm, '').replace(/(\*{1,2})(\S[^*\n]*)\1/g, '$2'));
+                      onAddToNote(plainText(turn.text));
                       setNoted(i);
                     }}
                   >
@@ -109,7 +113,7 @@ export function AiPanel({ ai, questions, placeholder, sends, onAddToNote, backUr
       <div role="status" className="ai-status">
         {pending && (
           <>
-            <p className="note">{pending.answer ? `${name} pisze.` : `${name} czyta i układa odpowiedź.`}</p>
+            <p className="note">{describePending(ai)}</p>
             <button type="button" className="text-btn" onClick={ai.stop}>
               Zatrzymaj
             </button>
@@ -118,15 +122,9 @@ export function AiPanel({ ai, questions, placeholder, sends, onAddToNote, backUr
         {!pending && ai.truncated && (
           <p className="note">Odpowiedź została ucięta, bo była za długa. Poproś o ciąg dalszy.</p>
         )}
-        {error && (
-          <>
-            <p>{error.text}</p>
-            <button type="button" className="text-btn" onClick={() => void ai.ask(error.question)}>
-              Spróbuj ponownie
-            </button>
-          </>
-        )}
+        {!pending && ai.substitute && <SubstituteNote model={ai.substitute} />}
       </div>
+      {error && <AiProblem error={error} onRetry={() => void ai.ask(error.question)} />}
 
       <form className="ai-form" onSubmit={submit}>
         <label htmlFor={inputId}>{turns.length > 0 ? 'Dopytaj' : 'Zapytaj po swojemu'}</label>
@@ -168,6 +166,7 @@ export function AiPanel({ ai, questions, placeholder, sends, onAddToNote, backUr
       {status === 'key' && editing && (
         <div className="ai-setup">
           <ModelChoice />
+          <ConnectionTest />
           <button type="button" className="text-btn" onClick={forgetKey}>
             Usuń klucz z tego urządzenia
           </button>
@@ -177,6 +176,93 @@ export function AiPanel({ ai, questions, placeholder, sends, onAddToNote, backUr
         {sends} Odpowiedzi tworzy {name}, model AI firmy {name === 'Claude' ? 'Anthropic' : 'Google'}.
         Może się mylić, więc traktuj je jako punkt wyjścia do własnego odczytu.
       </p>
+    </div>
+  );
+}
+
+/** Co dzieje się podczas czekania na odpowiedź. */
+export function describePending({ pending, status }: AiChat): string {
+  const name = aiName(status);
+  if (pending?.answer) return `${name} pisze.`;
+  if (pending?.switched) return 'Wybrany model nie odpowiada. Pytam następny.';
+  return `${name} czyta i układa odpowiedź.`;
+}
+
+export function SubstituteNote({ model }: { model: string }) {
+  return (
+    <p className="note">
+      Wybrany model nie odpowiadał, więc odpowiedź napisał {model}. Przez kilka minut będzie pytany
+      jako pierwszy.
+    </p>
+  );
+}
+
+export function AiProblem({
+  error,
+  onRetry,
+}: {
+  error: NonNullable<AiChat['error']>;
+  onRetry: () => void;
+}) {
+  return (
+    <div className="ai-problem" role="alert">
+      <p>{error.text}</p>
+      <button type="button" className="btn" onClick={onRetry}>
+        Spróbuj ponownie
+      </button>
+      {error.details.length > 0 && (
+        <details className="table-settings">
+          <summary>Szczegóły błędu</summary>
+          <ul className="ai-codes">
+            {error.details.map((line, i) => (
+              <li key={i}>{line}</li>
+            ))}
+          </ul>
+          <ConnectionTest />
+        </details>
+      )}
+    </div>
+  );
+}
+
+/** Sprawdza internet, klucz i modele, a wynik pokazuje krok po kroku. */
+function ConnectionTest() {
+  const status = useAiStatus();
+  const [steps, setSteps] = useState<ConnectionStep[]>([]);
+  const [busy, setBusy] = useState(false);
+  // Test wymaga zapisanego klucza.
+  if (status !== 'key') return null;
+
+  async function run() {
+    setSteps([]);
+    setBusy(true);
+    try {
+      await testConnection((step) => setSteps((previous) => [...previous, step]));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="ai-test">
+      <button type="button" className="btn" disabled={busy} onClick={() => void run()}>
+        {busy ? 'Sprawdzam połączenie' : 'Sprawdź połączenie'}
+      </button>
+      <dl className="ai-codes" aria-live="polite">
+        {steps.map((step) => (
+          <div key={step.label}>
+            <dt>{step.label}</dt>
+            <dd className={step.ok ? undefined : 'is-failed'}>{step.text}</dd>
+          </div>
+        ))}
+      </dl>
+      {!busy && steps.length > 0 && (
+        <p className="note">
+          {steps[steps.length - 1].ok
+            ? 'Połączenie działa. Możesz zadać pytanie.'
+            : 'Żaden krok nie zakończył się odpowiedzią. Kod obok mówi, co odpowiedział serwer.'}
+        </p>
+      )}
     </div>
   );
 }
@@ -207,10 +293,13 @@ function ModelChoice() {
   );
 }
 
-function AiSetup() {
+export function AiSetup() {
   const id = useId();
   const [key, setKey] = useState('');
-  const [state, setState] = useState<{ busy: boolean; error: string }>({ busy: false, error: '' });
+  const [state, setState] = useState<{ busy: boolean; error: string; details?: string[] }>({
+    busy: false,
+    error: '',
+  });
 
   async function submit(e: FormEvent) {
     e.preventDefault();
@@ -218,7 +307,7 @@ function AiSetup() {
     try {
       await connectKey(key.trim());
     } catch (reason) {
-      setState({ busy: false, error: describeAiError(reason) });
+      setState({ busy: false, error: describeAiError(reason), details: aiErrorDetails(reason) });
     }
   }
 
@@ -248,7 +337,16 @@ function AiSetup() {
         />
       </div>
       <ModelChoice />
-      {state.error && <p role="alert">{state.error}</p>}
+      {state.error && (
+        <div role="alert" className="text-block">
+          <p>{state.error}</p>
+          {state.details?.map((line) => (
+            <p key={line} className="note">
+              Kod błędu: {line}
+            </p>
+          ))}
+        </div>
+      )}
       <button type="submit" className="btn" disabled={state.busy || !key.trim()}>
         {state.busy ? 'Sprawdzam klucz' : 'Połącz'}
       </button>
@@ -262,6 +360,10 @@ function AiSetup() {
 }
 
 /* ---------- Tekst odpowiedzi ---------- */
+
+/** Odpowiedź bez znaków formatowania, do zwykłej notatki. */
+export const plainText = (text: string) =>
+  text.replace(/^#+ /gm, '').replace(/(\*{1,2})(\S[^*\n]*)\1/g, '$2');
 
 const LINKS = new Map<string, string>([
   ...ALL_CARDS.map((card) => [card.name.toLowerCase(), `/karta/${card.slug}`] as const),
@@ -295,7 +397,7 @@ const BULLET = /^\s*[-*•]\s+/;
 const NUMBER = /^\s*\d+[.)]\s+/;
 
 /** Zamienia prosty zapis z odpowiedzi na elementy strony; HTML nigdy nie jest wstawiany. */
-function AiText({ text, backUrl }: { text: string; backUrl?: string }) {
+export function AiText({ text, backUrl }: { text: string; backUrl?: string }) {
   const blocks: ReactNode[] = [];
   const rows = text.split('\n');
   for (let i = 0; i < rows.length; ) {

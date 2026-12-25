@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { useAiChat } from '../../ai/chat';
+import { useAiChat, type SavedChat } from '../../ai/chat';
 import { CATALOG_CONTEXT, historyContext } from '../../ai/contexts';
+import { HISTORY_SUMMARY } from '../../ai/summaries';
 import { CARDS_BY_SLUG } from '../../data';
 import { SPREAD_GUIDES } from '../../data/spreadGuides';
 import { getSpreadById, TAROT_SPREADS } from '../../data/spreads';
@@ -10,7 +11,8 @@ import { formatCardsPl } from '../../utils/cardLabels';
 import { loadReadings, type SavedReading } from '../../utils/readings';
 import { cardsOf, MIN_READINGS_FOR_STATS, monthOf } from '../../utils/readingStats';
 import { monthName, ReadingStats, type ReadingFilter } from './ReadingStats';
-import { AiPanel } from '../AiPanel';
+import { AiPanel, plainText } from '../AiPanel';
+import { AiSummary } from '../AiSummary';
 import { Eyebrow } from '../Eyebrow';
 import { Tabs } from '../Tabs';
 import { SpreadMiniDiagram } from './SpreadMiniDiagram';
@@ -162,13 +164,17 @@ const MIN_READINGS_FOR_AI = 3;
 function HistoryAnalysis({ readings }: { readings: SavedReading[] }) {
   const context = useMemo(() => historyContext(readings), [readings]);
   const ai = useAiChat({ context });
-  if (ai.status === 'unavailable') return null;
+  const summary = useAiChat({ context, thread: 'podsumowanie' });
   return (
-    <section className="wash-strip" aria-labelledby="history-ai">
-      <div className="container">
-        <h2 id="history-ai" className="section-title">
-          Wzorce w Twoich odczytach
-        </h2>
+    <AiSummary
+      ai={summary}
+      question={HISTORY_SUMMARY}
+      title="Wzorce w Twoich odczytach"
+      invitation="Tematy i karty, które wracają, oraz jedno pytanie, które warto teraz zadać."
+      sends="Do AI trafiają pytania, daty i karty z 30 ostatnich odczytów. Notatki zostają na urządzeniu."
+      backUrl="/rozklady?dzial=zapisane"
+      onFollowUp={() => ai.continueFrom(summary.turns)}
+      conversation={
         <AiPanel
           ai={ai}
           questions={[
@@ -187,8 +193,8 @@ function HistoryAnalysis({ readings }: { readings: SavedReading[] }) {
           sends="Do AI trafiają pytania, daty i karty z 30 ostatnich odczytów. Notatki zostają na urządzeniu."
           backUrl="/rozklady?dzial=zapisane"
         />
-      </div>
-    </section>
+      }
+    />
   );
 }
 
@@ -222,6 +228,7 @@ function SavedReadings() {
           </p>
         </div>
       </div>
+      {readings.length >= MIN_READINGS_FOR_AI && <HistoryAnalysis readings={readings} />}
       {readings.length >= MIN_READINGS_FOR_STATS && (
         <ReadingStats readings={readings} filter={filter} onFilter={setFilter} />
       )}
@@ -239,10 +246,13 @@ function SavedReadings() {
         )}
         <ReadingList readings={shown} />
       </div>
-      {readings.length >= MIN_READINGS_FOR_AI && <HistoryAnalysis readings={readings} />}
     </main>
   );
 }
+
+/** Pierwszy akapit podsumowania AI, czyli odpowiedź na pytanie. */
+const summaryLead = ({ turns }: SavedChat) =>
+  plainText(turns.at(-1)!.text.split(/^#/m)[0]).trim();
 
 function ReadingList({ readings }: { readings: SavedReading[] }) {
   if (readings.length === 0) {
@@ -285,6 +295,7 @@ function ReadingList({ readings }: { readings: SavedReading[] }) {
               </h2>
               {reading.intention.trim() && <p>{name}</p>}
               <p className="note">{cards.map((card) => card.name).join(', ')}</p>
+              {reading.summary && <p>{summaryLead(reading.summary)}</p>}
               {reading.note.trim() && <p className="saved-note">{reading.note.trim()}</p>}
             </div>
           </li>

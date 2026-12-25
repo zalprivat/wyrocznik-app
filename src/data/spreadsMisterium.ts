@@ -230,7 +230,7 @@ export const MISTERIUM_SPREADS: TarotSpread[] = [
       [50, 12, 'general', 'Główny wpływ', 'Siła odczuwalna tu i teraz.', 'Co najmocniej działa na tę sprawę?'],
       [20, 12, 'advice', 'Siły pomocne', 'Wsparcie w odkrywaniu prawdy.', 'Kto lub co mi pomoże?'],
       [80, 12, 'warning', 'Siły przeciwne', 'To, co zaciemnia obraz.', 'Co mnie zwodzi?'],
-      [20, 87, 'spiritual', 'W cieniu', 'Treść, która nadal pozostaje ukryta.', 'Na co jeszcze nie jestem gotów?'],
+      [20, 87, 'spiritual', 'W cieniu', 'Treść, która nadal pozostaje ukryta.', 'Na co jest jeszcze za wcześnie?'],
       [80, 87, 'future', 'Ujawnione', 'To, co wkrótce wyjdzie na jaw.', 'Co stanie się jasne?'],
       [50, 87, 'advice', 'Droga', 'Kierunek, który warto obrać.', 'Dokąd iść z tą wiedzą?'],
       [50, 62, 'spiritual', 'Dlaczego', 'Głębszy powód całej sytuacji.', 'Po co mi to doświadczenie?'],

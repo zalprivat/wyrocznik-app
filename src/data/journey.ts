@@ -97,7 +97,7 @@ export const JOURNEY: JourneyStation[] = [
     trap: 'Troska, która przeradza się w kontrolę lub ślepotę na wady ukochanych osób.',
     question: 'Co pielęgnuję, a co tylko kontroluję z miłości?',
     message:
-      'Zanim cokolwiek zmienisz, zapytaj, czego naprawdę pragniesz i co robiłeś dotąd wbrew sobie. Większość potrzebnych darów już masz, wystarczy z nich korzystać.',
+      'Zanim cokolwiek zmienisz, zapytaj, czego naprawdę pragniesz i co dotąd działo się wbrew tobie. Większość potrzebnych darów już masz, wystarczy z nich korzystać.',
     otherNames: 'Gospodyni, Władczyni, Córa Wszechmocy', astrology: 'Byk i Wenus', kabbalah: 'potrzeba uwielbienia',
     figure: 'królowa Wiktoria', places: 'pałace, festiwale, miejsca pełne ludzi',
     personUpright: 'matka, starsza siostra, życzliwa kobieta na stanowisku', personReversed: 'osoba, która rządzi emocjami innych',
@@ -214,7 +214,7 @@ export const JOURNEY: JourneyStation[] = [
     trap: 'Pozostanie w zawieszeniu, bo jest bezpieczne.',
     question: 'Co zobaczyłbym, gdybym przyjął, że jest dokładnie odwrotnie?',
     message:
-      'Jeśli świat stanął na głowie, spróbuj spojrzeć na niego z tej samej strony. Zachowaj spokój, nie zamykaj się w przeżyciach i bądź gotów ruszyć, gdy przyjdzie czas.',
+      'Jeśli świat stanął na głowie, spróbuj spojrzeć na niego z tej samej strony. Zachowaj spokój i gotowość do drogi, nie zamykaj się w przeżyciach i rusz, gdy przyjdzie czas.',
     otherNames: 'Powieszony, Duch Wszechmocnych Wód', astrology: 'Ryby i Neptun', kabbalah: 'doświadczenie',
     figure: 'Stanisław Ignacy Witkiewicz', places: 'miejsca, w których trzeba przeczekać',
     personUpright: 'człowiek zadumy, oddany uczeń', personReversed: 'ktoś trzymający się sztywnego planu',
@@ -292,7 +292,7 @@ export const JOURNEY: JourneyStation[] = [
     trap: 'Lęk, który zatrzymuje na progu, albo błądzenie wśród domysłów.',
     question: 'Czyje słowa słyszę, kiedy mówię sobie, że nie dam rady?',
     message:
-      'Obrazy i sny, które się pojawiają, niosą odpowiedzi na najprostsze pytania: kim jestem i dokąd idę. Dotarłeś zbyt daleko, by zawracać. Uważnie, krok za krokiem, idź głębiej.',
+      'Obrazy i sny, które się pojawiają, niosą odpowiedzi na najprostsze pytania: kim jestem i dokąd idę. To już zbyt daleko, by zawracać. Uważnie, krok za krokiem, idź głębiej.',
     otherNames: 'Luna, Dziecię Synów Wszechmocy', astrology: 'Rak i Księżyc', kabbalah: 'odbicie',
     figure: 'księżna Diana', places: 'brzeg wody, pracownia artysty, pokój dziecinny',
     personUpright: 'osoba oddana rodzinie i pracy dla innych', personReversed: 'ktoś przewrażliwiony, nierozumiejący swoich uczuć',
@@ -316,7 +316,7 @@ export const JOURNEY: JourneyStation[] = [
       'Dawny Głupiec słyszy wezwanie i wstaje, tak jak na początku, lecz już bez lęku. Ogląda całe życie i ocenia je z miłością, nie z surowością. Przyjmuje siebie oraz innych takimi, jacy są, i rozumie, że jego historia należy do większej całości. Drugi krąg się zamyka.',
     lesson: 'Rachunek sumienia ma sens dopiero wtedy, gdy towarzyszy mu życzliwość.',
     trap: 'Poczucie misji, które pozwala narzucać innym prawdę.',
-    question: 'Do czego jestem wzywany, nawet jeśli nikt tego nie zauważy?',
+    question: 'Co mnie wzywa, nawet jeśli nikt tego nie zauważy?',
     message:
       'To, co wydawało się wielkim problemem, maleje, gdy patrzysz szerzej. Słuchaj wewnętrznego głosu, wypełniaj swoje zadanie z godnością i pamiętaj o jego wadze.',
     otherNames: 'Sąd Boży, Duch Prapoczątkowego Ognia', astrology: 'Strzelec i Koziorożec, Jowisz i Saturn', kabbalah: 'nieśmiertelność',
@@ -331,7 +331,7 @@ export const JOURNEY: JourneyStation[] = [
     trap: 'Uznanie się za skończonego i użycie wpływu w złej sprawie.',
     question: 'Komu lub czemu wciąż odmawiam miejsca w swoim świecie?',
     message:
-      'Znalazłeś swoje miejsce i robisz to, co powinieneś. Przyjmij świat bez złudzeń i podziałów, a radość z bycia w drodze podaj dalej.',
+      'Masz swoje miejsce i robisz to, co powinieneś. Przyjmij świat bez złudzeń i podziałów, a radość z bycia w drodze podaj dalej.',
     otherNames: 'Korona Magów, Wielki Pośród Nocy Czasu', astrology: 'Wodnik i Uran', kabbalah: 'prawda',
     figure: 'Jezus z Nazaretu', places: 'zagranica, przestrzeń kosmiczna',
     personUpright: 'człowiek spełniony, który przekroczył własne ograniczenia', personReversed: 'silna osobowość, która prowadzi innych na manowce',

@@ -39,7 +39,7 @@ export const NUMBERS: NumberEntry[] = [
     value: 0,
     theme: 'Możliwość',
     essence: [
-      'Zero nie liczy niczego, a jednak bez niego nie da się zapisać dziesiątki. Tak samo działa w talii: Głupiec nie wnosi własnego wyniku, tylko zmienia położenie wszystkich pozostałych kart. Tam, gdzie się pojawia, pytanie „ile już mam” ustępuje pytaniu „na co jestem gotów lub gotowa”.',
+      'Zero nie liczy niczego, a jednak bez niego nie da się zapisać dziesiątki. Tak samo działa w talii: Głupiec nie wnosi własnego wyniku, tylko zmienia położenie wszystkich pozostałych kart. Tam, gdzie się pojawia, pytanie „ile już mam” ustępuje pytaniu „na co mam gotowość”.',
       'W odczycie zero oznacza chwilę przed decyzją. Nie jest obietnicą powodzenia ani ostrzeżeniem. Mówi, że sprawa nie ma jeszcze kształtu, więc można go wybrać, a doświadczenie z przeszłości pomoże mniej niż zwykle.',
     ],
     cycle:

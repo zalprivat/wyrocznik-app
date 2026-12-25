@@ -105,7 +105,7 @@ export const NUMEROLOGY_BASICS: KnowledgeSection[] = [
     id: 'redukcja',
     title: 'Redukcja',
     intro:
-      'Redukcja to dodawanie cyfr, aż zostanie jedna. Dzięki niej wszystkie karty poza Głupcem mieszczą się w dziewięciu rodzinach.',
+      'Redukcja to dodawanie cyfr, aż zostanie jedna. Dzięki niej wszystkie karty poza Głupcem mieszczą się w dziewięciu rodzinach. Wpisz rok, datę albo sumę kart i sprawdź, dokąd prowadzi.',
     table: {
       caption: 'Przykłady redukcji numerów kart',
       head: ['Karta', 'Obliczenie', 'Rodzina'],
@@ -122,6 +122,26 @@ export const NUMEROLOGY_BASICS: KnowledgeSection[] = [
         text: [
           'Redukcja niczego nie zastępuje. Diabeł pozostaje piętnastką, a szóstka dopowiada, czego dotyczy. Najpierw czytaj kartę, potem jej liczbę, a dopiero na końcu rodzinę.',
         ],
+      },
+    ],
+  },
+  {
+    id: 'imie',
+    title: 'Liczby w imieniu',
+    intro:
+      'W tabeli przypisywanej Pitagorasowi każda litera ma wartość od 1 do 9. Suma wszystkich liter, samych samogłosek i samych spółgłosek daje trzy liczby imienia.',
+    topics: [
+      {
+        term: 'Polskie litery',
+        text: ['Tabela powstała dla alfabetu łacińskiego bez znaków diakrytycznych. Dlatego ą liczy się tu jak a, a ł jak l. Y jest w polszczyźnie samogłoską.'],
+      },
+      {
+        term: 'Które imię',
+        text: ['Jedni liczą pełne imię i nazwisko z aktu urodzenia, inni to, którym się podpisujesz. Porównaj oba i sprawdź, co zmieniło się razem z nazwiskiem lub zdrobnieniem.'],
+      },
+      {
+        term: 'Imię a data',
+        text: ['Data urodzenia jest dana raz na zawsze, a imię można zmienić. Dlatego pierwszą czyta się jako zadanie, a drugie jako sposób, w jaki się je wykonuje.'],
       },
     ],
   },

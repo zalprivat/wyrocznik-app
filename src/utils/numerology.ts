@@ -15,7 +15,7 @@ function reduceTo(n: number, limit: number): number[] {
 }
 
 /** Redukcja do jednej cyfry, np. 19 → [19, 10, 1]. */
-function reduceToDigit(n: number): number[] {
+export function reduceToDigit(n: number): number[] {
   return reduceTo(n, 9);
 }
 

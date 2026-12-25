@@ -147,7 +147,7 @@ export const CUPS_CARDS: TarotCard[] = [
         upright:
           'Łagodny, korzystny przypływ pieniędzy lub wsparcia materialnego — często z projektu zrodzonego z pasji, darowizny, pomocy życzliwej osoby albo uczciwej rekomendacji. Sprzyja hojności połączonej z rozsądkiem.',
         reversed:
-          'Wydawanie pieniędzy pod wpływem emocji, poczucie straty lub brak wsparcia finansowego, na które liczyłeś. Lepiej unikać pożyczek opartych wyłącznie na współczuciu bez jasnych ustaleń.',
+          'Wydawanie pieniędzy pod wpływem emocji, poczucie straty lub brak wsparcia finansowego, na które można było liczyć. Lepiej unikać pożyczek opartych wyłącznie na współczuciu bez jasnych ustaleń.',
       },
       spiritualDevelopment: {
         upright:
@@ -467,7 +467,7 @@ export const CUPS_CARDS: TarotCard[] = [
     },
     practicalGuidance: {
       dailyEnergyWork: [
-        'Napisz lub powiedz dziś jednej ważnej osobie konkretnie, za co jesteś jej wdzięczny.',
+        'Napisz lub powiedz dziś jednej ważnej osobie konkretnie, za co czujesz do niej wdzięczność.',
         'Przeprowadź rozmowę, w której przez pięć minut wyłącznie słuchasz, nie przerywając i nie przygotowując obrony.',
         'Stań przed lustrem i złóż samemu sobie jedną prostą, realną obietnicę troski na ten tydzień.',
       ],
@@ -476,7 +476,7 @@ export const CUPS_CARDS: TarotCard[] = [
       reflectionQuestions: [
         'Czy w mojej najważniejszej relacji daję i przyjmuję w podobnej proporcji?',
         'Co pozwala mi poczuć się bezpiecznie przy drugim człowieku bez ukrywania siebie?',
-        'Czy istnieje osoba, z którą jestem gotów uczciwie się pojednać?',
+        'Czy istnieje osoba, z którą chcę się uczciwie pojednać?',
         'W jaki sposób pielęgnuję dziś zgodę między własnym sercem a rozumem?',
       ],
       affirmation: 'Przyciągam i tworzę relacje oparte na szacunku, szczerości i wzajemnej miłości.',
@@ -626,7 +626,7 @@ export const CUPS_CARDS: TarotCard[] = [
       },
       spiritualDevelopment: {
         upright:
-          'Rozwój poprzez wspólnotę, kręgi dzielenia się, taniec, śpiew i wdzięczność. Duchowość nabiera twarzy przyjaznych ludzi, przy których możesz być autentyczny.',
+          'Rozwój poprzez wspólnotę, kręgi dzielenia się, taniec, śpiew i wdzięczność. Duchowość nabiera twarzy przyjaznych ludzi, przy których możesz być sobą.',
         reversed:
           'Ryzyko zagubienia własnego głosu w grupie, sekciarskiego ciśnienia albo ulegania powierzchownej modzie duchowej zamiast osobistej pracy.',
       },
@@ -821,7 +821,7 @@ export const CUPS_CARDS: TarotCard[] = [
       },
       reversed: {
         summary:
-          'Odwrócona Czwórka Kielichów przynosi przebudzenie z letargu: mgła obojętności opada, wraca ciekawość świata i chęć wyjścia do ludzi. Zaczynasz dostrzegać szanse, które wcześniej omijałeś wzrokiem, albo świadomie podejmujesz decyzję o zakończeniu okresu wycofania.',
+          'Odwrócona Czwórka Kielichów przynosi przebudzenie z letargu: mgła obojętności opada, wraca ciekawość świata i chęć wyjścia do ludzi. Zaczynasz dostrzegać szanse, które wcześniej umykały twojej uwadze, albo świadomie podejmujesz decyzję o zakończeniu okresu wycofania.',
         blockagesAndDelays:
           'Wciąż może pojawiać się wahanie, czy na pewno warto znów zaryzykować zaangażowanie, lecz wewnętrzna bezwładność wyraźnie słabnie.',
         internalVsExternal:
@@ -833,7 +833,7 @@ export const CUPS_CARDS: TarotCard[] = [
         uprightAdvice:
           'Zatrzymaj się na uczciwą refleksję, dlaczego coś przestało cię cieszyć, a potem świadomie rozejrzyj się wokół. Dziś obok twojego nosa może przejść cenna propozycja.',
         reversedAdvice:
-          'Wykorzystaj przypływ świeżej energii i powiedz „tak” temu, co od dawna odkładałeś. Wyjdź z domu, odezwij się do ludzi i sprawdź, co naprawdę cię dziś porusza.',
+          'Wykorzystaj przypływ świeżej energii i powiedz „tak” temu, co od dawna odkładasz. Wyjdź z domu, odezwij się do ludzi i sprawdź, co naprawdę cię dziś porusza.',
       },
     },
     contextualInterpretations: {
@@ -851,7 +851,7 @@ export const CUPS_CARDS: TarotCard[] = [
         currentPath:
           'Brak wyzwań, wypalenie rutyną, zniechęcenie zadaniami lub niezauważenie szansy na awans i zmianę projektu. Dobre warunki obiektywnie mogą cię nie cieszyć, bo brakuje poczucia sensu.',
         professionsAndRoles:
-          'Praca analityczna w ciszy, archiwizacja, badania, praca zdalna wymagająca skupienia, a w negatywnym ujęciu — role, z których wyrosłeś i które wymagają odświeżenia.',
+          'Praca analityczna w ciszy, archiwizacja, badania, praca zdalna wymagająca skupienia, a w negatywnym ujęciu — role, które są już za ciasne i wymagają odświeżenia.',
         reversed:
           'Nowa oferta pracy, świeży projekt, powrót motywacji oraz odważna decyzja o zmianie stanowiska lub wyjściu ze strefy bezpiecznej nudy.',
       },
@@ -1060,7 +1060,7 @@ export const CUPS_CARDS: TarotCard[] = [
         summary:
           'Odwrócona Piątka Kielichów zwiastuje powolne, lecz autentyczne zdrowienie. Najgorsza fala bólu mija, pojawia się gotowość do przebaczenia sobie i innym, a wzrok zaczyna wreszcie dostrzegać dwa ocalałe puchary i most prowadzący na drugą stronę.',
         blockagesAndDelays:
-          'Czasem odwrócenie sygnalizuje też stłumioną żałobę, którą próbowałeś przeskoczyć zbyt szybko — wtedy cicho domaga się ona uznania, zanim naprawdę pójdziesz dalej.',
+          'Czasem odwrócenie sygnalizuje też stłumioną żałobę, którą ktoś próbował przeskoczyć zbyt szybko — wtedy cicho domaga się ona uznania, zanim naprawdę pójdziesz dalej.',
         internalVsExternal:
           'W sercu wciąż bywają blizny i dni gorszego nastroju, ale na zewnątrz wraca zdolność do uśmiechu, planowania przyszłości i przyjmowania wsparcia.',
         pathToBalance:
@@ -1305,7 +1305,7 @@ export const CUPS_CARDS: TarotCard[] = [
       },
       adviceAndCardOfTheDay: {
         uprightAdvice:
-          'Odezwij się do kogoś, o kim ciepło myślisz, zrób drobny bezinteresowny prezent lub wróć dziś na chwilę do czynności, którą uwielbiałeś jako dziecko.',
+          'Odezwij się do kogoś, o kim ciepło myślisz, zrób drobny bezinteresowny prezent lub wróć dziś na chwilę do czynności, którą uwielbia się w dzieciństwie.',
         reversedAdvice:
           'Podziękuj przeszłości za lekcje, lecz zdejmij różowe okulary. Zobacz dzisiejszych ludzi i sytuacje takimi, jakie są naprawdę — przyszłość ma ci do zaoferowania nowe piękno.',
       },
@@ -1540,7 +1540,7 @@ export const CUPS_CARDS: TarotCard[] = [
         summary:
           'Odwrócona Siódemka Kielichów przynosi upragnione otrzeźwienie. Mgła opada, różowe okulary pękają i wreszcie widzisz jasno, co jest realną szansą, a co jedynie piękną bajką lub manipulacją. Zamiast błądzić między siedmioma opcjami, wybierasz jedną konkretną i schodzisz na ziemię.',
         blockagesAndDelays:
-          'Konfrontacja z prawdą może chwilowo zaboleć, jeśli dotąd mocno karmiłeś się iluzją; czasem też odwrócenie ostrzega przed zagubieniem tak głębokim, że wymaga ono pomocy trzeźwego doradcy.',
+          'Konfrontacja z prawdą może chwilowo zaboleć, jeśli dotąd mocno karmiła cię iluzja; czasem też odwrócenie ostrzega przed zagubieniem tak głębokim, że wymaga ono pomocy trzeźwego doradcy.',
         internalVsExternal:
           'Wewnątrz opada emocjonalne zamieszanie i pojawia się ulga płynąca z jasności; na zewnątrz następuje odrzucenie pustych ofert, zakończenie niejasnych relacji i podjęcie trzeźwego planu.',
         pathToBalance:
@@ -1823,7 +1823,7 @@ export const CUPS_CARDS: TarotCard[] = [
       },
       healthAndVitality: {
         vitalityAndSomatics:
-          'Ciało może sygnalizować przewlekłe zmęczenie, wypalenie lub potrzebę zmiany otoczenia i dłuższego snu. Karta sprzyja regeneracji w górach, przy zmianie klimatu lub wyciszeniu; w pozycji odwróconej wskazuje na psychosomatyczne skutki przeciągania decyzji, z której dawno wyrosłeś.',
+          'Ciało może sygnalizować przewlekłe zmęczenie, wypalenie lub potrzebę zmiany otoczenia i dłuższego snu. Karta sprzyja regeneracji w górach, przy zmianie klimatu lub wyciszeniu; w pozycji odwróconej wskazuje na psychosomatyczne skutki przeciągania decyzji, na którą czas dawno minął.',
       },
       personAndPlaces: {
         personProfile:
@@ -2002,7 +2002,7 @@ export const CUPS_CARDS: TarotCard[] = [
     generalMeaning: {
       upright: {
         summary:
-          'W tradycji tarota — także w polskiej szkole wróżebnej — Dziewiątka Kielichów nosi przydomek „Karty Życzeń”. Zapowiada spełnienie osobistego pragnienia, okres zasłużonej satysfakcji, komfortu, dobrego humoru i dumy z tego, co osiągnąłeś. Przypomina o wartości wdzięczności oraz radości, która płynie zarówno z serca, jak i ze zwykłych ziemskich przyjemności.',
+          'W tradycji tarota — także w polskiej szkole wróżebnej — Dziewiątka Kielichów nosi przydomek „Karty Życzeń”. Zapowiada spełnienie osobistego pragnienia, okres zasłużonej satysfakcji, komfortu, dobrego humoru i dumy z tego, co udało ci się osiągnąć. Przypomina o wartości wdzięczności oraz radości, która płynie zarówno z serca, jak i ze zwykłych ziemskich przyjemności.',
         lifeSituation:
           'Realizacja długo wyczekiwanego celu, udany urlop, przyjemne spotkania towarzyskie, świetny obiad, poczucie bezpieczeństwa materialnego i emocjonalnego oraz czas zbierania pochwał.',
         attitudesAndEnergy:
@@ -2012,9 +2012,9 @@ export const CUPS_CARDS: TarotCard[] = [
       },
       reversed: {
         summary:
-          'Odwrócona Dziewiątka Kielichów pokazuje pustkę po osiągnięciu celu, przesyt, chciwość albo sytuację, gdy życzenie spełnia się nie tak, jak sobie wyobrażałeś. Może też oznaczać nadmierne pobłażanie sobie, obżarstwo, próżność lub szukanie radości wyłącznie w zewnętrznych oznakach statusu.',
+          'Odwrócona Dziewiątka Kielichów pokazuje pustkę po osiągnięciu celu, przesyt, chciwość albo sytuację, gdy życzenie spełnia się nie tak, jak w twoich wyobrażeniach. Może też oznaczać nadmierne pobłażanie sobie, obżarstwo, próżność lub szukanie radości wyłącznie w zewnętrznych oznakach statusu.',
         blockagesAndDelays:
-          'Nierealistyczne oczekiwania wobec świata, brak wdzięczności za to, co już się wydarzyło, albo egoizm odpychający ludzi, z którymi mógłbyś dzielić sukces.',
+          'Nierealistyczne oczekiwania wobec świata, brak wdzięczności za to, co już się wydarzyło, albo egoizm odpychający ludzi, z którymi można dzielić sukces.',
         internalVsExternal:
           'Z zewnątrz wszystko wygląda imponująco i wygodnie, lecz w środku pojawia się ciche pytanie: „i to już wszystko?”.',
         pathToBalance:
@@ -2724,7 +2724,7 @@ export const CUPS_CARDS: TarotCard[] = [
     generalMeaning: {
       upright: {
         summary:
-          'Rycerz Kielichów jest archetypem szlachetnego romantyka, posłańca uczuć, artysty i dyplomaty, który działa w zgodzie z własnym sercem. W tradycji polskiej wróżebnej często oznacza pojawienie się czarującego adoratora, romantyczne zaproszenie, szczere wyznanie miłości, ugodową propozycję lub moment, gdy sam decydujesz się wyjść ze swoją pasją i wrażliwością do świata.',
+          'Rycerz Kielichów jest archetypem szlachetnego romantyka, posłańca uczuć, artysty i dyplomaty, który działa w zgodzie z własnym sercem. W tradycji polskiej wróżebnej często oznacza pojawienie się czarującego adoratora, romantyczne zaproszenie, szczere wyznanie miłości, ugodową propozycję lub moment, gdy decydujesz się wyjść ze swoją pasją i wrażliwością do świata.',
         lifeSituation:
           'Randka jak z filmu, otrzymanie oferty współpracy opartej na zaufaniu i wartościach, wyjazd w piękne miejsce, negocjacje prowadzone z klasą albo przełomowa rozmowa, w której zamiast walki wybierasz serce.',
         attitudesAndEnergy:
@@ -2734,7 +2734,7 @@ export const CUPS_CARDS: TarotCard[] = [
       },
       reversed: {
         summary:
-          'Odwrócony Rycerz Kielichów obnaża niestabilność emocjonalną, puste obietnice, czarowanie bez pokrycia, zazdrość lub niekonsekwencję. To ktoś, kto pięknie mówi o uczuciach, ale znika, gdy trzeba wziąć odpowiedzialność — albo chwila, gdy sam ulegasz nastrojom i unikasz trudnej decyzji.',
+          'Odwrócony Rycerz Kielichów obnaża niestabilność emocjonalną, puste obietnice, czarowanie bez pokrycia, zazdrość lub niekonsekwencję. To ktoś, kto pięknie mówi o uczuciach, ale znika, gdy trzeba wziąć odpowiedzialność — albo chwila, gdy ulegasz nastrojom i unikasz trudnej decyzji.',
         blockagesAndDelays:
           'Odkładanie konkretnego działania, przesadna dramatyzacja, rozczarowanie złożonymi obietnicami albo podatność na manipulację emocjonalną.',
         internalVsExternal:

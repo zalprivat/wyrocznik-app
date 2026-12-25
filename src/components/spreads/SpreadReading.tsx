@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useAiChat, type AiChat, type AiQuestion, type SavedChat } from '../../ai/chat';
 import { spreadContext } from '../../ai/contexts';
+import { SPREAD_SUMMARY } from '../../ai/summaries';
 import { CARDS_BY_SLUG } from '../../data';
 import { getJourneyStation } from '../../data/journey';
 import { getNumberEntry } from '../../data/numerology';
@@ -29,6 +30,7 @@ import {
 } from '../../utils/spreadInsights';
 import type { ElementName } from '../../data/elementPairs';
 import { AiPanel } from '../AiPanel';
+import { AiSummary } from '../AiSummary';
 import { ElementWheel } from '../diagrams/ElementWheel';
 import { Eyebrow } from '../Eyebrow';
 import { Keywords } from '../Keywords';
@@ -38,7 +40,7 @@ import { IconField } from '../IconField';
 
 const READING_TABS = [
   { id: 'karty' as const, label: 'Karta po karcie' },
-  { id: 'ai' as const, label: 'Odczyt z AI' },
+  { id: 'ai' as const, label: 'Rozmowa z AI' },
   { id: 'calosc' as const, label: 'Całość' },
   { id: 'powiazania' as const, label: 'Powiązania' },
   { id: 'symbole' as const, label: 'Symbole i niebo' },
@@ -54,6 +56,7 @@ interface SpreadReadingProps {
   onTabChange: (tab: ReadingTab) => void;
   onNoteChange: (note: string) => void;
   onChatChange: (chat: SavedChat | undefined) => void;
+  onSummaryChange: (summary: SavedChat | undefined) => void;
   /** Brak funkcji oznacza odczyt już zapisany. */
   onSave?: () => void;
   spreadUrl: string;
@@ -71,18 +74,48 @@ export function SpreadReading(props: SpreadReadingProps) {
     [spread, analysis, table]
   );
   const ai = useAiChat({ context, saved: { chat: table.chat, onChange: onChatChange } });
+  const summary = useAiChat({
+    context,
+    saved: { chat: table.summary, onChange: props.onSummaryChange },
+  });
 
-  function askAi(question: AiQuestion) {
+  function openChat() {
     onTabChange('ai');
-    void ai.ask(question);
     requestAnimationFrame(() =>
       document.getElementById('odczyt-panel')?.scrollIntoView({ block: 'start' })
     );
   }
+  function askAi(question: AiQuestion) {
+    openChat();
+    void ai.ask(question);
+  }
+  const addToNote = (text: string) =>
+    props.onNoteChange(`${table.note.trimEnd()}${table.note.trim() ? '\n\n' : ''}${text}\n`);
   const onAskAi = ai.status === 'unavailable' ? undefined : askAi;
 
   return (
     <div id="spread-reading-analysis">
+      <AiSummary
+        ai={summary}
+        question={SPREAD_SUMMARY}
+        title="Odpowiedź w skrócie"
+        invitation={
+          analysis.isComplete
+            ? 'Cały rozkład w jednym obrazie: odpowiedź na pytanie, główny wątek, najważniejsze karty i następny krok.'
+            : 'Możesz podsumować odkryte karty już teraz albo poczekać, aż odkryjesz wszystkie.'
+        }
+        sends="Do AI trafiają pytanie i odkryte karty, bez notatek."
+        backUrl={props.spreadUrl}
+        reversedSlugs={analysis.slotAnalyses
+          .filter((item) => item.isReversed)
+          .map((item) => item.card.slug)}
+        canStartItself={analysis.isComplete}
+        onFollowUp={() => {
+          ai.continueFrom(summary.turns);
+          openChat();
+        }}
+        onAddToNote={addToNote}
+      />
       <div className="wash-strip reading-head">
         <div className="container">
           <div className="page-head">
@@ -114,7 +147,7 @@ export function SpreadReading(props: SpreadReadingProps) {
         aria-labelledby={`odczyt-tab-${tab}`}
       >
         {tab === 'karty' && <CardByCard {...props} onAskAi={onAskAi} />}
-        {tab === 'ai' && <Conversation {...props} ai={ai} />}
+        {tab === 'ai' && <Conversation {...props} ai={ai} onAddToNote={addToNote} />}
         {tab === 'calosc' && <Overview {...props} />}
         {tab === 'powiazania' && <Connections {...props} onAskAi={onAskAi} />}
         {tab === 'symbole' && <SymbolsAndSky {...props} />}
@@ -299,7 +332,7 @@ function SlotReading({
   );
 }
 
-/* ---------- Odczyt z AI ---------- */
+/* ---------- Rozmowa z AI ---------- */
 
 const READING: AiQuestion = {
   label: 'Odczytaj cały rozkład',
@@ -326,11 +359,10 @@ const ASK_ME: AiQuestion = {
 
 function Conversation({
   analysis,
-  table,
   spreadUrl,
-  onNoteChange,
   ai,
-}: SpreadReadingProps & { ai: AiChat }) {
+  onAddToNote,
+}: SpreadReadingProps & { ai: AiChat; onAddToNote: (text: string) => void }) {
   return (
     <AiPanel
       ai={ai}
@@ -338,9 +370,7 @@ function Conversation({
       placeholder="Na przykład: co tu najbardziej mnie blokuje?"
       sends="Do AI trafiają pytanie, odkryte karty i rozmowa. Notatki zostają na urządzeniu."
       backUrl={spreadUrl}
-      onAddToNote={(text) =>
-        onNoteChange(`${table.note.trimEnd()}${table.note.trim() ? '\n\n' : ''}${text}\n`)
-      }
+      onAddToNote={onAddToNote}
     />
   );
 }

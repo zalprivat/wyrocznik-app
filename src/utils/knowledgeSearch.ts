@@ -1,0 +1,164 @@
+import { ASPECT_INFO, ASPECT_NOTES, ASTRO_BASICS, ASTRO_TAROT } from '../data/astrology/articles';
+import { HOUSE_ARTICLES } from '../data/astrology/houseLore';
+import { HOUSES } from '../data/astrology/houses';
+import { SIGN_NAMES } from '../data/astrology/basics';
+import { GLOSSARY } from '../data/glossary';
+import { JOURNEY } from '../data/journey';
+import { KNOWLEDGE, type KnowledgeSection, type KnowledgeTabId } from '../data/knowledge';
+import { ARCANA_FAMILIES, COMPOUND_NUMBERS, NUMBERS } from '../data/numerology';
+import { NUMEROLOGY_BASICS, SPREAD_NUMBERS } from '../data/numerologyArticles';
+import { TAROT_SYMBOLS } from '../data/symbols';
+import { normalizePolish, stemPolish } from './search';
+
+export interface KnowledgeHit {
+  to: string;
+  title: string;
+  /** Dział, z którego pochodzi hasło. */
+  place: string;
+  excerpt: string;
+}
+
+interface Entry {
+  to: string;
+  title: string;
+  place: string;
+  text: string[];
+}
+
+const chapterText = (section: KnowledgeSection) =>
+  [
+    section.intro ?? '',
+    ...(section.steps ?? []),
+    ...(section.topics ?? []).map(({ term, text }) => `${term}. ${text.join(' ')}`),
+    ...(section.table?.rows ?? []).map((row) => row.join(', ')),
+  ].filter(Boolean);
+
+const chapters = (base: string, place: string, sections: KnowledgeSection[]): Entry[] =>
+  sections.map((section) => ({
+    to: `${base}&rozdzial=${section.id}`,
+    title: section.title,
+    place,
+    text: chapterText(section),
+  }));
+
+const TAB_LABELS: Array<[KnowledgeTabId, string]> = [
+  ['cwiczenia', 'Ćwiczenia'],
+  ['intuicja', 'Intuicja'],
+  ['praktyka', 'Praktyka'],
+  ['czytanie', 'Czytanie kart'],
+  ['etyka', 'Etyka'],
+  ['historia', 'Historia'],
+];
+
+const ENTRIES: Entry[] = [
+  ...GLOSSARY.map((entry) => ({
+    to: `/wiedza?dzial=slownik&rozdzial=pojecie-${entry.id}`,
+    title: entry.term,
+    place: 'Słownik',
+    text: [entry.text],
+  })),
+  ...TAB_LABELS.flatMap(([tab, label]) =>
+    chapters(`/wiedza?dzial=${tab}`, label, KNOWLEDGE[tab].sections)
+  ),
+  ...JOURNEY.map((station) => ({
+    to: `/wiedza?dzial=droga&rozdzial=stacja-${station.slug}`,
+    title: station.theme,
+    place: 'Droga Głupca',
+    text: [station.story, station.lesson, station.trap, station.question],
+  })),
+  ...NUMBERS.map((entry) => ({
+    to: `/numerologia/${entry.value}`,
+    title: `${entry.value}: ${entry.theme}`,
+    place: 'Numerologia',
+    text: [...entry.essence, entry.cycle, entry.suits ?? '', entry.life ?? ''],
+  })),
+  ...COMPOUND_NUMBERS.map((entry) => ({
+    to: `/numerologia?rozdzial=liczba-${entry.value}`,
+    title: `${entry.value}: ${entry.title}`,
+    place: 'Numerologia',
+    text: [entry.text],
+  })),
+  ...ARCANA_FAMILIES.map((family) => ({
+    to: `/numerologia?dzial=rodziny&rozdzial=rodzina-${family.root}`,
+    title: family.title,
+    place: 'Rodziny arkanów',
+    text: [...family.text, family.question],
+  })),
+  ...chapters('/numerologia?dzial=rozklad', 'Numerologia', SPREAD_NUMBERS),
+  ...chapters('/numerologia?dzial=podstawy', 'Numerologia', NUMEROLOGY_BASICS),
+  ...SIGN_NAMES.map((sign) => ({
+    to: `/astrologia/znak/${sign.id}`,
+    title: sign.name,
+    place: 'Znaki zodiaku',
+    text: ['Opis znaku, jego żywiołu, jakości i karty.'],
+  })),
+  ...HOUSES.map((house) => ({
+    to: `/astrologia/dom/${house.number}`,
+    title: `Dom ${house.number}: ${house.title}`,
+    place: 'Domy',
+    text: [house.lead],
+  })),
+  ...Object.entries(ASPECT_INFO).map(([id, aspect]) => ({
+    to: `/astrologia?dzial=aspekty&rozdzial=aspekt-${id}`,
+    title: aspect.name,
+    place: 'Aspekty',
+    text: aspect.text,
+  })),
+  ...chapters('/astrologia?dzial=aspekty', 'Aspekty', [ASPECT_NOTES]),
+  ...chapters('/astrologia?dzial=domy', 'Domy', HOUSE_ARTICLES),
+  ...chapters('/astrologia?dzial=tarot', 'Astrologia', ASTRO_TAROT),
+  ...chapters('/astrologia?dzial=podstawy', 'Astrologia', ASTRO_BASICS),
+  ...TAROT_SYMBOLS.map((symbol) => ({
+    to: `/symbole/${symbol.id}`,
+    title: symbol.name,
+    place: 'Symbole',
+    text: [symbol.lead, symbol.meaning, symbol.roots, symbol.light, symbol.shadow],
+  })),
+];
+
+const wordsOf = (text: string) => normalizePolish(text).split(' ');
+/** Słowa każdego hasła, policzone przy pierwszym szukaniu. */
+let index: Array<{ entry: Entry; title: string[]; text: string[][] }> | null = null;
+
+const EXCERPT = 170;
+
+function shorten(text: string): string {
+  if (text.length <= EXCERPT) return text;
+  return `${text.slice(0, text.lastIndexOf(' ', EXCERPT))}…`;
+}
+
+/** Najpierw hasła z szukanym słowem w tytule, potem te, które mają je w treści. */
+export function searchKnowledge(query: string): KnowledgeHit[] {
+  const stems = wordsOf(query)
+    .filter((word) => word.length > 1 || /\d/.test(word))
+    .map(stemPolish);
+  if (stems.length === 0) return [];
+  index ??= ENTRIES.map((entry) => ({
+    entry,
+    title: wordsOf(entry.title),
+    text: entry.text.map(wordsOf),
+  }));
+  const has = (words: string[], stem: string) =>
+    words.some((word) => (stem.length < 3 ? word === stem : word.startsWith(stem)));
+
+  return index
+    .flatMap(({ entry, title, text }) => {
+      const inTitle = stems.filter((stem) => has(title, stem)).length;
+      const all = text.flat();
+      if (!stems.every((stem) => has(title, stem) || has(all, stem))) return [];
+      const best = text.findIndex((words) => stems.some((stem) => has(words, stem)));
+      return [
+        {
+          score: inTitle,
+          hit: {
+            to: entry.to,
+            title: entry.title,
+            place: entry.place,
+            excerpt: shorten(entry.text[Math.max(best, 0)] ?? ''),
+          },
+        },
+      ];
+    })
+    .sort((x, y) => y.score - x.score)
+    .map(({ hit }) => hit);
+}

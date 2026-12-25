@@ -10,7 +10,7 @@ Polska aplikacja do nauki i czytania tarota. Działa w przeglądarce, jako jeden
 - **Symbole:** słownik 133 haseł z własnymi ikonami i mapą wspólnych motywów.
 - **Numerologia:** liczby, siatka kart oraz karty osobowości, duszy i roku z daty urodzenia.
 - **Astrologia:** kalkulator horoskopu, niebo na dziś, koło dekad, znaki, planety i domy.
-- **Wiedza:** Droga Głupca, Drzewo Życia, Intuicja z planem na 31 dni, praktyka, czytanie kart, etyka i historia.
+- **Wiedza:** wspólne wyszukiwanie, cztery ścieżki nauki, ćwiczenia (fiszki, podobne karty, odczyt na próbę), Droga Głupca, Drzewo Życia, Intuicja z planem na 31 dni, praktyka, czytanie kart, etyka, historia i słownik pojęć.
 
 Aplikacja nie ma konta ani serwera. Notatki i odczyty zostają na urządzeniu, a dane urodzenia nie są zapisywane.
 
@@ -20,7 +20,7 @@ W zakładce [Releases](https://github.com/zalprivat/wyrocznik-app/releases/lates
 
 ### Odczyty z AI
 
-AI jest dodatkiem: bez niego aplikacja działa w całości. Odpowiada Gemini. W zakładce „Odczyt z AI” wklej własny klucz z https://aistudio.google.com/apikey. Klucz zostaje w pamięci urządzenia, a pytania i karty trafiają wprost do Google. Strona otwarta w claude.ai nie może łączyć się z innymi serwerami, więc używa tam konta Claude i nie potrzebuje klucza.
+AI jest dodatkiem: bez niego aplikacja działa w całości. Odpowiada Gemini. W wyróżnionej sekcji pod rozkładem, horoskopem lub kartą wybierz „Połącz z Gemini” i wklej własny klucz z https://aistudio.google.com/apikey. Klucz zostaje w pamięci urządzenia, a pytania i karty trafiają wprost do Google. Strona otwarta w claude.ai nie może łączyć się z innymi serwerami, więc używa tam konta Claude i nie potrzebuje klucza.
 
 ### Na iPhonie
 

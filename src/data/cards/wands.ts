@@ -499,7 +499,7 @@ export const WANDS_CARDS: TarotCard[] = [
       dailyEnergyWork: [
         'Narysuj prostą tabelę „Mój zamek / Nowe horyzonty” i wypisz po trzy rzeczy, które dają Ci dziś bezpieczeństwo oraz trzy, które najbardziej Cię wzywają.',
         'Wyjdź w miejsce z szerokim widokiem (wzgórze, balkon, brzeg wody) i przez pięć minut patrz w dal, rozluźniając wzrok i pozwalając umysłowi objąć szerszą perspektywę.',
-        'Wykonaj jeden telefon lub wyślij wiadomość badającą konkretny kierunek ekspansji, o którym dotąd wyłącznie myślałeś.',
+        'Wykonaj jeden telefon lub wyślij wiadomość badającą konkretny kierunek ekspansji, który dotąd istniał wyłącznie w myślach.',
       ],
       readingInSpreadTip:
         'W rozkładzie porównaj Dwójkę z Trójką Buław: Dwójka to wciąż etap planowania z bezpiecznego muru, Trójka — moment, gdy statki faktycznie wypłynęły. W otoczeniu Rydwanu lub Ósemki Buław szybka podróż jest niemal pewna.',
@@ -620,7 +620,7 @@ export const WANDS_CARDS: TarotCard[] = [
         summary:
           'Trójka Buław oznacza, że wysiłek podjęty w przeszłości zaczął kiełkować, a Twoje „statki” wypłynęły w morze. W ujęciu otylia.pl i Skye Alexander to karta pomyślnych rokowań, rozwoju interesów, dalekich podróży i pierwszego poczucia, że obrana droga rzeczywiście przynosi wymierne rezultaty.',
         lifeSituation:
-          'Czekasz na odpowiedź z pracy, finalizację ważnego kontraktu, zwrot z inwestycji albo przyjazd bliskiej osoby. Czas największej niepewności minął; teraz najważniejsza jest uważna obserwacja horyzontu, otwartość na współpracę i gotowość na to, że sukces może przyjść w nieco większej skali, niż przewidywałeś.',
+          'Czekasz na odpowiedź z pracy, finalizację ważnego kontraktu, zwrot z inwestycji albo przyjazd bliskiej osoby. Czas największej niepewności minął; teraz najważniejsza jest uważna obserwacja horyzontu, otwartość na współpracę i gotowość na to, że sukces może przyjść w nieco większej skali, niż w planach.',
         attitudesAndEnergy:
           'Promieniujesz spokojnym optymizmem, przedsiębiorczością i zaufaniem do biegu spraw. Nie musisz już gorączkowo machać rękami — stoisz stabilnie i wiesz, jak odczytywać wiatr sprzyjający Twoim żaglom.',
         shadowOrWarning:
@@ -666,7 +666,7 @@ export const WANDS_CARDS: TarotCard[] = [
         upright:
           'Powoli napływają zyski z wcześniejszych przedsięwzięć, dywidendy lub korzystne zlecenia. Karta sprzyja inwestycjom w rozwój, edukację, marketing i kontakty międzynarodowe.',
         reversed:
-          'Pieniądze mogą być „w drodze” dłużej, niż zakładałeś, lub wydatki związane z podróżą czy importem okażą się wyższe od planowanych. Unikaj pośpiesznych transakcji zagranicznych.',
+          'Pieniądze mogą być „w drodze” dłużej, niż w planie, lub wydatki związane z podróżą czy importem okażą się wyższe od planowanych. Unikaj pośpiesznych transakcji zagranicznych.',
       },
       spiritualDevelopment: {
         upright:
@@ -754,8 +754,8 @@ export const WANDS_CARDS: TarotCard[] = [
     },
     practicalGuidance: {
       dailyEnergyWork: [
-        'Spisz trzy najważniejsze „statki”, które wysłałeś w świat w ostatnich miesiącach, i przy każdym zanotuj jedną czynność wspierającą ich bezpieczny rejs.',
-        'Przejrzyj swoje kontakty i odezwij się dziś do jednej osoby mieszkającej daleko, z którą chciałbyś rozwinąć współpracę lub odnowić więź.',
+        'Spisz trzy najważniejsze „statki”, które wyruszyły w świat w ostatnich miesiącach, i przy każdym zanotuj jedną czynność wspierającą ich bezpieczny rejs.',
+        'Przejrzyj swoje kontakty i odezwij się dziś do jednej osoby mieszkającej daleko, z którą chcesz rozwinąć współpracę lub odnowić więź.',
         'Rano wystaw twarz na światło słoneczne na kilka minut, wizualizując ciepłą ekspansję swoich planów bez napięcia i pośpiechu.',
       ],
       readingInSpreadTip:
@@ -763,7 +763,7 @@ export const WANDS_CARDS: TarotCard[] = [
       reflectionQuestions: [
         'W jakie projekty lub relacje już zainwestowałem energię i teraz pora zaufać procesowi?',
         'Czy patrzę w przyszłość z otwartą ciekawością, czy wciąż oglądam się przez ramię na minione błędy?',
-        'Jaką jedną granicę — geograficzną, zawodową lub mentalną — jestem gotów poszerzyć w tym roku?',
+        'Jaką jedną granicę — geograficzną, zawodową lub mentalną — chcę poszerzyć w tym roku?',
         'Kogo potrzebuję zaprosić jako sprzymierzeńca, aby moje „statki” płynęły szybciej i bezpieczniej?',
       ],
       affirmation:
@@ -875,7 +875,7 @@ export const WANDS_CARDS: TarotCard[] = [
     generalMeaning: {
       upright: {
         summary:
-          'Czwórka Buław to jedna z najradośniejszych i najcieplejszych kart w całych Małych Arkanach. Zarówno w klasycznym przekazie Skye Alexander, jak i w praktycznych interpretacjach otylia.pl oznacza szczęśliwy dom, udane uroczystości rodzinne, zaręczyny, ślub, parapetówkę albo po prostu głęboki spokój płynący z tego, że po długiej drodze dotarłeś do bezpiecznego portu.',
+          'Czwórka Buław to jedna z najradośniejszych i najcieplejszych kart w całych Małych Arkanach. Zarówno w klasycznym przekazie Skye Alexander, jak i w praktycznych interpretacjach otylia.pl oznacza szczęśliwy dom, udane uroczystości rodzinne, zaręczyny, ślub, parapetówkę albo po prostu głęboki spokój płynący z tego, że po długiej drodze stoisz w bezpiecznym porcie.',
         lifeSituation:
           'Nadchodzi chwila, by zebrać pierwsze trwałe owoce swojej pracy i uczcić je w gronie przyjaznych ludzi. Karta często pojawia się przy zakupie lub remoncie mieszkania, przeprowadzce na „swoje”, zjeździe rodzinnym, zakończeniu ważnego kursu czy oficjalnym ogłoszeniu związku.',
         attitudesAndEnergy:
@@ -1386,7 +1386,7 @@ export const WANDS_CARDS: TarotCard[] = [
         summary:
           'Szóstka Buław to klasyczna karta zasłużonego zwycięstwa, awansu, pozytywnej oceny i chwili, gdy Twoje starania zostają dostrzeżone przez świat. Zarówno u Skye Alexander, jak i w tradycyjnym przekazie otylia.pl jest to wspaniała zapowiedź wygranej sprawy, zdanego egzaminu, pochwały oraz pomyślnych wieści kończących trudny etap Piątki.',
         lifeSituation:
-          'Podchodziłeś do zadania z sercem i determinacją — teraz przychodzi czas na zbieranie braw, podpisanie upragnionego kontraktu, zdobycie stypendium, uznanie w branży lub wygraną w ważnym konkursie. Twoja pewność siebie rośnie i przyciąga kolejnych zwolenników.',
+          'Zadanie było robione z sercem i determinacją — teraz przychodzi czas na zbieranie braw, podpisanie upragnionego kontraktu, zdobycie stypendium, uznanie w branży lub wygraną w ważnym konkursie. Twoja pewność siebie rośnie i przyciąga kolejnych zwolenników.',
         attitudesAndEnergy:
           'Czujesz przypływ dumy, lekkości i wiary we własne możliwości. Masz odwagę stanąć na czele grupy i świecić przykładem, zamiast chować swoje osiągnięcia z fałszywej skromności.',
         shadowOrWarning:
@@ -1406,7 +1406,7 @@ export const WANDS_CARDS: TarotCard[] = [
         uprightAdvice:
           'Przyjmij dziś zasłużoną pochwałę z podniesioną głową i wdzięcznością. Podziel się światłem sukcesu z ludźmi, którzy Cię wspierali, i śmiało pokaż światu owoce swojej pracy.',
         reversedAdvice:
-          'Nie szukaj dzisiaj potwierdzenia wyłącznie w cudzych oczach. Doceń mały krok, który wykonałeś samodzielnie, i sprawdź, czy nie stawiasz poprzeczki niemożliwie wysoko.',
+          'Nie szukaj dzisiaj potwierdzenia wyłącznie w cudzych oczach. Doceń mały krok, który jest twoją zasługą, i sprawdź, czy nie stawiasz poprzeczki niemożliwie wysoko.',
       },
     },
     contextualInterpretations: {
@@ -1520,7 +1520,7 @@ export const WANDS_CARDS: TarotCard[] = [
     },
     practicalGuidance: {
       dailyEnergyWork: [
-        'Zrób dziś coś widocznego, z czego będziesz dumny: opublikuj swój projekt, wyślij zgłoszenie na konkurs lub otwarcie przedstaw swój pomysł w pracy.',
+        'Zrób dziś coś widocznego, co da ci poczucie dumy: opublikuj swój projekt, wyślij zgłoszenie na konkurs lub otwarcie przedstaw swój pomysł w pracy.',
         'Przez dwie minuty stań prosto w otwartej, spokojnej postawie z uniesioną głową i poczuj fizyczne zakorzenienie swojej pewności siebie.',
         'Podziękuj dziś imiennie jednej osobie, której wsparcie pomogło Ci zajść tam, gdzie jesteś teraz.',
       ],
@@ -1635,11 +1635,11 @@ export const WANDS_CARDS: TarotCard[] = [
     generalMeaning: {
       upright: {
         summary:
-          'Siódemka Buław przychodzi zaraz po triumfie Szóstki i przypomina o naturalnej cenie sukcesu: teraz trzeba obronić to, co zdobyłeś. W interpretacjach Skye Alexander i otylia.pl jest to karta odwagi, stanowczości, asertywności i przewagi nad licznymi wyzwaniami — nie będzie łatwo, lecz masz w ręku wszelkie argumenty, by wyjść z tej próby obronną ręką.',
+          'Siódemka Buław przychodzi zaraz po triumfie Szóstki i przypomina o naturalnej cenie sukcesu: teraz trzeba obronić to, co już masz. W interpretacjach Skye Alexander i otylia.pl jest to karta odwagi, stanowczości, asertywności i przewagi nad licznymi wyzwaniami — nie będzie łatwo, lecz masz w ręku wszelkie argumenty, by wyjść z tej próby obronną ręką.',
         lifeSituation:
           'Ktoś podważa Twoje kompetencje, domaga się ustępstw, konkuruje o Twojego klienta albo wywiera presję w sprawach rodzinnych czy światopoglądowych. Możliwe też, że musisz poradzić sobie z lawiną drobnych problemów jednocześnie, zachowując zimną krew.',
         attitudesAndEnergy:
-          'Jesteś zmobilizowany, dzielny i wierny własnym zasadom. Potrafisz powiedzieć stanowcze „nie”, nawet jeśli większość osób ulega łatwiejszym kompromisom.',
+          'Masz w sobie mobilizację, odwagę i wierność własnym zasadom. Potrafisz powiedzieć stanowcze „nie”, nawet jeśli większość osób ulega łatwiejszym kompromisom.',
         shadowOrWarning:
           'Ciągłe stanie na barykadzie potrafi usztywnić charakter. Uważaj, by nie widzieć wroga w każdej osobie, która zadaje pytanie lub prosi o współpracę — czasem warto złożyć buławę i sprawdzić, czy zagrożenie nadal istnieje.',
       },
@@ -1888,7 +1888,7 @@ export const WANDS_CARDS: TarotCard[] = [
         summary:
           'Ósemka Buław znosi wszelkie przestoje i wprowadza błyskawiczne tempo. W tradycyjnym ujęciu otylia.pl oraz Skye Alexander to karta nagłych wiadomości (e-maili, telefonów, listów), szybkich podróży — często samolotem — oraz projektów, które po tygodniach zastoju nagle nabierają oszałamiającego pędu.',
         lifeSituation:
-          'Czekałeś na decyzję, odpowiedź, paczkę lub rozwój wypadków? Przygotuj się na prawdziwą kaskadę zdarzeń. Wszystkie luźne wątki zaczynają jednocześnie domykać się i lądować na właściwym miejscu; czasami wydarzenia toczą się tak szybko, że trudno złapać oddech.',
+          'Czekasz na decyzję, odpowiedź, paczkę lub rozwój wypadków? Przygotuj się na prawdziwą kaskadę zdarzeń. Wszystkie luźne wątki zaczynają jednocześnie domykać się i lądować na właściwym miejscu; czasami wydarzenia toczą się tak szybko, że trudno złapać oddech.',
         attitudesAndEnergy:
           'Energia jest bystra, lekka, bezpośrednia i naelektryzowana ekscytacją. Działasz błyskawicznie, dobrze przyswajasz informacje i potrafisz surfować na fali nagłych możliwości.',
         shadowOrWarning:
@@ -1906,7 +1906,7 @@ export const WANDS_CARDS: TarotCard[] = [
       },
       adviceAndCardOfTheDay: {
         uprightAdvice:
-          'Bądź dziś gotowy do szybkiej reakcji — odbieraj telefony, sprawdzaj wiadomości i nie zwlekaj z podjęciem korzystnej okazji, bo okno czasowe może być bardzo krótkie.',
+          'Nastaw się dziś na szybką reakcję — odbieraj telefony, sprawdzaj wiadomości i nie zwlekaj z podjęciem korzystnej okazji, bo okno czasowe może być bardzo krótkie.',
         reversedAdvice:
           'Zanim wyślesz ostrą wiadomość albo podpiszesz dokument w biegu, policz do dziesięciu i przeczytaj wszystko jeszcze raz. Lepiej stracić godzinę niż naprawiać błąd przez miesiąc.',
       },
@@ -2022,14 +2022,14 @@ export const WANDS_CARDS: TarotCard[] = [
     },
     practicalGuidance: {
       dailyEnergyWork: [
-        'Załatw dziś zaległą komunikację: wyślij trzy krótkie, konkretne wiadomości lub telefony, które od dawna odkładałeś.',
+        'Załatw dziś zaległą komunikację: wyślij trzy krótkie, konkretne wiadomości lub telefony, które od dawna odkładasz.',
         'Wykonaj krótką praktykę powolnego oddechu (4 sekundy wdech, 6 wydech), aby ciało dotrzymało kroku szybkiemu tempu myśli.',
         'Jeśli czekasz na odpowiedź, uporządkuj przestrzeń dookoła siebie — zrób miejsce, w którym dobra wiadomość będzie mogła spokojnie „wylądować”.',
       ],
       readingInSpreadTip:
         'Ósemka Buław działa jak akcelerator całego rozkładu: przyspiesza realizację kart obok niej. Z Dwójką Kielichów zwiastuje błyskawiczny romans, z Trójką Denarów szybki kontrakt, ze Słońcem natychmiastową pomyślność, a obok Wieży ostrzega przed nagłym wstrząsem.',
       reflectionQuestions: [
-        'Co właśnie nabiera w moim życiu największego rozpędu i czy jestem gotowy to przyjąć?',
+        'Co właśnie nabiera w moim życiu największego rozpędu i czy umiem to przyjąć?',
         'Które słowa lub wiadomości wciąż trzymam „w szufladzie”, zamiast wypuścić je w świat?',
         'Gdzie w swoim pędzie potrzebuję zwolnić na sekundę, by nie przeoczyć miejsca lądowania?',
         'Jak odróżniam zdrową spontaniczność od nerwowego pośpiechu?',
@@ -2143,7 +2143,7 @@ export const WANDS_CARDS: TarotCard[] = [
     generalMeaning: {
       upright: {
         summary:
-          'Dziewiątka Buław to karta weterana, który przeszedł już długą drogę, zebrał kilka blizn i właśnie znajduje się na ostatniej prostej przed ukończeniem dzieła. Zarówno Skye Alexander, jak i tradycja otylia.pl podkreślają jej niezwykłą wytrzymałość: jesteś zmęczony i podejrzliwy, lecz posiadasz wewnętrzne rezerwy, by dotrwać do końca i ochronić to, co zbudowałeś.',
+          'Dziewiątka Buław to karta weterana, który przeszedł już długą drogę, zebrał kilka blizn i właśnie znajduje się na ostatniej prostej przed ukończeniem dzieła. Zarówno Skye Alexander, jak i tradycja otylia.pl podkreślają jej niezwykłą wytrzymałość: czujesz zmęczenie i podejrzliwość, lecz posiadasz wewnętrzne rezerwy, by dotrwać do końca i ochronić to, co powstało.',
         lifeSituation:
           'Po serii trudnych doświadczeń lub wymagających miesięcy w pracy możesz czuć się na granicy sił. Pojawia się jeszcze jeden sprawdzian cierpliwości albo lęk, że dawne kłopoty znów powrócą. Karta mówi jasno: nie poddawaj się teraz, bo jesteś o krok od mety — ale chroń swoje zasoby mądrze.',
         attitudesAndEnergy:
@@ -2173,7 +2173,7 @@ export const WANDS_CARDS: TarotCard[] = [
         inRelationship:
           'Po trudnych doświadczeniach lub kłótniach pojawia się zmęczenie, nieufność albo potrzeba ochrony własnej przestrzeni. Związek może jednak przetrwać tę próbę i stać się niezwykle trwały, o ile oboje przestaniecie ciągle wypominać sobie dawne błędy.',
         single:
-          'Bolesne wspomnienia z przeszłości budują wysoki mur wokół serca: chciałbyś bliskości, ale instynktownie spodziewasz się kolejnego zranienia. Karta zachęca do ostrożności, lecz także do łagodnego gojenia starych ran.',
+          'Bolesne wspomnienia z przeszłości budują wysoki mur wokół serca: chcesz bliskości, ale instynktownie spodziewasz się kolejnego zranienia. Karta zachęca do ostrożności, lecz także do łagodnego gojenia starych ran.',
         feelingsAndIntentions:
           'Druga strona jest ostrożna, wycofana i nieco poraniona — potrzebuje dużo czasu, spokoju i dowodów Twojej spójności, zanim opuści swoją gardę.',
         reversed:
@@ -2329,7 +2329,7 @@ export const WANDS_CARDS: TarotCard[] = [
     numerologyBase: 1,
     romanNumeral: 'X',
     image: '/cards/wands-10.jpg',
-    motto: 'Zebrałeś wszystkie płonące kije w jedną wiązkę — teraz pamiętaj, że nie musisz nieść całego świata wyłącznie na własnych plecach.',
+    motto: 'Niesiesz wszystkie płonące kije w jedną wiązkę — teraz pamiętaj, że nie musisz nieść całego świata wyłącznie na własnych plecach.',
     keywords: {
       upright: [
         'Nadmiar obowiązków',
@@ -2379,7 +2379,7 @@ export const WANDS_CARDS: TarotCard[] = [
           name: 'Równa, jasna droga pod stopami',
           category: 'Tło i architektura',
           meaning:
-            'Ścieżka nie jest stroma ani bagnista — to ciężar, który sam na siebie nałożyłeś, czyni podróż udręką, nie zewnętrzny kataklizm.',
+            'Ścieżka nie jest stroma ani bagnista — to ciężar wzięty z własnej woli czyni podróż udręką, nie zewnętrzny kataklizm.',
         },
         {
           name: 'Pogodne błękitne niebo',
@@ -2424,7 +2424,7 @@ export const WANDS_CARDS: TarotCard[] = [
         inRelationship:
           'Poczucie, że cały ciężar związku, prowadzenia domu, finansów lub opieki spoczywa wyłącznie na Twoich barkach. Z braku sił znika spontaniczność i czułość; szczera rozmowa o podziale obowiązków może uratować radość relacji.',
         single:
-          'Jesteś tak pochłonięty pracą, domem i codzienną listą zadań, że na miłość nie zostaje ani czasu, ani energii. Być może sam związek kojarzy Ci się teraz wyłącznie z kolejnym obowiązkiem.',
+          'Tak bardzo pochłania cię praca, dom i codzienna lista zadań, że na miłość nie zostaje ani czasu, ani energii. Być może sam związek kojarzy Ci się teraz wyłącznie z kolejnym obowiązkiem.',
         feelingsAndIntentions:
           'Druga strona jest przytłoczona problemami życiowymi lub zawodowymi — choć może być wobec Ciebie lojalna, brakuje jej lekkości i swobody, by okazać uczucia w pełni.',
         reversed:
@@ -2846,7 +2846,7 @@ export const WANDS_CARDS: TarotCard[] = [
     numerologyBase: 3,
     romanNumeral: 'Rycerz',
     image: '/cards/wands-12.jpg',
-    motto: 'Pędzisz tam, gdzie woła przygoda — Twoja odwaga kruszy mury, dopóki potrafisz pamiętać, po co właściwie wsiadłeś na konia.',
+    motto: 'Pędzisz tam, gdzie woła przygoda — Twoja odwaga kruszy mury, dopóki potrafisz pamiętać, po co właściwie ruszasz w drogę.',
     keywords: {
       upright: [
         'Namiętny pęd',
@@ -2919,7 +2919,7 @@ export const WANDS_CARDS: TarotCard[] = [
         summary:
           'Rycerz Buław to ucieleśnienie gorącej energii, działania bez zwłoki, namiętnego romansu i nagłego zwrotu akcji. W ujęciu Skye Alexander i otylia.pl zapowiada intensywne wydarzenia, wyjazd, przeprowadzkę, impulsywną decyzję albo pojawienie się człowieka niezwykle charyzmatycznego, zabawnego i nieprzewidywalnego.',
         lifeSituation:
-          'Nuda właśnie dobiega końca. Przed Tobą czas szybkich zmian, podróży, walki o swoje marzenia oraz wyzwań wymagających odwagi. Jeśli zastanawiałeś się, czy wykonać śmiały krok — Rycerz mówi: „wskakuj na siodło i ruszaj, resztę dopracujesz po drodze”.',
+          'Nuda właśnie dobiega końca. Przed Tobą czas szybkich zmian, podróży, walki o swoje marzenia oraz wyzwań wymagających odwagi. Jeśli zastanawiasz się, czy wykonać śmiały krok — Rycerz mówi: „wskakuj na siodło i ruszaj, resztę dopracujesz po drodze”.',
         attitudesAndEnergy:
           'Działasz brawurowo, z pasją i ogromnym urokiem osobistym. Potrafisz przełamać każdy impas swoim entuzjazmem i odważnym przykładem, choć czasem najpierw strzelasz, a potem zadajesz pytania.',
         shadowOrWarning:
@@ -3054,7 +3054,7 @@ export const WANDS_CARDS: TarotCard[] = [
     practicalGuidance: {
       dailyEnergyWork: [
         'Zacznij dzień od energetycznego ruchu (bieg, boks, szybki taniec), aby ukierunkować ogień Rycerza przed podjęciem ważnych decyzji.',
-        'Wykonaj jedno odważne działanie, przed którym wahałeś się przez ostatni tydzień — wyślij ofertę, umów spotkanie lub wyjdź z propozycją.',
+        'Wykonaj jedno odważne działanie, które czeka od tygodnia — wyślij ofertę, umów spotkanie lub wyjdź z propozycją.',
         'Przy każdej większej decyzji dnia zastosuj zasadę „jednej pauzy”: trzy głębokie oddechy między impulsem a reakcją.',
       ],
       readingInSpreadTip:
@@ -3589,7 +3589,7 @@ export const WANDS_CARDS: TarotCard[] = [
         'W jakiej sferze życia pora przestać czekać na przywódcę i samemu zasiąść na własnym tronie?',
         'Czy mój styl działania dodaje innym odwagi i skrzydeł, czy budzi lęk przed popełnieniem błędu?',
         'Gdzie w swoim życiu osiągnąłem już pełnię kręgu salamandry — prawdziwą dojrzałość i spokój pośród ognia?',
-        'Jaką ważną obietnicę daną sobie lub innym jestem gotów dziś dotrzymać z pełnym honorem?',
+        'Jaką ważną obietnicę daną sobie lub innym chcę dziś dotrzymać z pełnym honorem?',
       ],
       affirmation:
         'Przewodzę swojemu życiu z wizją, honorem i spokojnym autorytetem; mój ogień buduje, chroni i inspiruje do wielkich rzeczy.',

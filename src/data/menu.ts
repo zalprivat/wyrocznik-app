@@ -4,6 +4,7 @@ import { PLANET_NAMES, ROMAN, SIGN_NAMES } from './astrology/basics';
 import { HOUSE_ARTICLES } from './astrology/houseLore';
 import { HOUSES } from './astrology/houses';
 import { PLANETS } from './astrology/planets';
+import { GLOSSARY } from './glossary';
 import { JOURNEY, JOURNEY_CIRCLES } from './journey';
 import { KNOWLEDGE, type KnowledgeSection } from './knowledge';
 import { ARCANA_FAMILIES, COMPOUND_NUMBERS, NUMBER_GENITIVE, NUMBERS } from './numerology';
@@ -109,7 +110,7 @@ export const MENU: MenuTab[] = [
       }),
     })),
     feature: {
-      to: '/wiedza',
+      to: '/wiedza?dzial=droga',
       title: 'Droga Głupca',
       text: 'Wielkie Arkana jako jedna opowieść, od pierwszego kroku do Świata.',
       art: 'slonce-senne',
@@ -306,6 +307,7 @@ export const MENU: MenuTab[] = [
         text: 'Kąty między planetami',
         card: '6-kochankowie',
         items: [
+          { to: '/astrologia?dzial=aspekty&rozdzial=dwa-znaki', label: 'Porównaj dwa znaki' },
           ...Object.entries(ASPECT_INFO).map(([id, aspect]) => ({
             to: `/astrologia?dzial=aspekty&rozdzial=aspekt-${id}`,
             label: aspect.name,
@@ -351,12 +353,26 @@ export const MENU: MenuTab[] = [
     sections: [
       {
         to: '/wiedza',
+        label: 'Od czego zacząć',
+        text: 'Szukanie i ścieżki nauki',
+        card: '1-mag',
+        items: chapters('/wiedza?dzial=start', KNOWLEDGE.start.sections),
+      },
+      {
+        to: '/wiedza?dzial=cwiczenia',
+        label: 'Ćwiczenia',
+        text: 'Fiszki, pary i odczyt na próbę',
+        card: 'osemka-denarow',
+        items: chapters('/wiedza?dzial=cwiczenia', KNOWLEDGE.cwiczenia.sections),
+      },
+      {
+        to: '/wiedza?dzial=droga',
         label: 'Droga Głupca',
         text: 'Wielkie Arkana jako jedna opowieść',
         card: '0-glupiec',
         items: JOURNEY_CIRCLES.flatMap((circle) =>
           JOURNEY.filter((station) => station.circle === circle.id).map((station) => ({
-            to: `/wiedza?rozdzial=stacja-${station.slug}`,
+            to: `/wiedza?dzial=droga&rozdzial=stacja-${station.slug}`,
             label: station.theme,
           }))
         ),
@@ -384,7 +400,7 @@ export const MENU: MenuTab[] = [
         to: '/wiedza?dzial=praktyka',
         label: 'Praktyka',
         text: 'Pierwsze kroki z talią',
-        card: 'osemka-denarow',
+        card: 'paz-denarow',
         items: chapters('/wiedza?dzial=praktyka', KNOWLEDGE.praktyka.sections),
       },
       {
@@ -407,6 +423,16 @@ export const MENU: MenuTab[] = [
         text: 'Skąd wzięły się karty',
         card: '5-kaplan',
         items: chapters('/wiedza?dzial=historia', KNOWLEDGE.historia.sections),
+      },
+      {
+        to: '/wiedza?dzial=slownik',
+        label: 'Słownik',
+        text: 'Pojęcia w jednym miejscu',
+        card: '20-sad-ostateczny',
+        items: GLOSSARY.map((entry) => ({
+          to: `/wiedza?dzial=slownik&rozdzial=pojecie-${entry.id}`,
+          label: entry.term,
+        })),
       },
     ],
     feature: {

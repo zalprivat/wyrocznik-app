@@ -84,6 +84,12 @@ export const READING_SECTIONS: KnowledgeSection[] = [
       'Streść całość w trzech zdaniach, jakby to była opowieść z początkiem, zwrotem i zakończeniem.',
       'Przeczytaj jeszcze raz pytanie i odpowiedz na nie wprost. Dopisz jeden krok.',
     ],
+    topics: [
+      { term: 'Gdy wychodzi lista haseł', text: ['To najczęstszy błąd. Przejdź wtedy od szczegółu do całości: pojedyncza karta, potem sąsiedzi, potem trójki, a na końcu cały stół.'] },
+      { term: 'Sąsiedzi', text: ['Zobacz, czy postacie na sąsiednich kartach patrzą na siebie, czy w przeciwne strony, i czy ich żywioły się wspierają.'] },
+      { term: 'Trójki', text: ['Połącz karty po trzy. Środkowa staje się tematem, a boczne wyjaśniają, skąd się wziął i dokąd zmierza.'] },
+      { term: 'Całość', text: ['Policz, co przeważa. Dużo Wielkich Arkanów wskazuje na ważny etap, a przewaga koloru na pole, na którym toczy się sprawa. Brak żywiołu mówi, czego w niej brakuje.'] },
+    ],
   },
   {
     id: 'poziomy',
@@ -161,7 +167,7 @@ export const READING_SECTIONS: KnowledgeSection[] = [
   {
     id: 'laczenie',
     title: 'Trzy rodzaje połączeń',
-    intro: 'Karty leżące obok siebie rozmawiają. Zanim połączysz całość, nazwij, jaka to rozmowa.',
+    intro: 'Karty leżące obok siebie rozmawiają. Zanim połączysz całość, nazwij, jaka to rozmowa. Wybierz dwie karty i sprawdź, co je łączy.',
     topics: [
       { term: 'Wzmacniają się', text: ['Mają wspólną liczbę, żywioł lub symbol i mówią to samo na dwa sposoby. Trójka i Dziesiątka Kielichów razem mocno podkreślają wspólnotę.'] },
       { term: 'Spierają się', text: ['Ciągną w różne strony. Pustelnik obok Trójki Kielichów pyta, ile potrzebujesz ludzi, a ile ciszy.'] },

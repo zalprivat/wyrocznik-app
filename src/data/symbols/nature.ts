@@ -345,7 +345,7 @@ export const PLACE_SYMBOLS: TarotSymbol[] = [
       'W opowieściach o Graalu zamek ukazuje się tylko temu, kto zadał właściwe pytanie. Teresa z Ávili opisała duszę jako twierdzę o siedmiu mieszkaniach.',
     light: 'Trwały cel, dorobek, powrót do siebie.',
     shadow: 'Zamek na piasku, tęsknota zamiast drogi, status dla samego statusu.',
-    question: 'Czy chcę tam mieszkać, czy tylko być widziany w oknie?',
+    question: 'Czy chcę tam mieszkać, czy tylko pokazać się w oknie?',
     related: ['mur', 'most', 'droga'],
     cards: { by: 'detail', pattern: /zam(ek|ku)\b|miasto za|mury miasta/ },
   },

@@ -626,7 +626,7 @@ export const MAJOR_ARCANA_1: TarotCard[] = [
       },
       reversed: {
         summary:
-          'Odwrócona Kapłanka mówi o zakłóconym kanale intuicji: albo przestałeś słuchać swojego wewnętrznego głosu, zagłuszając go cudzymi opiniami i zgiełkiem, albo toniesz w domysłach, podejrzliwości i niejasnych sygnałach. Niekiedy karta ujawnia wyjście na jaw skrywanego sekretu, plotkę lub nieszczerość w bliskim kręgu.',
+          'Odwrócona Kapłanka mówi o zakłóconym kanale intuicji: albo przestajesz słuchać swojego wewnętrznego głosu, zagłuszając go cudzymi opiniami i zgiełkiem, albo toniesz w domysłach, podejrzliwości i niejasnych sygnałach. Niekiedy karta ujawnia wyjście na jaw skrywanego sekretu, plotkę lub nieszczerość w bliskim kręgu.',
         blockagesAndDelays:
           'Sytuacja utknęła przez brak zaufania, ukryte motywacje albo celowe przemilczanie ważnych faktów. Możesz mieć przeczucie, że coś nie gra, ale z lęku lub wygody odsuwasz je na bok, co tylko opóźnia konieczną konfrontację z prawdą.',
         internalVsExternal:
@@ -1588,7 +1588,7 @@ export const MAJOR_ARCANA_1: TarotCard[] = [
         'Wewnętrzne rozdarcie',
       ],
       coreEssence:
-        'Kochankowie łączą dwie wielkie siły: magnetyczną jedność prawdziwego partnerstwa oraz nieuniknioną próbę wyboru, która sprawdza, czy pozostajesz wierny własnym wartościom i sercu.',
+        'Kochankowie łączą dwie wielkie siły: magnetyczną jedność prawdziwego partnerstwa oraz nieuniknioną próbę wyboru, która sprawdza, czy trzymasz się własnych wartości i serca.',
     },
     visualSymbolism: {
       sceneOverview:
@@ -1637,7 +1637,7 @@ export const MAJOR_ARCANA_1: TarotCard[] = [
     generalMeaning: {
       upright: {
         summary:
-          'Kochankowie to nie tylko karta romantycznej miłości, lecz przede wszystkim karta wyboru opartego na najgłębszych wartościach. Po okresie nauki u Kapłana człowiek staje na rozdrożu, gdzie po raz pierwszy musi zdecydować sam: co kocham, z kim idę przez życie i jaką cenę jestem gotów zapłacić za autentyczność? Gdy decyzja płynie z czystego serca, przyciąga niezwykłą harmonię i porozumienie dusz.',
+          'Kochankowie to nie tylko karta romantycznej miłości, lecz przede wszystkim karta wyboru opartego na najgłębszych wartościach. Po okresie nauki u Kapłana człowiek staje na rozdrożu, gdzie po raz pierwszy musi zdecydować sam: co kocham, z kim idę przez życie i jaką cenę chcę zapłacić za autentyczność? Gdy decyzja płynie z czystego serca, przyciąga niezwykłą harmonię i porozumienie dusz.',
         lifeSituation:
           'W życiu pojawia się ważne spotkanie, pogłębienie istniejącej relacji, ścisła współpraca albo kluczowe rozdroże wymagające opowiedzenia się po jednej ze stron. Sytuacja prosi o szczerość bez masek — zarówno wobec partnera czy współpracownika, jak i wobec samego siebie. To także piękna karta pojednania i zjednoczenia rozdartych wcześniej części psychiki.',
         attitudesAndEnergy:
@@ -1914,7 +1914,7 @@ export const MAJOR_ARCANA_1: TarotCard[] = [
         uprightAdvice:
           'Skup całą uwagę na jednym wybranym celu i ruszaj stanowczo do przodu — nie daj się rozproszyć pobocznym dramatom. Jako karta dnia Rydwan sprzyja podróżom, sprawom związanym z samochodem, załatwianiu zaległości oraz odważnemu przekraczaniu własnej strefy komfortu.',
         reversedAdvice:
-          'Nie dociskaj gazu, gdy straciłeś widoczność. Zatrzymaj się, uspokój sprzeczne emocje, sprawdź stan techniczny swoich planów (i pojazdu!) oraz wróć do prostego pytania: „czy to naprawdę jest mój kierunek?”.',
+          'Nie dociskaj gazu, gdy brakuje widoczności. Zatrzymaj się, uspokój sprzeczne emocje, sprawdź stan techniczny swoich planów (i pojazdu!) oraz wróć do prostego pytania: „czy to naprawdę jest mój kierunek?”.',
       },
     },
     contextualInterpretations: {
@@ -2028,7 +2028,7 @@ export const MAJOR_ARCANA_1: TarotCard[] = [
     },
     practicalGuidance: {
       dailyEnergyWork: [
-        'Wybierz dziś jedno trudne zadanie, które odkładałeś z obawy lub lenistwa, nastaw minutnik na 45 minut i przejedź przez nie bez żadnych rozpraszaczy.',
+        'Wybierz dziś jedno trudne zadanie, które czeka z powodu obawy lub lenistwa, nastaw minutnik na 45 minut i przejedź przez nie bez żadnych rozpraszaczy.',
         'Wyjdź na szybki marsz, bieganie lub jazdę rowerem — wykorzystaj fizyczny ruch, aby zintegrować sprzeczne emocje i poczuć własną siłę.',
         'Zrób porządek w swoim samochodzie, rowerze lub torbie podróżnej jako symboliczny gest gotowości na sprawny ruch naprzód.',
         'Gdy poczujesz wewnętrzny konflikt, nazwij na głos swojego „białego sfinksa” (co chce iść do przodu) i „czarnego sfinksa” (czego się obawiasz), po czym wyznacz im jeden wspólny kierunek.',
@@ -2291,7 +2291,7 @@ export const MAJOR_ARCANA_1: TarotCard[] = [
         'Gdy poczujesz falę złości lub lęku, połóż jedną dłoń na sercu, drugą na brzuchu i powoli wydłużaj wydech dwukrotnie bardziej niż wdech.',
         'Wykonaj ćwiczenie „rozmowy z lwem”: napisz w dzienniku, czego najbardziej broni w Tobie obecny gniew albo opór — i wysłuchaj go bez oceniania.',
         'Przejdź przez dzisiejsze drobne wyzwanie bez narzekania i bez pośpiechu, praktykując cichą, życzliwą godność.',
-        'Załóż dziś akcent złota, bieli lub ciepłej pomarańczy i przypomnij sobie jedną trudną próbę z przeszłości, którą już pokonałeś dzięki własnej wytrwałości.',
+        'Załóż dziś akcent złota, bieli lub ciepłej pomarańczy i przypomnij sobie jedną trudną próbę z przeszłości, która jest już za tobą dzięki własnej wytrwałości.',
       ],
       readingInSpreadTip:
         'Moc w rozkładzie łagodzi ostrze trudnych kart sąsiednich (np. Diabła, Piątki Buław czy Dziesiątki Mieczy), pokazując, że pytający dysponuje wewnętrzną siłą, by wyjść z próby bez szwanku. Przy kartach dworskich i Słońcu potwierdza wielką charyzmę i zdrowie; pamiętaj też, że klienci znający Tarot Marsylski mogą kojarzyć ją z numerem XI zamiast VIII.',
@@ -2545,7 +2545,7 @@ export const MAJOR_ARCANA_1: TarotCard[] = [
       dailyEnergyWork: [
         'Urządź sobie wieczorny „godzinny post cyfrowy”: wyłącz telefon, zapal jedną świecę i po prostu posiedź z kubkiem herbaty lub notatnikiem.',
         'Wyjdź na samotny spacer bez słuchawek i wsłuchaj się w rytm własnych kroków oraz oddechu.',
-        'Zrób rzetelny bilans ostatnich miesięcy na kartce: zapisz trzy rzeczy, których już się nauczyłeś, i jedną, którą z ulgą domykasz.',
+        'Zrób rzetelny bilans ostatnich miesięcy na kartce: zapisz trzy rzeczy, które już umiesz, i jedną, którą z ulgą domykasz.',
         'Stwórz w szafie lub na biurku drobną przestrzeń minimalizmu — oddaj lub usuń kilka zbędnych przedmiotów, robiąc miejsce na klarowność.',
       ],
       readingInSpreadTip:
@@ -2681,7 +2681,7 @@ export const MAJOR_ARCANA_1: TarotCard[] = [
       },
       adviceAndCardOfTheDay: {
         uprightAdvice:
-          'Bądź dziś czujny na „przypadkowe” spotkania, wiadomości i okazje — los uchyla drzwi, przez które warto przejść z odwagą i wdzięcznością. Jako karta dnia Koło Fortuny zachęca do elastyczności, otwartości na zmianę planów i wiary, że ta chwila pracuje dla Twojego dobra.',
+          'Zwracaj dziś uwagę na „przypadkowe” spotkania, wiadomości i okazje — los uchyla drzwi, przez które warto przejść z odwagą i wdzięcznością. Jako karta dnia Koło Fortuny zachęca do elastyczności, otwartości na zmianę planów i wiary, że ta chwila pracuje dla Twojego dobra.',
         reversedAdvice:
           'Nie forsuj dziś niczego na siłę i nie obwiniaj się za spowolnienie. Przerwij jedno rutynowe przyzwyczajenie, które ciągnie Cię w dół, i zaufaj, że ta trudniejsza faza również niedługo przeminie.',
       },
@@ -2715,7 +2715,7 @@ export const MAJOR_ARCANA_1: TarotCard[] = [
         upright:
           'Duchowo Koło Fortuny uczy zaufania do większego planu, akceptacji nietrwałości (buddyjskiej aniccy) i uważnego czytania synchroniczności. Pokazuje, że każda sytuacja jest nauczycielem pomagającym duszy wspiąć się na wyższy krąg spirali.',
         reversed:
-          'Ujawnia powracającą lekcję karmiczną, której jeszcze nie przyswoiłeś. Zachęca do zatrzymania się i zapytania, co w moim myśleniu wciąż przyciąga identyczne trudności — i odważnego przerwania pętli.',
+          'Ujawnia powracającą lekcję karmiczną, która wciąż czeka na przyswojenie. Zachęca do zatrzymania się i zapytania, co w moim myśleniu wciąż przyciąga identyczne trudności — i odważnego przerwania pętli.',
       },
       healthAndVitality: {
         vitalityAndSomatics:

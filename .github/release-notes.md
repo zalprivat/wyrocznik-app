@@ -1,11 +1,13 @@
-Nowe ilustracje całej talii.
+Naprawione połączenie z Gemini i większa, uporządkowana wiedza.
 
-- 78 kart opracowanych na podstawie rycin Pameli Colman Smith z 1910 roku: czysta kreska, płaskie kolory Wyrocznika i gwieździste niebo
-- Nowy, symetryczny rewers
-- Opisy kart i lista źródeł dopasowane do nowych ilustracji
-- Lepsze kadry kart w siatce liczb
+- AI: gdy wybrany model jest zajęty, aplikacja sama próbuje kolejnych. Przycisk „Sprawdź połączenie” pokazuje dokładną przyczynę błędu
+- Podsumowania AI w wyróżnionej sekcji przy rozkładach, horoskopie, liczbach, kartach i zapisanych odczytach
+- Wiedza: wspólne wyszukiwanie, cztery ścieżki nauki, spisy rozdziałów i słownik pojęć
+- Ćwiczenia: fiszki, karty łatwe do pomylenia i odczyt na próbę
+- Nowe narzędzia: łączenie dwóch kart, szanse układów, trudne rozmowy, fakt czy legenda, redukcja liczb, liczby w imieniu i porównanie dwóch znaków
+- Teksty zwracają się do każdej osoby bez form rodzajowych
 
-**Aktualizacja z wersji 1.0.0:** w programie na Windows lub macOS wybierz w stopce sprawdzenie aktualizacji. Zapisane odczyty zostają.
+**Aktualizacja z wersji 1.0.0 lub 1.0.1:** w programie na Windows lub macOS wybierz w stopce sprawdzenie aktualizacji. Zapisane odczyty zostają.
 
 **Pliki:** `.exe` dla Windows, `.dmg` dla macOS i `wyrocznik-offline.html`, który otwiera się w przeglądarce bez internetu.
 
