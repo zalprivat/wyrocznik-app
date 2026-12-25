@@ -1,1 +1,58 @@
-# wyrocznik-app
+# Wyrocznik 1.0
+
+Polska aplikacja do nauki i czytania tarota. Działa w przeglądarce, jako jeden plik offline oraz jako program na Windows i macOS (Tauri 2).
+
+## Co jest w środku
+
+- **Wyszukiwarka** kart, symboli i haseł. Rozumie polską odmianę, synonimy, brak ogonków i literówki.
+- **Talia:** 78 kart z autorskimi ilustracjami, znaczeniami prostymi i odwróconymi, symboliką, korespondencjami i własnym dziennikiem.
+- **Rozkłady:** 32 układy z losowaniem, przewodnikiem, omówieniem i zapisem odczytów. Rozkład *Trzy karty* ma 19 zestawów miejsc do wyboru.
+- **Symbole:** słownik 133 haseł z własnymi ikonami i mapą wspólnych motywów.
+- **Numerologia:** liczby, siatka kart oraz karty osobowości, duszy i roku z daty urodzenia.
+- **Astrologia:** kalkulator horoskopu, niebo na dziś, koło dekad, znaki, planety i domy.
+- **Wiedza:** Droga Głupca, Drzewo Życia, Intuicja z planem na 31 dni, praktyka, czytanie kart, etyka i historia.
+
+Aplikacja nie ma konta ani serwera. Notatki i odczyty zostają na urządzeniu, a dane urodzenia nie są zapisywane.
+
+## Pobieranie
+
+W zakładce [Releases](https://github.com/zalprivat/wyrocznik-app/releases/latest) znajdziesz instalator dla Windows (`.exe`), obraz dla macOS (`.dmg`) i plik `wyrocznik-offline.html`, który otwiera się w dowolnej przeglądarce bez internetu.
+
+### Na iPhonie
+
+Otwórz w Safari https://zalprivat.github.io/wyrocznik-app/, wybierz „Udostępnij”, a potem „Do ekranu początkowego”. Po pierwszym uruchomieniu aplikacja działa bez internetu.
+
+### Na komputerze
+
+Instalatory nie mają płatnego certyfikatu. W Windows wybierz „Więcej informacji”, a potem „Uruchom mimo to”. W macOS kliknij aplikację prawym przyciskiem i wybierz „Otwórz”.
+
+## Praca z kodem
+
+Potrzebny jest Node.js 22.
+
+```bash
+npm install
+npm run dev            # podgląd
+npm run build          # wersja produkcyjna w dist/
+npm run lint
+npm run verify         # kontrola danych kart i wyszukiwarki
+npm run build:pwa      # wersja instalowana z przeglądarki, z manifestem i pracą offline
+npm run build:offline  # jeden plik HTML (wymaga Pythona z biblioteką Pillow)
+```
+
+Wydanie nowej wersji: ustaw ten sam numer w `package.json`, `src-tauri/tauri.conf.json` i `src-tauri/Cargo.toml`, zmień opis w `.github/release-notes.md`, a potem wypchnij tag, na przykład `v1.0.1`. Resztę robi `.github/workflows/release.yml`.
+
+## Układ katalogów
+
+- `src/data/` treści: karty, rozkłady, symbole, numerologia, astrologia, wiedza i menu
+- `src/pages/`, `src/components/` widoki, stół rozkładów i diagramy
+- `src/utils/` wyszukiwarka, losowanie, analiza rozkładu, obliczenia astronomiczne
+- `src/assets/`, `public/cards/` ilustracje, generowane skryptami `scripts/generate-*.mjs`
+- `pwa/` ikony, manifest i pamięć offline wersji na telefon; każda zmiana na `main` trafia na GitHub Pages
+- `src-tauri/` program na komputer
+
+## Źródła
+
+Teksty są własnym opracowaniem, a nie cytatami. Powstały na podstawie książek Skye Alexander, Alli Alicji Chrzanowskiej, Wojciecha Jóźwiaka, Jolanty Romualdy Gałązkiewicz-Gołębiewskiej i Brigit Esselmont oraz serwisu otylia.pl. Pełna lista jest w aplikacji: Wiedza, Historia, Źródła. Ilustracje są autorskie i nawiązują do symboliki talii Rider–Waite–Smith.
+
+Aplikacja służy nauce i refleksji. Nie zastępuje porady lekarskiej, psychologicznej ani prawnej.

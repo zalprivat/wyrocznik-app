@@ -1,0 +1,97 @@
+/** Miejsca do wyboru w kalkulatorze: szerokość i długość geograficzna oraz strefa czasowa. */
+
+export interface City {
+  name: string;
+  latitude: number;
+  longitude: number;
+  timeZone: string;
+}
+
+const pl = (name: string, latitude: number, longitude: number): City => ({
+  name,
+  latitude,
+  longitude,
+  timeZone: 'Europe/Warsaw',
+});
+
+export const POLISH_CITIES: City[] = [
+  pl('Białystok', 53.13, 23.16),
+  pl('Bielsko-Biała', 49.82, 19.04),
+  pl('Bydgoszcz', 53.12, 18.01),
+  pl('Bytom', 50.35, 18.93),
+  pl('Chełm', 51.14, 23.47),
+  pl('Częstochowa', 50.81, 19.12),
+  pl('Elbląg', 54.16, 19.4),
+  pl('Ełk', 53.83, 22.36),
+  pl('Gdańsk', 54.35, 18.65),
+  pl('Gdynia', 54.52, 18.53),
+  pl('Gliwice', 50.29, 18.67),
+  pl('Gorzów Wielkopolski', 52.73, 15.24),
+  pl('Grudziądz', 53.48, 18.75),
+  pl('Jelenia Góra', 50.9, 15.73),
+  pl('Kalisz', 51.76, 18.09),
+  pl('Katowice', 50.26, 19.02),
+  pl('Kielce', 50.87, 20.63),
+  pl('Konin', 52.22, 18.25),
+  pl('Koszalin', 54.19, 16.18),
+  pl('Kraków', 50.06, 19.94),
+  pl('Krosno', 49.69, 21.77),
+  pl('Legnica', 51.21, 16.16),
+  pl('Leszno', 51.84, 16.57),
+  pl('Lublin', 51.25, 22.57),
+  pl('Łomża', 53.18, 22.06),
+  pl('Łódź', 51.76, 19.46),
+  pl('Nowy Sącz', 49.62, 20.69),
+  pl('Olsztyn', 53.78, 20.48),
+  pl('Opole', 50.67, 17.93),
+  pl('Ostrołęka', 53.08, 21.57),
+  pl('Piła', 53.15, 16.74),
+  pl('Piotrków Trybunalski', 51.41, 19.7),
+  pl('Płock', 52.55, 19.71),
+  pl('Poznań', 52.41, 16.93),
+  pl('Przemyśl', 49.78, 22.77),
+  pl('Radom', 51.4, 21.15),
+  pl('Rybnik', 50.1, 18.55),
+  pl('Rzeszów', 50.04, 22.0),
+  pl('Siedlce', 52.17, 22.29),
+  pl('Słupsk', 54.46, 17.03),
+  pl('Suwałki', 54.1, 22.93),
+  pl('Szczecin', 53.43, 14.55),
+  pl('Tarnów', 50.01, 20.99),
+  pl('Toruń', 53.01, 18.6),
+  pl('Wałbrzych', 50.77, 16.28),
+  pl('Warszawa', 52.23, 21.01),
+  pl('Włocławek', 52.65, 19.07),
+  pl('Wrocław', 51.11, 17.03),
+  pl('Zakopane', 49.3, 19.95),
+  pl('Zamość', 50.72, 23.25),
+  pl('Zielona Góra', 51.94, 15.51),
+];
+
+export const WORLD_CITIES: City[] = [
+  { name: 'Amsterdam', latitude: 52.37, longitude: 4.9, timeZone: 'Europe/Amsterdam' },
+  { name: 'Ateny', latitude: 37.98, longitude: 23.73, timeZone: 'Europe/Athens' },
+  { name: 'Berlin', latitude: 52.52, longitude: 13.4, timeZone: 'Europe/Berlin' },
+  { name: 'Bruksela', latitude: 50.85, longitude: 4.35, timeZone: 'Europe/Brussels' },
+  { name: 'Chicago', latitude: 41.88, longitude: -87.63, timeZone: 'America/Chicago' },
+  { name: 'Dublin', latitude: 53.35, longitude: -6.26, timeZone: 'Europe/Dublin' },
+  { name: 'Edynburg', latitude: 55.95, longitude: -3.19, timeZone: 'Europe/London' },
+  { name: 'Hamburg', latitude: 53.55, longitude: 9.99, timeZone: 'Europe/Berlin' },
+  // Starsza nazwa strefy działa także w przeglądarkach, które nie znają „Europe/Kyiv”.
+  { name: 'Kijów', latitude: 50.45, longitude: 30.52, timeZone: 'Europe/Kiev' },
+  { name: 'Londyn', latitude: 51.51, longitude: -0.13, timeZone: 'Europe/London' },
+  { name: 'Lwów', latitude: 49.84, longitude: 24.03, timeZone: 'Europe/Kiev' },
+  { name: 'Madryt', latitude: 40.42, longitude: -3.7, timeZone: 'Europe/Madrid' },
+  { name: 'Mińsk', latitude: 53.9, longitude: 27.57, timeZone: 'Europe/Minsk' },
+  { name: 'Monachium', latitude: 48.14, longitude: 11.58, timeZone: 'Europe/Berlin' },
+  { name: 'Nowy Jork', latitude: 40.71, longitude: -74.01, timeZone: 'America/New_York' },
+  { name: 'Oslo', latitude: 59.91, longitude: 10.75, timeZone: 'Europe/Oslo' },
+  { name: 'Paryż', latitude: 48.86, longitude: 2.35, timeZone: 'Europe/Paris' },
+  { name: 'Praga', latitude: 50.08, longitude: 14.44, timeZone: 'Europe/Prague' },
+  { name: 'Rzym', latitude: 41.9, longitude: 12.5, timeZone: 'Europe/Rome' },
+  { name: 'Sydney', latitude: -33.87, longitude: 151.21, timeZone: 'Australia/Sydney' },
+  { name: 'Sztokholm', latitude: 59.33, longitude: 18.07, timeZone: 'Europe/Stockholm' },
+  { name: 'Toronto', latitude: 43.65, longitude: -79.38, timeZone: 'America/Toronto' },
+  { name: 'Wiedeń', latitude: 48.21, longitude: 16.37, timeZone: 'Europe/Vienna' },
+  { name: 'Wilno', latitude: 54.69, longitude: 25.28, timeZone: 'Europe/Vilnius' },
+];

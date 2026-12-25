@@ -1,0 +1,59 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Wyrocznik",
+  "version": "1.0.0",
+  "identifier": "pl.arkana.tarot",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:5173",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Wyrocznik — Wyszukiwarka, Spis kart i Rozkłady Tarota",
+        "width": 1340,
+        "height": 860,
+        "minWidth": 380,
+        "minHeight": 600,
+        "resizable": true,
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "createUpdaterArtifacts": true,
+    "targets": ["nsis", "dmg"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "category": "Reference",
+    "shortDescription": "Polskie kompendium tarota: karty, rozkłady, symbole, numerologia i astrologia",
+    "longDescription": "Wyrocznik to polska aplikacja do nauki i czytania tarota: opisy 78 kart, 32 rozkłady, słownik symboli, numerologia, astrologia i dział wiedzy.",
+    "macOS": {
+      "minimumSystemVersion": "10.15"
+    },
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper"
+      }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDc0OTkyRTgxOUJENEJBNzMKUldSenV0U2JnUzZaZEcvWFlsYUU1WXJyVTFxTVVCeGFTMGt6VWxGR2hyZ2hXTnJCbHRGaURvVksK",
+      "endpoints": [
+        "https://github.com/zalprivat/wyrocznik-app/releases/latest/download/latest.json"
+      ]
+    }
+  }
+}
