@@ -87,7 +87,7 @@ export function getDayAspects(date: Date, horoscope: Horoscope): Aspect[] {
 }
 
 export interface PersonalPoint {
-  id: 'vertex' | 'antyvertex' | 'szczescie' | 'wezel';
+  id: 'vertex' | 'antyvertex' | 'szczescie' | 'wezel' | 'lilith';
   longitude: number;
   house: number;
 }
@@ -97,7 +97,7 @@ const isDayBirth = ({ planets, angles }: Horoscope): boolean =>
   norm360(planets[0].longitude - angles!.ascendant) >= 180;
 
 export function getPersonalPoints(horoscope: Horoscope): PersonalPoint[] {
-  const { planets, angles, cusps, northNode, vertex } = horoscope;
+  const { planets, angles, cusps, northNode, lilith, vertex } = horoscope;
   if (!angles || !cusps) return [];
   const [sun, moon] = planets;
   const arc = moon.longitude - sun.longitude;
@@ -113,6 +113,7 @@ export function getPersonalPoints(horoscope: Horoscope): PersonalPoint[] {
       : [point('vertex', vertex), point('antyvertex', norm360(vertex + 180))]),
     point('szczescie', fortune),
     point('wezel', northNode),
+    point('lilith', lilith),
   ];
 }
 

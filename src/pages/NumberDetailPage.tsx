@@ -1,10 +1,13 @@
 import { useEffect, type ReactNode } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { Eyebrow } from '../components/Eyebrow';
+import { PersonalSection } from '../components/personal/PersonalSection';
 import { getNumberEntry, type NumberEntry } from '../data/numerology';
 import { getSymbolById } from '../data/symbols';
 import type { TarotCard } from '../types/tarot';
 import { getNumberFamily } from '../utils/numerology';
+import { numberRows } from '../utils/personalRows';
+import { useSavedName } from '../utils/savedName';
 
 export function NumberDetailPage() {
   const { liczba } = useParams<{ liczba: string }>();
@@ -38,6 +41,7 @@ function NumberArticle({ entry }: { entry: NumberEntry }) {
   const back = location.state as { backTo?: string; backLabel?: string } | null;
   const symbol = getSymbolById(`liczba-${entry.value}`)!;
   const { majors, minors, courts } = getNumberFamily(entry.value);
+  const name = useSavedName();
   const previous = getNumberEntry(entry.value - 1);
   const next = getNumberEntry(entry.value + 1);
 
@@ -112,6 +116,11 @@ function NumberArticle({ entry }: { entry: NumberEntry }) {
         </div>
       </section>
 
+      <PersonalSection
+        id="number"
+        title="Ta liczba u ciebie"
+        rows={(profile) => numberRows(profile, name, entry.value, new Date())}
+      />
       <CardSection id="wielkie" title="Wielkie Arkana" intro={entry.family} cards={majors} from={entry} />
       {entry.suits && (
         <CardSection id="kolory" title="Cztery kolory" intro={entry.suits} cards={minors} from={entry}>

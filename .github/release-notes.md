@@ -6,6 +6,8 @@ Duch Wyrocznika, naprawione połączenie z Gemini i większa, uporządkowana wie
 - Dane do horoskopu zapisane w ustawieniach: wpisane raz, same wypełniają horoskop i numerologię
 - Nowe horoskopy: na wybrany dzień, okresy planet w domach, porównanie dwóch osób oraz Vertex, Punkt Szczęścia i węzeł
 - Nowe obliczenia: liczba dnia, miesiąca i roku z kalendarzem, imię a droga życia, wspólna karta dwóch osób
+- Księżyc: faza, nastrój i praktyka z kartami na każdy dzień, kalendarz miesiąca, osiem faz i wiedza z książek
+- Zakładki astrologii, numerologii i strony kart pokazują twoje znaki, planety, domy, liczby i karty. Im więcej danych zapiszesz, tym więcej w nich o tobie
 - Podpowiedź na dziś na stronie głównej, gdy dane urodzenia są zapisane
 - Zaznaczony tekst duch rozwija w dymku, jeśli AI jest połączone
 - Podsumowania AI w wyróżnionej sekcji przy rozkładach, horoskopie, liczbach, kartach i zapisanych odczytach

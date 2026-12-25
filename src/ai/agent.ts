@@ -1,8 +1,11 @@
 import { ALL_CARDS, CARDS_BY_SLUG } from '../data';
 import { MENU } from '../data/menu';
 import type { TarotCard } from '../types/tarot';
+import { SIGN_NAMES } from '../data/astrology/basics';
+import { MOON_PHASES } from '../data/astrology/moon';
 import { findKnowledge } from '../utils/knowledgeSearch';
 import { normalizePolish, stemPolish } from '../utils/search';
+import { getMoonDay } from '../utils/sky';
 import { cardContext } from './contexts';
 import { AI_RULES } from './rules';
 import { readScreen, screenTitle } from './screen';
@@ -38,6 +41,15 @@ function cardsIn(text: string): TarotCard[] {
   ).map(({ card }) => card);
 }
 
+const TODAY = new Intl.DateTimeFormat('pl-PL', { dateStyle: 'full' });
+
+/** Data i Księżyc, bo model sam ich nie zna. */
+function todayNote(): string {
+  const now = new Date();
+  const moon = getMoonDay(now);
+  return `Dziś jest ${TODAY.format(now)}. Księżyc: ${MOON_PHASES[moon.phase].name}, ${SIGN_NAMES[moon.sign].inSign}, oświetlone ${moon.illumination}%.`;
+}
+
 /** Wszystko, co duch wie w chwili pytania; `recent` to pytanie razem z poprzednim. */
 export function agentContext(recent: string, path: string, search: string): string {
   const { onScreen, rest } = readScreen();
@@ -48,6 +60,7 @@ export function agentContext(recent: string, path: string, search: string): stri
   const chapters = findKnowledge(recent, 4);
 
   return [
+    `<dzis>${todayNote()}</dzis>`,
     `<ekran strona="${screenTitle().replace(/"/g, '')}">\n${onScreen}\n</ekran>`,
     `<reszta_strony>\n${rest}\n</reszta_strony>`,
     '<wiedza_z_aplikacji>',

@@ -8,25 +8,27 @@ import {
   SearchMoonQuarter,
   SearchSunLongitude,
 } from 'astronomy-engine';
-import { MOON_PHASES } from '../data/astrology/articles';
+import { MOON_PHASES } from '../data/astrology/moon';
 import { SIGN_NAMES } from '../data/astrology/basics';
-import { getAspects, getDecan, getPositions, norm360 } from './astrology';
+import { getAspects, getDecan, getLongitude, getPositions, norm360, signOf } from './astrology';
 
-const QUARTER_NAMES = ['Nów', 'Pierwsza kwadra', 'Pełnia', 'Ostatnia kwadra'];
+export const QUARTER_NAMES = ['Nów', 'Pierwsza kwadra', 'Pełnia', 'Ostatnia kwadra'];
 
-/** Faza dla kąta Słońce–Księżyc; dokładne fazy obejmują około pół doby w obie strony. */
-function moonPhaseIndex(angle: number): number {
-  const a = norm360(angle);
-  const quarter = Math.round(a / 90) % 4;
-  const distance = Math.abs(a - Math.round(a / 90) * 90);
-  return distance <= 6 ? quarter * 2 : Math.floor(a / 90) * 2 + 1;
+/** Numer fazy dnia. Nów, kwadry i pełnia należą do dnia, w którym naprawdę wypadają. */
+export function getPhaseIndex(date: Date): number {
+  const start = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  const end = new Date(date.getFullYear(), date.getMonth(), date.getDate() + 1);
+  const { quarter, time } = SearchMoonQuarter(start);
+  if (time.date < end) return quarter * 2;
+  // Dzień bez dokładnej fazy leży w całości w jednej ćwiartce cyklu.
+  return Math.floor(norm360(MoonPhase(start)) / 90) * 2 + 1;
 }
 
 /** Faza Księżyca, znaki świateł i karta dekady dla jednej chwili. */
 export function getMoment(date: Date) {
   const [sun, moon] = getPositions(date);
   return {
-    phase: MOON_PHASES[moonPhaseIndex(MoonPhase(date))],
+    phase: MOON_PHASES[getPhaseIndex(date)],
     sunSign: SIGN_NAMES[sun.sign],
     moonSign: SIGN_NAMES[moon.sign],
     decan: getDecan(sun.longitude),
@@ -51,7 +53,7 @@ export function getSky(date: Date) {
   return {
     positions,
     aspects: getAspects(positions).filter((aspect) => aspect.orb <= 3),
-    phase: MOON_PHASES[moonPhaseIndex(MoonPhase(date))],
+    phase: MOON_PHASES[getPhaseIndex(date)],
     illumination: Math.round(Illumination(Body.Moon, date).phase_fraction * 100),
     events: events.sort((a, b) => a.date.getTime() - b.date.getTime()),
   };
@@ -62,4 +64,61 @@ export function getDecanDates(index: number, year: number): { start: Date; end: 
   const start = SearchSunLongitude(index * 10, new Date(year, 0, 1), 370)!.date;
   const next = SearchSunLongitude(((index + 1) % 36) * 10, start, 15)!.date;
   return { start, end: new Date(next.getTime() - 24 * 60 * 60 * 1000) };
+}
+
+export interface MoonDay {
+  phase: number;
+  /** Kąt od Słońca: 0 to nów, 180 pełnia. */
+  angle: number;
+  illumination: number;
+  longitude: number;
+  sign: number;
+  /** Kiedy Księżyc przejdzie do następnego znaku. */
+  leaves: Date;
+}
+
+export function getMoonDay(date: Date): MoonDay {
+  const longitude = getLongitude('ksiezyc', date);
+  const sign = signOf(longitude);
+  return {
+    phase: getPhaseIndex(date),
+    angle: norm360(MoonPhase(date)),
+    illumination: Math.round(Illumination(Body.Moon, date).phase_fraction * 100),
+    longitude,
+    sign,
+    leaves: findMoonAt(((sign + 1) % 12) * 30, date),
+  };
+}
+
+const HOUR_MS = 60 * 60 * 1000;
+
+/** Najbliższa chwila, w której Księżyc dotrze do podanej długości ekliptycznej. */
+export function findMoonAt(longitude: number, from: Date): Date {
+  let time = from.getTime();
+  // Księżyc biegnie 12–15 stopni na dobę; kolejne przybliżenia zbiegają się w kilku krokach.
+  let left = norm360(longitude - getLongitude('ksiezyc', from));
+  for (let i = 0; i < 8 && Math.abs(left) > 0.001; i += 1) {
+    time += (left / 13.2) * 24 * HOUR_MS;
+    left = norm360(longitude - getLongitude('ksiezyc', new Date(time)) + 180) - 180;
+  }
+  return new Date(time);
+}
+
+export interface MoonEvent {
+  /** 0 nów, 1 pierwsza kwadra, 2 pełnia, 3 ostatnia kwadra. */
+  quarter: number;
+  date: Date;
+  longitude: number;
+}
+
+/** Cztery najbliższe dokładne fazy. */
+export function getMoonEvents(from: Date): MoonEvent[] {
+  const events: MoonEvent[] = [];
+  let next = SearchMoonQuarter(from);
+  for (let i = 0; i < 4; i += 1) {
+    const { date } = next.time;
+    events.push({ quarter: next.quarter, date, longitude: getLongitude('ksiezyc', date) });
+    next = NextMoonQuarter(next);
+  }
+  return events;
 }

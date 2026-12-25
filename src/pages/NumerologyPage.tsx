@@ -1,6 +1,7 @@
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { BirthNumbers } from '../components/BirthNumbers';
+import { PersonalSection } from '../components/personal/PersonalSection';
 import { NumberGrid } from '../components/diagrams/NumberGrid';
 import { KnowledgeArticle } from '../components/KnowledgeArticle';
 import { Tabs } from '../components/Tabs';
@@ -19,6 +20,9 @@ import { NUMEROLOGY_BASICS, SPREAD_NUMBERS } from '../data/numerologyArticles';
 import { getSymbolById } from '../data/symbols';
 import { cardNumeral } from '../utils/cardLabels';
 import { getArcanumByNumber, getNumberFamily } from '../utils/numerology';
+import { numberIndexRows } from '../utils/personalRows';
+import { getPersonalNumbers, useProfile } from '../utils/profile';
+import { useSavedName } from '../utils/savedName';
 
 const NUMEROLOGY_TABS = [
   { id: 'liczby' as const, label: 'Liczby' },
@@ -138,8 +142,24 @@ function ArcanumThumb({ value }: { value: number }) {
 }
 
 function NumberIndex() {
+  const name = useSavedName();
+  const profile = useProfile();
+  const [today] = useState(() => new Date());
+  const own = profile ? getPersonalNumbers(profile, name, today) : [];
+  const rolesOf = (value: number) =>
+    own
+      .filter((item) => item.value === value)
+      .map(({ role }) => role)
+      .join(', ');
   return (
     <>
+      <PersonalSection
+        id="numbers"
+        title="Twoje liczby"
+        rows={(saved) => numberIndexRows(saved, name, today)}
+        invitation="Zapisz datę urodzenia, a zobaczysz tu swoje liczby."
+        missing={name.trim() ? null : 'Dodaj imię, a dojdzie jeszcze liczba imienia.'}
+      />
       <section className="container number-section" aria-labelledby="liczby-cykl">
         <h2 id="liczby-cykl" className="section-title">
           Cykl od zera do dziesięciu
@@ -153,6 +173,9 @@ function NumberIndex() {
                   <span className="number-figure">{entry.value}</span>
                   <span className="symbol-entry-name">{entry.theme}</span>
                   <span className="note">{getSymbolById(`liczba-${entry.value}`)!.lead}</span>
+                  {rolesOf(entry.value) && (
+                    <span className="own-note">U ciebie: {rolesOf(entry.value)}</span>
+                  )}
                 </span>
               </Link>
             </li>
@@ -196,6 +219,7 @@ function NumberIndex() {
 function Family({ family }: { family: ArcanaFamily }) {
   const { majors } = getNumberFamily(family.root);
   const headingId = `rodzina-${family.root}`;
+  const isOwn = useProfile()?.numbers.root === family.root;
   return (
     <section className="knowledge-section" aria-labelledby={headingId}>
       <div className="text-block">
@@ -204,6 +228,13 @@ function Family({ family }: { family: ArcanaFamily }) {
           {family.title}
         </h2>
         <p className="note">{majors.map((card) => card.number).join(', ')}</p>
+        {isOwn && (
+          <p>
+            <Link to="/numerologia?dzial=twoje" className="own-note">
+              To twoja rodzina
+            </Link>
+          </p>
+        )}
       </div>
       <div className="family-body">
         <div className="deck-links is-start">

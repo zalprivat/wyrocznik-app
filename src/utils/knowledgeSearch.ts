@@ -2,6 +2,7 @@ import { ASPECT_INFO, ASPECT_NOTES, ASTRO_BASICS, ASTRO_TAROT } from '../data/as
 import { HOUSE_ARTICLES } from '../data/astrology/houseLore';
 import { HOUSES } from '../data/astrology/houses';
 import { SIGN_NAMES } from '../data/astrology/basics';
+import { MOON_CHAPTERS, MOON_PHASES } from '../data/astrology/moon';
 import { GLOSSARY } from '../data/glossary';
 import { JOURNEY } from '../data/journey';
 import { KNOWLEDGE, type KnowledgeSection, type KnowledgeTabId } from '../data/knowledge';
@@ -141,6 +142,13 @@ const ENTRIES: Entry[] = [
     text: aspect.text,
   })),
   ...chapters('/astrologia?dzial=aspekty', 'Aspekty', [ASPECT_NOTES]),
+  {
+    to: '/astrologia?dzial=ksiezyc',
+    title: 'Fazy Księżyca',
+    place: 'Księżyc',
+    text: MOON_PHASES.map((phase) => `${phase.name}. ${phase.reading} ${phase.practice}`),
+  },
+  ...chapters('/astrologia?dzial=ksiezyc', 'Księżyc', MOON_CHAPTERS),
   ...chapters('/astrologia?dzial=domy', 'Domy', HOUSE_ARTICLES),
   ...chapters('/astrologia?dzial=tarot', 'Astrologia', ASTRO_TAROT),
   ...chapters('/astrologia?dzial=podstawy', 'Astrologia', ASTRO_BASICS),

@@ -16,6 +16,7 @@ import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 import { useDialogFocus } from '../hooks/useDialogFocus';
 import { calculateHoroscope } from '../utils/birthHoroscope';
 import { EMPTY_BIRTH, myBirth, otherBirth } from '../utils/birthMemory';
+import { getProfile, useProfile } from '../utils/profile';
 import { saveName, useSavedName } from '../utils/savedName';
 import {
   changeSetting,
@@ -176,9 +177,35 @@ function BirthSettings() {
           text="Codziennie jedna krótka porada, wróżba albo horoskop z książek."
         />
       )}
+      <Unlocked />
       <NameSettings />
       <OtherSettings />
     </section>
+  );
+}
+
+/** Co aplikacja już pokazuje dzięki danym i co dojdzie po ich uzupełnieniu. */
+function Unlocked() {
+  const profile = useProfile();
+  const name = useSavedName();
+  const other = getProfile(otherBirth.useSaved());
+  const steps = [
+    { data: 'Data', gives: 'znak zodiaku, planeta, faza Księżyca, liczby i karty', isKnown: profile !== null },
+    { data: 'Godzina i miejsce', gives: 'ascendent, domy, Księżyc w domu i dokładne okresy', isKnown: Boolean(profile?.hasHouses) },
+    { data: 'Imię', gives: 'liczby imienia i ich związek z drogą życia', isKnown: name.trim() !== '' },
+    { data: 'Druga osoba', gives: 'porównanie horoskopów i liczb', isKnown: other !== null },
+  ];
+  return (
+    <ul className="unlocked" aria-label="Co dają kolejne dane">
+      {steps.map((step) => (
+        <li key={step.data} className={step.isKnown ? 'is-known' : undefined}>
+          <span>{step.data}</span>
+          <span className="note">
+            {step.isKnown ? 'Już widzisz' : 'Zobaczysz'}: {step.gives}
+          </span>
+        </li>
+      ))}
+    </ul>
   );
 }
 

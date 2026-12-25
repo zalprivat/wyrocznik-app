@@ -9,7 +9,7 @@ Polska aplikacja do nauki i czytania tarota. Działa w przeglądarce, jako jeden
 - **Rozkłady:** 32 układy z losowaniem, przewodnikiem, omówieniem i zapisem odczytów. Rozkład *Trzy karty* ma 19 zestawów miejsc do wyboru.
 - **Symbole:** słownik 133 haseł z własnymi ikonami i mapą wspólnych motywów.
 - **Numerologia:** liczby, siatka kart oraz karty osobowości, duszy i roku z daty urodzenia, rytm dni z kalendarzem, liczby imienia i porównanie dwóch osób.
-- **Astrologia:** kalkulator horoskopu, horoskop na dziś, okresy, porównanie dwóch osób, Vertex i Punkt Szczęścia, niebo na dziś, koło dekad, znaki, planety i domy.
+- **Astrologia:** kalkulator horoskopu, horoskop na dziś, okresy, porównanie dwóch osób, Vertex i Punkt Szczęścia, niebo na dziś, Księżyc z fazą na każdy dzień, koło dekad, znaki, planety i domy.
 - **Wiedza:** wspólne wyszukiwanie, cztery ścieżki nauki, ćwiczenia (fiszki, podobne karty, odczyt na próbę), Droga Głupca, Drzewo Życia, Intuicja z planem na 31 dni, praktyka, czytanie kart, etyka, historia i słownik pojęć.
 
 Aplikacja nie ma konta ani serwera. Notatki i odczyty zostają na urządzeniu, tak samo dane urodzenia, imię i dane drugiej osoby, jeśli zapiszesz je w ustawieniach.
@@ -20,7 +20,7 @@ W zakładce [Releases](https://github.com/zalprivat/wyrocznik-app/releases/lates
 
 ### Odczyty z AI
 
-W prawym dolnym rogu czeka duch Wyrocznika: rozmowa z AI, która widzi treść otwartej strony i ją objaśnia. Rozwija też w dymku zaznaczony fragment tekstu. Do modelu trafiają pytania i tekst strony, bez notatek i pól formularzy poza pytaniem do kart. Ducha i jego zaczepki można wyłączyć w ustawieniach.
+W prawym dolnym rogu czeka duch Wyrocznika: rozmowa z AI, która widzi treść otwartej strony i ją objaśnia. Rozwija też w dymku zaznaczony fragment tekstu. Do modelu trafiają pytania i tekst strony, także twoje znaki, domy i liczby, jeśli są na niej widoczne, bez notatek i pól formularzy poza pytaniem do kart. Ducha i jego zaczepki można wyłączyć w ustawieniach.
 
 AI jest dodatkiem: bez niego aplikacja działa w całości. Odpowiada Gemini. Otwórz ustawienia (ikona suwaków w nagłówku) i wklej własny klucz z https://aistudio.google.com/apikey. Klucz zostaje w pamięci urządzenia, a pytania i karty trafiają wprost do Google. Strona otwarta w claude.ai nie może łączyć się z innymi serwerami, więc używa tam konta Claude i nie potrzebuje klucza.
 

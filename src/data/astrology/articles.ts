@@ -1,7 +1,7 @@
 import type { AspectId } from '../../utils/astrology';
 import type { KnowledgeSection } from '../knowledge';
 
-/** Aspekty, fazy Księżyca i artykuły działu „Astrologia”. Opracowanie własne. */
+/** Aspekty i artykuły działu „Astrologia”. Opracowanie własne. */
 
 export const ASPECT_INFO: Record<
   AspectId,
@@ -81,17 +81,6 @@ export const ASPECT_NOTES: KnowledgeSection = {
     },
   ],
 };
-
-export const MOON_PHASES = [
-  { name: 'Nów', text: 'Księżyca nie widać. Dobra pora na ciszę i jedno zdanie o tym, co chcesz zacząć.' },
-  { name: 'Przybywający sierp', text: 'Zamiar robi się widoczny. Wystarczy pierwszy mały krok.' },
-  { name: 'Pierwsza kwadra', text: 'Pojawia się opór i potrzeba decyzji. Sprawdź, co wymaga zdecydowanego ruchu.' },
-  { name: 'Księżyc przybywający', text: 'Czas poprawiania i dopracowania, zanim rzecz się dopełni.' },
-  { name: 'Pełnia', text: 'Wszystko widać wyraźnie, także uczucia. Zobacz, co dojrzało, i daj sobie więcej spokoju.' },
-  { name: 'Księżyc ubywający', text: 'Pora dzielenia się i podziękowania. To, co wiesz, przyda się komuś jeszcze.' },
-  { name: 'Ostatnia kwadra', text: 'Czas porządków. Zostaw to, co swoje zadanie już spełniło.' },
-  { name: 'Ubywający sierp', text: 'Zwolnij i odpocznij. Nowy cykl zacznie się sam.' },
-];
 
 export const ASTRO_TAROT: KnowledgeSection[] = [
   {

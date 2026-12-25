@@ -1,6 +1,7 @@
 import { useEffect, type ReactNode } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { Eyebrow } from '../components/Eyebrow';
+import { PersonalSection } from '../components/personal/PersonalSection';
 import {
   PLANET_NAMES,
   PLANET_IDS,
@@ -16,6 +17,7 @@ import { PLANETS } from '../data/astrology/planets';
 import { PLANETS_IN_SIGNS } from '../data/astrology/planetsInSigns';
 import { SIGNS } from '../data/astrology/signs';
 import { getSymbolById } from '../data/symbols';
+import { houseRows, planetRows, signRows } from '../utils/personalRows';
 import { getSymbolOccurrences } from '../utils/symbolLinks';
 import type { TarotSymbol } from '../types/symbols';
 
@@ -157,6 +159,11 @@ function SignArticle({ index }: { index: number }) {
         </dl>
       </div>
       <Question symbol={symbol} />
+      <PersonalSection
+        id="sign"
+        title={`${name} u ciebie`}
+        rows={(profile) => signRows(profile, index, new Date())}
+      />
       <DefinitionSection
         id="planets"
         title={`Planety ${inSign}`}
@@ -208,6 +215,11 @@ function PlanetArticle({ index }: { index: number }) {
         </dl>
       </div>
       <Question symbol={symbol} />
+      <PersonalSection
+        id="planet"
+        title={`${name} u ciebie`}
+        rows={(profile) => planetRows(profile, planet.id, new Date())}
+      />
       {inSigns && (
         <DefinitionSection
           id="signs"
@@ -280,6 +292,11 @@ function HouseArticle({ index }: { index: number }) {
           </div>
         </div>
       </section>
+      <PersonalSection
+        id="house"
+        title={`Dom ${ROMAN[index]} u ciebie`}
+        rows={(profile) => houseRows(profile, house.number, new Date())}
+      />
       <DefinitionSection
         id="planets"
         title="Planety w tym domu"

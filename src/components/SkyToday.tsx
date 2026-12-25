@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ASPECT_INFO } from '../data/astrology/articles';
-import { PLANET_NAMES, SIGN_NAMES, retrogradeLabel, type PlanetId } from '../data/astrology/basics';
+import { PLANET_NAMES, ROMAN, SIGN_NAMES, retrogradeLabel, type PlanetId } from '../data/astrology/basics';
 import { getPlanetEntry } from '../data/astrology/planets';
-import { formatPosition, getDecan } from '../utils/astrology';
+import { formatPosition, getDecan, houseOf } from '../utils/astrology';
+import { useProfile } from '../utils/profile';
 import { getSky } from '../utils/sky';
 
 const URL = '/astrologia?dzial=niebo';
@@ -20,6 +21,7 @@ export function SkyToday() {
   const [date, setDate] = useState(() => new Date());
   const sky = useMemo(() => getSky(date), [date]);
   const decan = getDecan(sky.positions[0].longitude);
+  const cusps = useProfile()?.horoscope.cusps;
   const retrograde = sky.positions.filter((p) => p.retrograde);
 
   function shift(days: number) {
@@ -76,6 +78,9 @@ export function SkyToday() {
                 Księżyc {SIGN_NAMES[sky.positions[1].sign].inSign}, Słońce{' '}
                 {SIGN_NAMES[sky.positions[0].sign].inSign}
               </p>
+              <Link to="/astrologia?dzial=ksiezyc" className="text-link">
+                Więcej o Księżycu
+              </Link>
             </div>
           </li>
         </ul>
@@ -103,6 +108,11 @@ export function SkyToday() {
                       {formatPosition(planet.longitude)}
                       {planet.retrograde && (
                         <span className="definition-sub">{retrogradeLabel(planet.id)}</span>
+                      )}
+                      {cusps && (
+                        <span className="own-note">
+                          U ciebie: dom {ROMAN[houseOf(planet.longitude, cusps) - 1]}
+                        </span>
                       )}
                     </td>
                   </tr>

@@ -1,5 +1,8 @@
 import { useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import { MoonPage } from '../components/moon/MoonPage';
+import { PersonalCards } from '../components/personal/PersonalCards';
+import { PersonalSection } from '../components/personal/PersonalSection';
 import { DecanWheel } from '../components/diagrams/DecanWheel';
 import { HoroscopeCalculator } from '../components/HoroscopeCalculator';
 import { MoreHoroscopes } from '../components/horoscopes/MoreHoroscopes';
@@ -21,11 +24,22 @@ import { PLANETS } from '../data/astrology/planets';
 import { SIGNS } from '../data/astrology/signs';
 import { getSymbolById } from '../data/symbols';
 import { getDecan, getSignCard } from '../utils/astrology';
+import {
+  aspectRows,
+  houseNote,
+  leadingPlanets,
+  mainHouses,
+  mainSigns,
+  planetNote,
+  signNote,
+} from '../utils/personalRows';
+import { useProfile } from '../utils/profile';
 
 const ASTROLOGY_TABS = [
   { id: 'horoskop' as const, label: 'Horoskop' },
   { id: 'horoskopy' as const, label: 'Dzień i relacje' },
   { id: 'niebo' as const, label: 'Niebo dziś' },
+  { id: 'ksiezyc' as const, label: 'Księżyc' },
   { id: 'kolo' as const, label: 'Koło roku' },
   { id: 'znaki' as const, label: 'Znaki' },
   { id: 'planety' as const, label: 'Planety' },
@@ -42,6 +56,7 @@ const LEADS: Record<AstrologyTab, string> = {
   horoskopy:
     'Co mówi niebo na dziś, jakie okresy trwają, jak spotykają się dwa horoskopy i gdzie leżą punkty osobiste.',
   niebo: 'Gdzie są dziś planety, w jakiej fazie jest Księżyc i która karta patronuje tej dekadzie.',
+  ksiezyc: 'Faza na dziś i na każdy inny dzień, nastrój znaku i to, co Księżyc mówi o tobie.',
   kolo: 'Rok podzielony na trzydzieści sześć dekad, a każda ma swoją kartę. Obróć koło albo wybierz dzień.',
   znaki: 'Dwanaście sposobów działania. Znak mówi, jak planeta się wyraża.',
   planety: 'Dziesięć sił i potrzeb. Planeta mówi, co w tobie działa.',
@@ -83,7 +98,9 @@ export function AstrologyPage() {
         <Tabs
           items={ASTROLOGY_TABS}
           value={activeTab}
-          onChange={(id) => setSearchParams(id === 'horoskop' ? {} : { dzial: id }, { replace: true })}
+          onChange={(id) =>
+            setSearchParams(id === 'horoskop' ? {} : { dzial: id }, { replace: true })
+          }
           label="Działy astrologii"
           idPrefix="astrologia"
         />
@@ -93,10 +110,20 @@ export function AstrologyPage() {
         {activeTab === 'horoskop' && <HoroscopeCalculator />}
         {activeTab === 'horoskopy' && <MoreHoroscopes />}
         {activeTab === 'niebo' && <SkyToday />}
+        {activeTab === 'ksiezyc' && <MoonPage />}
         {activeTab === 'kolo' && <DecanWheel />}
         {activeTab === 'znaki' && <SignIndex />}
         {activeTab === 'planety' && <PlanetIndex />}
         {activeTab === 'domy' && <HouseIndex />}
+        {activeTab === 'aspekty' && (
+          <PersonalSection
+            id="aspects"
+            title="Twoje najsilniejsze aspekty"
+            rows={aspectRows}
+            invitation="Zapisz datę urodzenia, a zobaczysz tu swoje najdokładniejsze aspekty."
+          />
+        )}
+        {activeTab === 'tarot' && <PersonalCards />}
         {activeTab === 'aspekty' && (
           <div className="container knowledge">
             <KnowledgeArticle
@@ -142,61 +169,88 @@ export function AstrologyPage() {
 }
 
 function SignIndex() {
+  const profile = useProfile();
   return (
-    <section className="container number-section" aria-label="Znaki zodiaku">
-      <ul className="symbol-cards">
-        {SIGNS.map((sign, i) => {
-          const card = getSignCard(i);
-          return (
-            <li key={sign.id}>
-              <img
-                src={card.image}
-                alt=""
-                width={300}
-                height={500}
-                loading="lazy"
-                className="card-img"
-              />
-              <div className="text-block">
-                <h2>
-                  <Link to={`/astrologia/znak/${sign.id}`} className="text-link index-link">
-                    {SIGN_NAMES[i].name}
-                  </Link>
-                </h2>
-                <p className="note">
-                  {sign.dates}, {elementOfSign(i).toLowerCase()}, znak {modalityOfSign(i)}
-                </p>
-                <p>{getSymbolById(`zodiak-${sign.id}`)!.lead}</p>
-              </div>
-            </li>
-          );
-        })}
-      </ul>
-    </section>
+    <>
+      <PersonalSection
+        id="signs"
+        title="Twoje znaki"
+        rows={mainSigns}
+        invitation="Zapisz datę urodzenia, a zobaczysz tu swój znak Słońca i Księżyca."
+      />
+      <section className="container number-section" aria-label="Znaki zodiaku">
+        <ul className="symbol-cards">
+          {SIGNS.map((sign, i) => {
+            const card = getSignCard(i);
+            return (
+              <li key={sign.id}>
+                <img
+                  src={card.image}
+                  alt=""
+                  width={300}
+                  height={500}
+                  loading="lazy"
+                  className="card-img"
+                />
+                <div className="text-block">
+                  <h2>
+                    <Link to={`/astrologia/znak/${sign.id}`} className="text-link index-link">
+                      {SIGN_NAMES[i].name}
+                    </Link>
+                  </h2>
+                  <p className="note">
+                    {sign.dates}, {elementOfSign(i).toLowerCase()}, znak {modalityOfSign(i)}
+                  </p>
+                  {profile && <OwnNote>{signNote(profile, i)}</OwnNote>}
+                  <p>{getSymbolById(`zodiak-${sign.id}`)!.lead}</p>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    </>
   );
 }
 
 function PlanetIndex() {
+  const profile = useProfile();
   return (
-    <section className="container number-section" aria-label="Planety">
-      <ul className="symbol-list">
-        {PLANETS.map((planet) => (
-          <li key={planet.id}>
-            <Link to={`/astrologia/planeta/${planet.id}`} className="symbol-entry">
-              <span className="symbol-entry-name">{PLANET_NAMES[planet.id].name}</span>
-              <span>{planet.domain[0].toUpperCase() + planet.domain.slice(1)}</span>
-              <span className="note">{planet.cycle}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </section>
+    <>
+      <PersonalSection
+        id="planets"
+        title="Twoja planeta"
+        rows={leadingPlanets}
+        invitation="Zapisz datę urodzenia, a zobaczysz tu planetę swojego znaku."
+      />
+      <section className="container number-section" aria-label="Planety">
+        <ul className="symbol-list">
+          {PLANETS.map((planet) => (
+            <li key={planet.id}>
+              <Link to={`/astrologia/planeta/${planet.id}`} className="symbol-entry">
+                <span className="symbol-entry-name">{PLANET_NAMES[planet.id].name}</span>
+                <span>{planet.domain[0].toUpperCase() + planet.domain.slice(1)}</span>
+                <span className="note">{planet.cycle}</span>
+                {profile && <OwnNote>{planetNote(profile, planet.id)}</OwnNote>}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </>
   );
 }
 
 function HouseIndex() {
+  const profile = useProfile();
   return (
     <>
+      <PersonalSection
+        id="houses"
+        title="Twoje domy"
+        rows={mainHouses}
+        invitation="Zapisz datę, godzinę i miejsce urodzenia, a zobaczysz tu swoje domy."
+      />
       <section className="container number-section" aria-label="Domy horoskopu">
         <ul className="number-list">
           {HOUSES.map((house) => (
@@ -206,6 +260,7 @@ function HouseIndex() {
                 <span className="symbol-entry">
                   <span className="symbol-entry-name">{house.title}</span>
                   <span className="note">{house.lead}</span>
+                  {profile && <OwnNote>{houseNote(profile, house.number)}</OwnNote>}
                 </span>
               </Link>
             </li>
@@ -222,6 +277,10 @@ function HouseIndex() {
     </>
   );
 }
+
+/** Dopisek „u ciebie” przy haśle na liście. */
+const OwnNote = ({ children }: { children: string }) =>
+  children ? <span className="own-note">U ciebie: {children}</span> : null;
 
 function DecanTable() {
   return (

@@ -59,8 +59,13 @@ export function Tabs<T extends string>({ items, value, onChange, label, idPrefix
     if (!scroller || !tab) return;
     const start = tab.offsetLeft;
     const end = start + tab.offsetWidth;
-    if (start < scroller.scrollLeft || end > scroller.scrollLeft + scroller.clientWidth) {
-      scroller.scrollLeft = start - 48;
+    // Tyle zajmuje strzałka na brzegu paska.
+    const arrow = 48;
+    if (
+      (scroller.scrollLeft > 0 && start < scroller.scrollLeft + arrow) ||
+      end > scroller.scrollLeft + scroller.clientWidth - arrow
+    ) {
+      scroller.scrollLeft = start - arrow;
     }
   }, [value]);
 

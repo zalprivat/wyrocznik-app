@@ -1,6 +1,7 @@
 import { ROMAN, SIGN_RULERS, PLANET_NAMES, type PlanetId } from '../data/astrology/basics';
 import { HOUSE_LORE } from '../data/astrology/houseLore';
 import { norm360, signOf, type Horoscope } from './astrology';
+import { listPl } from './text';
 
 const EXALTATIONS: Partial<Record<PlanetId, number>> = {
   slonce: 0,
@@ -24,7 +25,7 @@ const JOYS: Partial<Record<PlanetId, number>> = {
 };
 
 /** Czy planeta ma w tym znaku swobodę; null, gdy położenie jest neutralne. */
-function getDignity(planet: PlanetId, sign: number): string | null {
+export function getDignity(planet: PlanetId, sign: number): string | null {
   const opposite = (sign + 6) % 12;
   // Uran, Neptun i Pluton nie mają uzgodnionych wywyższeń ani upadków.
   if (SIGN_RULERS[sign].includes(planet)) return 'u siebie, we władztwie';
@@ -77,10 +78,7 @@ export function getRuledHouses({ cusps, planets }: Horoscope): RuledHouse[] {
   });
 }
 
-const joinNames = (ids: PlanetId[]): string => {
-  const names = ids.map((id) => PLANET_NAMES[id].name);
-  return names.length > 1 ? `${names.slice(0, -1).join(', ')} i ${names.at(-1)}` : names[0];
-};
+const joinNames = (ids: PlanetId[]): string => listPl(ids.map((id) => PLANET_NAMES[id].name));
 
 export interface Accent {
   term: string;

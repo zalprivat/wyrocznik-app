@@ -90,6 +90,12 @@ function getNorthNode(date: Date): number {
   return norm360(125.0445479 - 1934.1362891 * t + 0.0020754 * t * t);
 }
 
+/** Średni Czarny Księżyc, czyli apogeum: punkt naprzeciw średniego perygeum (wzór Meeusa). */
+function getLilith(date: Date): number {
+  const t = MakeTime(date).tt / 36525;
+  return norm360(83.3532465 + 4069.0137287 * t - 0.01032 * t * t + 180);
+}
+
 // ---------- Osie i domy ----------
 
 export type HouseSystem = 'placidus' | 'znaki';
@@ -259,6 +265,8 @@ export interface BirthMoment {
 export interface Horoscope {
   planets: Array<PlanetPosition & { house: number | null }>;
   northNode: number;
+  /** Czarny Księżyc: średni punkt orbity najdalszy od Ziemi. */
+  lilith: number;
   /** Wymaga godziny i miejsca, tak jak osie. */
   vertex: number | null;
   angles: Angles | null;
@@ -303,6 +311,7 @@ export function getHoroscope({ date, place }: BirthMoment, requested: HouseSyste
   return {
     planets: positions.map((p) => ({ ...p, house: cusps ? houseOf(p.longitude, cusps) : null })),
     northNode: getNorthNode(date),
+    lilith: getLilith(date),
     vertex: place && getVertex(date, place.latitude, place.longitude),
     angles,
     cusps,

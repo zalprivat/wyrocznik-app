@@ -27,6 +27,11 @@ const POINTS: Record<PersonalPoint['id'], { name: string; role: string; reading:
     role: 'kierunek rozwoju',
     reading: 'Tego, co jeszcze przed tobą, uczysz się',
   },
+  lilith: {
+    name: 'Czarny Księżyc',
+    role: 'potrzeba, o której trudno mówić',
+    reading: 'Najtrudniej nazwać to, czego potrzebujesz',
+  },
 };
 
 const ENOUGH = 7;
@@ -48,7 +53,7 @@ export function PersonalPoints({ horoscope }: { horoscope: Horoscope }) {
     <>
       <section className="container birth-section" aria-labelledby="points">
         <h2 id="points" className="section-title">
-          Cztery wrażliwe punkty
+          Wrażliwe punkty
         </h2>
         <p>To miejsca wyliczone, a nie planety. Czytaj je na końcu, jako dopowiedzenie.</p>
         <dl className="definitions">

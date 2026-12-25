@@ -3,6 +3,7 @@ import { ASPECT_INFO, ASPECT_NOTES, ASTRO_BASICS, ASTRO_TAROT } from './astrolog
 import { PLANET_NAMES, ROMAN, SIGN_NAMES } from './astrology/basics';
 import { HOUSE_ARTICLES } from './astrology/houseLore';
 import { HOUSES } from './astrology/houses';
+import { MOON_CHAPTERS } from './astrology/moon';
 import { PLANETS } from './astrology/planets';
 import { GLOSSARY } from './glossary';
 import { JOURNEY, JOURNEY_CIRCLES } from './journey';
@@ -293,8 +294,18 @@ export const MENU: MenuTab[] = [
       {
         to: '/astrologia?dzial=niebo',
         label: 'Niebo dziś',
-        text: 'Planety i faza Księżyca',
+        text: 'Planety i ich rozmowy',
+        card: '17-gwiazda',
+      },
+      {
+        to: '/astrologia?dzial=ksiezyc',
+        label: 'Księżyc',
+        text: 'Faza na każdy dzień i jej znaczenie',
         card: '18-ksiezyc',
+        items: [
+          { to: '/astrologia/planeta/ksiezyc', label: 'Księżyc w znakach i domach' },
+          ...chapters('/astrologia?dzial=ksiezyc', MOON_CHAPTERS),
+        ],
       },
       {
         to: '/astrologia?dzial=kolo',

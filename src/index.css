@@ -3638,6 +3638,168 @@ button:hover .bar,
   opacity: 0.25;
 }
 
+/* Księżyc */
+
+.moon-disc {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.moon-shade {
+  fill: #4b3a73;
+}
+
+.moon-lit {
+  fill: #f3e2bf;
+  /* Zasłania ciemną krawędź tarczy pod spodem. */
+  stroke: #f3e2bf;
+  stroke-width: 0.8;
+}
+
+.moon-today {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+  margin-top: 24px;
+}
+
+.moon-today .day-lead {
+  margin-top: 0;
+}
+
+.moon-month {
+  display: grid;
+  grid-template-columns: minmax(0, 528px) minmax(0, 1fr);
+  gap: 48px 64px;
+  align-items: start;
+}
+
+.month-day .moon-disc {
+  width: 28px;
+}
+
+.moon-phases {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.moon-phase {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.moon-phase .moon-disc {
+  width: 56px;
+}
+
+.moon-phase:hover,
+.moon-phase.is-picked {
+  background: var(--base-canvas);
+  color: var(--text-primary);
+}
+
+.moon-phase-text {
+  margin-top: 32px;
+}
+
+/* Treść z zapisanych danych */
+
+.personal-rows > div {
+  grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+}
+
+.own-note {
+  color: var(--accent-primary);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.definitions .own-note,
+.flat-table .own-note {
+  display: block;
+}
+
+.caption-role {
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+}
+
+.more-data .text-btn {
+  color: var(--accent-primary);
+  font-size: inherit;
+}
+
+.more-data-alone {
+  padding-top: 40px;
+}
+
+.unlocked {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  list-style: none;
+}
+
+.unlocked li {
+  display: grid;
+  grid-template-columns: 136px minmax(0, 1fr);
+  gap: 12px;
+  color: var(--text-muted);
+}
+
+.unlocked .is-known {
+  color: var(--text-primary);
+}
+
+@media (max-width: 959px) {
+  .moon-month {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .moon-phases {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .moon-today {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .moon-today > .moon-disc {
+    width: 144px;
+  }
+
+  .moon-phase {
+    padding-inline: 2px;
+    font-size: 0.8125rem;
+  }
+
+  .personal-rows > div,
+  .unlocked li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+}
+
 /* Podpowiedź na dziś pod wyszukiwarką */
 
 .daily-tip {

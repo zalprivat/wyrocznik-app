@@ -9,6 +9,8 @@ import { getCardTone } from '../data/cardTones';
 import { getJourneyStation, JOURNEY_CIRCLES } from '../data/journey';
 import { getTreeId } from '../data/treeOfLife';
 import { TAROK_SOURCE, TAROK_VIEWS } from '../data/tarok';
+import { getPersonalCards, useProfile } from '../utils/profile';
+import { listPl } from '../utils/text';
 import { cardMetadata, cardNumeral, numberedCardName, SUIT_TABS } from '../utils/cardLabels';
 import { getCorrespondenceSymbols, getSymbolsForDetail } from '../utils/symbolLinks';
 import type { TarotCard } from '../types/tarot';
@@ -96,6 +98,18 @@ function CardAi({ card, isReversed }: { card: TarotCard; isReversed: boolean }) 
       }
     />
   );
+}
+
+/** Mówi, dlaczego ta karta należy do osoby, której dane są zapisane. */
+function OwnCard({ card }: { card: TarotCard }) {
+  const profile = useProfile();
+  const [today] = useState(() => new Date());
+  if (!profile) return null;
+  const roles = getPersonalCards(profile, today)
+    .filter((item) => item.card.id === card.id)
+    .map((item) => item.role);
+  if (roles.length === 0) return null;
+  return <p className="own-note">To {listPl(roles)}.</p>;
 }
 
 export function CardDetailPage() {
@@ -305,6 +319,7 @@ export function CardDetailPage() {
             <Eyebrow parts={[card.suitLabel, rank]} />
             <h1 id="monograph-card-title">{card.name}</h1>
             <p className="lead">{card.motto}</p>
+            <OwnCard card={card} />
           </div>
 
           <div className="hero-card">

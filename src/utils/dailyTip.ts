@@ -1,5 +1,6 @@
 import { CARDS_BY_SLUG } from '../data';
 import { HOUSE_LORE } from '../data/astrology/houseLore';
+import { MOON_PHASES } from '../data/astrology/moon';
 import { ASPECT_DAY, BOOKS, MOON_IN_HOUSES, NUMBER_DAYS, PASSAGES } from '../data/daily';
 import { JOURNEY } from '../data/journey';
 import { TAROK_VIEWS } from '../data/tarok';
@@ -11,6 +12,7 @@ import { pickOne } from './deviceMemory';
 import { getRhythm } from './numerology';
 import { getDayAspects, getPassage } from './personalSky';
 import { pointInfo } from './pointInfo';
+import { getPhaseIndex } from './sky';
 import { capitalize } from './text';
 
 export interface DailyTip {
@@ -70,6 +72,16 @@ function collectTips(birth: BirthMemory, today: Date): DailyTip[] {
       link: HOROSCOPE_LINK,
     });
   }
+
+  const phase = MOON_PHASES[getPhaseIndex(noon)];
+  tips.push({
+    id: 'faza',
+    label: 'Księżyc na dziś',
+    title: phase.name,
+    text: phase.reading,
+    source: BOOKS.houses,
+    link: { to: '/astrologia?dzial=ksiezyc', label: 'Więcej o Księżycu' },
+  });
 
   const { day } = getRhythm(date, noon);
   tips.push({

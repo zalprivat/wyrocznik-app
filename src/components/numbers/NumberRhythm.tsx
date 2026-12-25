@@ -7,12 +7,11 @@ import { myBirth } from '../../utils/birthMemory';
 import { getRhythm, type BirthDate } from '../../utils/numerology';
 import { capitalize } from '../../utils/text';
 import { DayNav } from '../DayNav';
+import { MonthGrid } from '../MonthGrid';
 import { NeedsBirth } from '../NeedsBirth';
 import { OtherDataNote } from '../OtherDataNote';
 
 const MONTH = new Intl.DateTimeFormat('pl-PL', { month: 'long', year: 'numeric' });
-const FULL = new Intl.DateTimeFormat('pl-PL', { weekday: 'long', day: 'numeric', month: 'long' });
-const WEEKDAYS = ['pn', 'wt', 'śr', 'cz', 'pt', 'so', 'nd'];
 const BACK = { backTo: '/numerologia?dzial=rytm', backLabel: 'Wróć do rytmu liczb' };
 
 export function NumberRhythm() {
@@ -77,7 +76,18 @@ function Rhythm({ birth }: { birth: BirthDate }) {
             ))}
           </select>
         </div>
-        <MonthGrid birth={birth} date={date} wanted={wanted} onPick={setDate} />
+        <MonthGrid
+          date={date}
+          onPick={setDate}
+          cell={(day) => {
+            const number = getRhythm(birth, day).day;
+            return {
+              label: `liczba ${number}`,
+              content: <span className="number-figure">{number}</span>,
+              isDimmed: wanted !== null && wanted !== number,
+            };
+          }}
+        />
         <p className="note">
           Liczbę roku daje dzień i miesiąc urodzenia z bieżącym rokiem. Po dodaniu miesiąca
           powstaje liczba miesiąca, a po dodaniu dnia liczba dnia. Ten sposób liczenia to zwyczaj
@@ -85,51 +95,5 @@ function Rhythm({ birth }: { birth: BirthDate }) {
         </p>
       </section>
     </>
-  );
-}
-
-interface MonthGridProps {
-  birth: BirthDate;
-  date: Date;
-  wanted: number | null;
-  onPick: (date: Date) => void;
-}
-
-function MonthGrid({ birth, date, wanted, onPick }: MonthGridProps) {
-  const [year, month] = [date.getFullYear(), date.getMonth()];
-  const count = new Date(year, month + 1, 0).getDate();
-  const offset = (new Date(year, month, 1).getDay() + 6) % 7;
-  const [today] = useState(() => new Date().toDateString());
-  return (
-    <div className="month-grid">
-      {WEEKDAYS.map((name) => (
-        <span key={name} className="note" aria-hidden="true">
-          {name}
-        </span>
-      ))}
-      {Array.from({ length: count }, (_, i) => {
-        const day = new Date(year, month, i + 1, 12);
-        const number = getRhythm(birth, day).day;
-        const isPicked = i + 1 === date.getDate();
-        const isDimmed = wanted !== null && wanted !== number;
-        return (
-          <button
-            key={i}
-            type="button"
-            className={['month-day', isPicked && 'is-picked', isDimmed && 'is-dimmed']
-              .filter(Boolean)
-              .join(' ')}
-            style={i === 0 ? { gridColumnStart: offset + 1 } : undefined}
-            aria-pressed={isPicked}
-            aria-current={day.toDateString() === today ? 'date' : undefined}
-            aria-label={`${FULL.format(day)}, liczba ${number}`}
-            onClick={() => onPick(day)}
-          >
-            <span className="note">{i + 1}</span>
-            <span className="number-figure">{number}</span>
-          </button>
-        );
-      })}
-    </div>
   );
 }

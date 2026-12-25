@@ -5,6 +5,7 @@ import { useGlide } from '../../hooks/useGlide';
 import { useUrlChoice } from '../../hooks/useUrlChoice';
 import { getDecan, getPositions, getSignCard, norm360 } from '../../utils/astrology';
 import { getDecanDates } from '../../utils/sky';
+import { useProfile } from '../../utils/profile';
 import { CardLink } from '../CardLink';
 import { DiagramCards } from './DiagramCards';
 import { DiagramPanel } from './DiagramPanel';
@@ -29,6 +30,8 @@ export function DecanWheel() {
   const [now] = useState(() => new Date());
   const [day, setDay] = useState(() => isoDay(now));
   const today = useMemo(() => decanOn(now), [now]);
+  const own = useProfile()?.horoscope.planets[0].longitude;
+  const ownIndex = own === undefined ? null : Math.floor(own / 10);
   const todayLongitude = useMemo(() => getPositions(now)[0].longitude, [now]);
   const [requested, choose] = useUrlChoice('dekada');
   const index = requested && DECAN_IDS.includes(requested) ? Number(requested) - 1 : today;
@@ -178,12 +181,18 @@ export function DecanWheel() {
           >
             Wróć do dzisiaj
           </button>
+          {ownIndex !== null && (
+            <button type="button" className="text-btn" onClick={() => choose(String(ownIndex + 1))}>
+              Pokaż moją dekadę
+            </button>
+          )}
         </div>
         <DiagramPanel choice={String(index)}>
           <p className="note">
             {ORDINALS[part - 1]} dekada, od {DAY.format(dates.start)} do {DAY.format(dates.end)}
           </p>
           <h2 className="section-title">{card.name}</h2>
+          {ownIndex === index && <p className="own-note">To dekada twoich urodzin</p>}
           <p className="note">
             Słońce {SIGN_NAMES[sign].inSign}, dekadą rządzi {PLANET_NAMES[ruler].name}
           </p>
