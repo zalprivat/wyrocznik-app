@@ -255,7 +255,7 @@ export function HoroscopeResult({ horoscope, uncertain, requestedSystem }: Horos
                 },
               ]}
               placeholder="Na przykład: jak rozumieć mojego Saturna?"
-              sends="Do Claude trafiają położenia planet, z których da się odtworzyć datę urodzenia. Miejscowość nie jest wysyłana."
+              sends="Do AI trafiają położenia planet, z których da się odtworzyć datę urodzenia. Miejscowość nie jest wysyłana."
               backUrl="/astrologia"
             />
           )}

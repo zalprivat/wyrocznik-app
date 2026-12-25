@@ -81,7 +81,7 @@ function CardConversation({ card, isReversed }: { card: TarotCard; isReversed: b
           },
         ]}
         placeholder="Na przykład: czym różni się od podobnej karty?"
-        sends="Do Claude trafiają opis karty i Twoje pytania. Dziennik karty zostaje na urządzeniu."
+        sends="Do AI trafiają opis karty i Twoje pytania. Dziennik karty zostaje na urządzeniu."
         backUrl={`/karta/${card.slug}${isReversed ? '?orientacja=odwrocona' : ''}`}
       />
     </section>

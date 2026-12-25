@@ -20,7 +20,7 @@ W zakładce [Releases](https://github.com/zalprivat/wyrocznik-app/releases/lates
 
 ### Odczyty z AI
 
-AI jest dodatkiem: bez niego aplikacja działa w całości. W zakładce „Odczyt z AI” wklej własny klucz z https://platform.claude.com/settings/keys i ustaw tam limit wydatków. Klucz zostaje w pamięci urządzenia, a pytania i karty trafiają wprost do Anthropic. Aplikacja otwarta jako strona w claude.ai używa konta Claude i nie potrzebuje klucza.
+AI jest dodatkiem: bez niego aplikacja działa w całości. Odpowiada Gemini. W zakładce „Odczyt z AI” wklej własny klucz z https://aistudio.google.com/apikey. Klucz zostaje w pamięci urządzenia, a pytania i karty trafiają wprost do Google. Strona otwarta w claude.ai nie może łączyć się z innymi serwerami, więc używa tam konta Claude i nie potrzebuje klucza.
 
 ### Na iPhonie
 
@@ -52,7 +52,7 @@ Wydanie nowej wersji: ustaw ten sam numer w `package.json`, `src-tauri/tauri.con
 - `src/pages/`, `src/components/` widoki, stół rozkładów i diagramy
 - `src/utils/` wyszukiwarka, losowanie, analiza rozkładu, obliczenia astronomiczne
 - `src/assets/`, `public/cards/` ilustracje, generowane skryptami `scripts/generate-*.mjs`
-- `src/ai/` połączenie z Claude, stałe zasady rozmowy i wiedza dołączana do pytań
+- `src/ai/` połączenie z Gemini, stałe zasady rozmowy i wiedza dołączana do pytań
 - `pwa/` ikony, manifest i pamięć offline wersji na telefon; każda zmiana na `main` trafia na GitHub Pages
 - `src-tauri/` program na komputer
 

@@ -150,7 +150,7 @@ function SpreadAdvisor() {
           },
         ]}
         placeholder="Opisz sprawę, na przykład: waham się, czy zmienić pracę"
-        sends="Do Claude trafiają tylko opis sprawy i lista rozkładów."
+        sends="Do AI trafiają tylko opis sprawy i lista rozkładów."
         backUrl="/rozklady"
       />
     </details>
@@ -184,7 +184,7 @@ function HistoryAnalysis({ readings }: { readings: SavedReading[] }) {
             },
           ]}
           placeholder="Na przykład: kiedy pojawiały się Miecze?"
-          sends="Do Claude trafiają pytania, daty i karty z 30 ostatnich odczytów. Notatki zostają na urządzeniu."
+          sends="Do AI trafiają pytania, daty i karty z 30 ostatnich odczytów. Notatki zostają na urządzeniu."
           backUrl="/rozklady?dzial=zapisane"
         />
       </div>

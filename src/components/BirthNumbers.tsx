@@ -195,7 +195,7 @@ function Results({ date }: { date: BirthDate }) {
                 },
               ]}
               placeholder="Na przykład: jak te karty widać w mojej pracy?"
-              sends="Do Claude trafiają obliczone liczby i karty, bez daty urodzenia."
+              sends="Do AI trafiają obliczone liczby i karty, bez daty urodzenia."
               backUrl="/numerologia?dzial=twoje"
             />
           </div>

@@ -1,7 +1,9 @@
-import Anthropic from '@anthropic-ai/sdk';
 import { useSyncExternalStore } from 'react';
 
-/** Rozmowa działa przez konto Claude (strona otwarta w claude.ai) albo przez własny klucz API. */
+/**
+ * Rozmowa działa przez Gemini z własnym kluczem API. Strona otwarta w claude.ai nie może łączyć się
+ * z innymi serwerami, więc tam odpowiada Claude przez konto osoby, która ją ogląda.
+ */
 
 interface SampleResult {
   text: string;
@@ -23,14 +25,17 @@ export type AiStatus =
   | 'setup'
   | 'unavailable';
 
+/** Nazwy „latest” wskazują zawsze najnowszą wersję danego modelu. */
 export const AI_MODELS = [
-  { id: 'claude-opus-5-6', label: 'Claude Opus, dokładniejszy' },
-  { id: 'claude-sonnet-5-6', label: 'Claude Sonnet, o połowę tańszy' },
+  { id: 'gemini-flash-latest', label: 'Gemini Flash, szybki' },
+  { id: 'gemini-pro-latest', label: 'Gemini Pro, dokładniejszy i droższy' },
+  { id: 'gemini-flash-lite-latest', label: 'Gemini Flash-Lite, najtańszy' },
 ] as const;
 export type AiModel = (typeof AI_MODELS)[number]['id'];
 
-const KEY = 'arkana_ai_key';
-const MODEL = 'arkana_ai_model';
+const KEY = 'arkana_gemini_key';
+const MODEL = 'arkana_gemini_model';
+const API = 'https://generativelanguage.googleapis.com/v1beta';
 
 function read(name: string): string {
   try {
@@ -38,6 +43,14 @@ function read(name: string): string {
   } catch {
     return '';
   }
+}
+
+// Klucz Claude z wcześniejszej wersji nie jest już potrzebny, więc nie powinien zostawać na urządzeniu.
+try {
+  localStorage.removeItem('arkana_ai_key');
+  localStorage.removeItem('arkana_ai_model');
+} catch {
+  // ignore storage errors
 }
 
 let sample: Sample | null = null;
@@ -67,6 +80,7 @@ if (host?.use) {
 
 export const useAiStatus = () => useSyncExternalStore(subscribe, () => status);
 export const currentModel = () => model;
+export const aiName = (value: AiStatus) => (value === 'account' ? 'Claude' : 'Gemini');
 
 export function chooseModel(next: AiModel) {
   model = next;
@@ -77,12 +91,34 @@ export function chooseModel(next: AiModel) {
   }
 }
 
-// Klucz należy do osoby, która używa aplikacji, i nie opuszcza jej urządzenia inaczej niż do Anthropic.
-const createClient = (key: string) => new Anthropic({ apiKey: key, dangerouslyAllowBrowser: true });
+class GeminiError extends Error {
+  readonly status: number;
+  readonly reason: string;
+
+  constructor(status: number, reason: string) {
+    super(`Gemini: ${status} ${reason}`);
+    this.status = status;
+    this.reason = reason;
+  }
+}
+
+async function callGemini(path: string, key: string, init: RequestInit = {}): Promise<Response> {
+  const response = await fetch(`${API}/${path}`, {
+    ...init,
+    // Klucz w nagłówku, a nie w adresie, nie trafia do historii ani dzienników.
+    headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
+  });
+  if (response.ok) return response;
+  const { error } = (await response.json().catch(() => ({}))) as {
+    error?: { status?: string; details?: Array<{ reason?: string }> };
+  };
+  const reason = error?.details?.find((detail) => detail.reason)?.reason ?? error?.status ?? '';
+  throw new GeminiError(response.status, reason);
+}
 
 /** Sprawdza klucz bezpłatnym zapytaniem i zapamiętuje go na urządzeniu. */
 export async function connectKey(key: string) {
-  await createClient(key).models.retrieve(model);
+  await callGemini('models?pageSize=1', key);
   apiKey = key;
   try {
     localStorage.setItem(KEY, key);
@@ -115,67 +151,108 @@ interface AskOptions {
   signal: AbortSignal;
 }
 
-export class AiRefusal extends Error {}
+class AiRefusal extends Error {}
 
-export async function askAi({ system, messages, onText, signal }: AskOptions): Promise<SampleResult> {
-  if (sample) {
-    // Konto Claude nie ma osobnych instrukcji, więc otwierają pierwszą wiadomość.
-    const [first, ...rest] = messages;
-    const input = [{ ...first, content: `${system}\n\n${first.content}` }, ...rest];
-    return sample(input, {
-      // Przed pierwszym słowem strona dostaje napis „Thinking...”.
-      onText: ({ text }) => text !== 'Thinking...' && onText(text),
-      signal,
-      cache: false,
-    });
+interface GeminiChunk {
+  candidates?: Array<{
+    content?: { parts?: Array<{ text?: string; thought?: boolean }> };
+    finishReason?: string;
+  }>;
+  promptFeedback?: { blockReason?: string };
+}
+
+/** Kolejne zdarzenia „data: …” ze strumienia odpowiedzi. */
+async function* readEvents(body: ReadableStream<Uint8Array>): AsyncGenerator<GeminiChunk> {
+  const reader = body.getReader();
+  const decoder = new TextDecoder();
+  let rest = '';
+  for (;;) {
+    const { done, value } = await reader.read();
+    rest += done ? decoder.decode() : decoder.decode(value, { stream: true });
+    const rows = rest.split(/\r?\n/);
+    rest = done ? '' : rows.pop()!;
+    for (const row of rows) {
+      if (row.startsWith('data:')) yield JSON.parse(row.slice(5)) as GeminiChunk;
+    }
+    if (done) return;
   }
+}
+
+async function askGemini({ system, messages, onText, signal }: AskOptions): Promise<SampleResult> {
+  const response = await callGemini(`models/${model}:streamGenerateContent?alt=sse`, apiKey, {
+    method: 'POST',
+    signal,
+    body: JSON.stringify({
+      systemInstruction: { parts: [{ text: system }] },
+      contents: messages.map(({ role, content }) => ({
+        role: role === 'assistant' ? 'model' : 'user',
+        parts: [{ text: content }],
+      })),
+      // Limit obejmuje też namysł modelu, dlatego jest dużo większy niż sama odpowiedź.
+      generationConfig: { maxOutputTokens: 16384 },
+    }),
+  });
 
   let text = '';
-  const stream = createClient(apiKey).beta.messages.stream(
-    {
-      model,
-      max_tokens: 16000,
-      output_config: { effort: 'medium' },
-      cache_control: { type: 'ephemeral' },
-      betas: ['server-side-fallback-2026-07-01'],
-      fallbacks: 'default',
-      system,
-      messages,
-    },
-    { signal }
-  );
-  stream.on('text', (delta) => {
-    text += delta;
-    onText(text);
+  let finish = '';
+  for await (const { candidates, promptFeedback } of readEvents(response.body!)) {
+    if (promptFeedback?.blockReason) throw new AiRefusal();
+    const candidate = candidates?.[0];
+    const added = (candidate?.content?.parts ?? [])
+      .map((part) => (part.thought ? '' : (part.text ?? '')))
+      .join('');
+    if (added) {
+      text += added;
+      onText(text);
+    }
+    finish = candidate?.finishReason ?? finish;
+  }
+  if (REFUSALS.includes(finish)) throw new AiRefusal();
+  // Bez powodu zakończenia strumień urwał się w połowie.
+  if (!finish) throw new TypeError('stream ended early');
+  return { text, truncated: finish !== 'STOP' };
+}
+
+const REFUSALS = ['SAFETY', 'RECITATION', 'BLOCKLIST', 'PROHIBITED_CONTENT', 'SPII'];
+
+export async function askAi(options: AskOptions): Promise<SampleResult> {
+  if (!sample) return askGemini(options);
+  // Konto Claude nie ma osobnych instrukcji, więc otwierają pierwszą wiadomość.
+  const { system, messages, onText, signal } = options;
+  const [first, ...rest] = messages;
+  return sample([{ ...first, content: `${system}\n\n${first.content}` }, ...rest], {
+    // Przed pierwszym słowem strona dostaje napis „Thinking...”.
+    onText: ({ text }) => text !== 'Thinking...' && onText(text),
+    signal,
+    cache: false,
   });
-  const message = await stream.finalMessage();
-  if (message.stop_reason === 'refusal') throw new AiRefusal();
-  return {
-    text,
-    truncated:
-      message.stop_reason === 'max_tokens' ||
-      message.stop_reason === 'model_context_window_exceeded',
-  };
+}
+
+function describeGeminiError({ status, reason }: GeminiError): string {
+  if (reason === 'API_KEY_INVALID' || reason === 'API_KEY_EXPIRED' || status === 401) {
+    return 'Klucz API jest nieprawidłowy lub wygasł. Sprawdź go w Google AI Studio.';
+  }
+  if (reason === 'FAILED_PRECONDITION') {
+    return 'Bezpłatny plan nie działa dla tego klucza lub kraju. Włącz płatności w Google AI Studio.';
+  }
+  if (status === 403 || status === 404) {
+    return 'Ten klucz nie ma dostępu do wybranego modelu. Zmień model albo klucz w ustawieniach AI.';
+  }
+  if (status === 429) {
+    return 'Limit zapytań Gemini jest wyczerpany. Odczekaj minutę, a jeśli to nie pomoże, zmień model w ustawieniach AI albo spróbuj jutro.';
+  }
+  if (status >= 500) return 'Serwer Gemini jest przeciążony. Spróbuj ponownie za chwilę.';
+  return 'Gemini odrzucił zapytanie. Spróbuj ująć je inaczej lub zmień model w ustawieniach AI.';
 }
 
 export function describeAiError(error: unknown): string {
   if (error instanceof AiRefusal) {
-    return 'Claude nie odpowie na to pytanie. Spróbuj ująć je inaczej.';
+    return 'AI nie odpowie na to pytanie. Spróbuj ująć je inaczej.';
   }
-  if (error instanceof Anthropic.AuthenticationError) {
-    return 'Klucz API jest nieprawidłowy lub wyłączony. Sprawdź go w ustawieniach AI.';
-  }
-  if (error instanceof Anthropic.PermissionDeniedError || error instanceof Anthropic.NotFoundError) {
-    return 'Ten klucz nie ma dostępu do wybranego modelu. Zmień model albo klucz w ustawieniach AI.';
-  }
-  if (error instanceof Anthropic.RateLimitError) {
-    return 'Za dużo zapytań naraz. Odczekaj minutę i spróbuj ponownie.';
-  }
-  if (error instanceof Anthropic.APIConnectionError) {
-    return 'Brak połączenia z Claude. Sprawdź internet i spróbuj ponownie.';
-  }
-  if (error instanceof Anthropic.BadRequestError) {
-    return 'Claude odrzucił zapytanie. Sprawdź, czy na koncie API są środki, i spróbuj ponownie.';
+  if (error instanceof GeminiError) return describeGeminiError(error);
+  // Przeglądarka zgłasza tak brak sieci i zerwane połączenie.
+  if (error instanceof TypeError) {
+    return 'Brak połączenia z AI. Sprawdź internet i spróbuj ponownie.';
   }
   switch ((error as { code?: string } | null)?.code) {
     case 'not_granted':

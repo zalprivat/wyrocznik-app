@@ -336,7 +336,7 @@ function Conversation({
       ai={ai}
       questions={[READING, ...(analysis.filledCount > 1 ? LINKED : []), ASK_ME]}
       placeholder="Na przykład: co tu najbardziej mnie blokuje?"
-      sends="Do Claude trafiają pytanie, odkryte karty i rozmowa. Notatki zostają na urządzeniu."
+      sends="Do AI trafiają pytanie, odkryte karty i rozmowa. Notatki zostają na urządzeniu."
       backUrl={spreadUrl}
       onAddToNote={(text) =>
         onNoteChange(`${table.note.trimEnd()}${table.note.trim() ? '\n\n' : ''}${text}\n`)

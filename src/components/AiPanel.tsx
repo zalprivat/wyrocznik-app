@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import type { AiChat, AiQuestion } from '../ai/chat';
 import {
   AI_MODELS,
+  aiName,
   chooseModel,
   connectKey,
   currentModel,
@@ -31,8 +32,9 @@ export function AiPanel({ ai, questions, placeholder, sends, onAddToNote, backUr
   const [noted, setNoted] = useState<number | null>(null);
   const [editing, setEditing] = useState(false);
   const { status, turns, pending, error } = ai;
+  const name = aiName(status);
 
-  if (status === 'checking') return <p role="status">Sprawdzam połączenie z Claude.</p>;
+  if (status === 'checking') return <p role="status">Sprawdzam połączenie z AI.</p>;
   if (status === 'unavailable') {
     return <p>AI nie działa w tym podglądzie. Otwórz stronę po zalogowaniu na konto Claude.</p>;
   }
@@ -107,7 +109,7 @@ export function AiPanel({ ai, questions, placeholder, sends, onAddToNote, backUr
       <div role="status" className="ai-status">
         {pending && (
           <>
-            <p className="note">{pending.answer ? 'Claude pisze.' : 'Claude czyta i układa odpowiedź.'}</p>
+            <p className="note">{pending.answer ? `${name} pisze.` : `${name} czyta i układa odpowiedź.`}</p>
             <button type="button" className="text-btn" onClick={ai.stop}>
               Zatrzymaj
             </button>
@@ -172,8 +174,8 @@ export function AiPanel({ ai, questions, placeholder, sends, onAddToNote, backUr
         </div>
       )}
       <p className="note">
-        {sends} Odpowiedzi tworzy Claude, model AI firmy Anthropic. Może się mylić, więc traktuj je
-        jako punkt wyjścia do własnego odczytu.
+        {sends} Odpowiedzi tworzy {name}, model AI firmy {name === 'Claude' ? 'Anthropic' : 'Google'}.
+        Może się mylić, więc traktuj je jako punkt wyjścia do własnego odczytu.
       </p>
     </div>
   );
@@ -222,14 +224,14 @@ function AiSetup() {
 
   return (
     <form className="ai-setup" onSubmit={submit}>
-      <h3 className="serif-title">Połącz aplikację z Claude</h3>
+      <h3 className="serif-title">Połącz aplikację z Gemini</h3>
       <p>
-        Do odczytów AI potrzebny jest własny klucz API. Utworzysz go na stronie{' '}
-        <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noreferrer" className="ai-link">
-          platform.claude.com
+        Do odczytów AI potrzebny jest własny klucz API Google. Utworzysz go za darmo na stronie{' '}
+        <a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer" className="ai-link">
+          aistudio.google.com
         </a>
-        . To osobne, płatne konto: opłata zależy od długości odpowiedzi. Ustaw tam miesięczny limit
-        wydatków.
+        . Bezpłatny plan ma dzienne limity i nie obejmuje wszystkich modeli. Jeśli włączysz płatności,
+        ustaw też limit wydatków.
       </p>
       <div>
         <label htmlFor={id}>Klucz API</label>
@@ -239,7 +241,7 @@ function AiSetup() {
           className="field"
           autoComplete="off"
           spellCheck={false}
-          placeholder="sk-ant-…"
+          placeholder="Wklej klucz"
           value={key}
           aria-describedby={`${id}-note`}
           onChange={(e) => setKey(e.target.value)}
@@ -251,8 +253,9 @@ function AiSetup() {
         {state.busy ? 'Sprawdzam klucz' : 'Połącz'}
       </button>
       <p id={`${id}-note`} className="note">
-        Klucz zostaje w pamięci tego urządzenia i jest wysyłany tylko do Anthropic. Nie wpisuj go na
-        cudzym komputerze. Bez AI reszta aplikacji działa tak samo.
+        Klucz zostaje w pamięci tego urządzenia i jest wysyłany tylko do Google. Nie wpisuj go na
+        cudzym komputerze. W bezpłatnym planie Google może używać treści rozmów do ulepszania swoich
+        usług; zależy to od kraju. Bez AI reszta aplikacji działa tak samo.
       </p>
     </form>
   );
