@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom';
+import { useAiChat } from '../ai/chat';
+import { cardContext } from '../ai/contexts';
 import { NUMBER_GENITIVE } from '../data/numerology';
 import { ALL_CARDS, getAdjacentCards, getCardBySlug, getRelatedNumerologyCards } from '../data';
 import { getCardTone } from '../data/cardTones';
@@ -8,6 +10,8 @@ import { getTreeId } from '../data/treeOfLife';
 import { TAROK_SOURCE, TAROK_VIEWS } from '../data/tarok';
 import { cardMetadata, cardNumeral, numberedCardName, SUIT_TABS } from '../utils/cardLabels';
 import { getCorrespondenceSymbols, getSymbolsForDetail } from '../utils/symbolLinks';
+import type { TarotCard } from '../types/tarot';
+import { AiPanel } from '../components/AiPanel';
 import { CollageBackground } from '../components/CollageBackground';
 import { CardLink } from '../components/CardLink';
 import { ResonanceShape } from '../components/diagrams/ResonanceShape';
@@ -52,6 +56,36 @@ function backLabel(url: string): string {
   if (url.startsWith('/wiedza')) return 'Wróć do wiedzy';
   if (url.startsWith('/?')) return 'Wróć do wyników wyszukiwania';
   return 'Wróć do wyszukiwarki';
+}
+
+function CardConversation({ card, isReversed }: { card: TarotCard; isReversed: boolean }) {
+  const ai = useAiChat({ context: cardContext(card, isReversed) });
+  if (ai.status === 'unavailable') return null;
+  return (
+    <section className="container section" aria-labelledby="card-ai">
+      <h2 id="card-ai" className="section-title">
+        Zapytaj AI o tę kartę
+      </h2>
+      <AiPanel
+        ai={ai}
+        questions={[
+          {
+            label: 'Pokaż ją na przykładach',
+            prompt:
+              'Podaj trzy krótkie scenki z codzienności, w których widać tę kartę w oglądanej pozycji: w relacji, w pracy i w pracy nad sobą. Przy każdej wskaż symbol z obrazu, który to pokazuje.',
+          },
+          {
+            label: 'Pomóż mi ją zapamiętać',
+            prompt:
+              'Pomóż nauczyć się tej karty. Wskaż na obrazie trzy zaczepienia dla pamięci i jedno zdanie, które łączy je ze znaczeniem prostym i odwróconym. Potem zadaj jedno pytanie sprawdzające i poczekaj na odpowiedź.',
+          },
+        ]}
+        placeholder="Na przykład: czym różni się od podobnej karty?"
+        sends="Do Claude trafiają opis karty i Twoje pytania. Dziennik karty zostaje na urządzeniu."
+        backUrl={`/karta/${card.slug}${isReversed ? '?orientacja=odwrocona' : ''}`}
+      />
+    </section>
+  );
 }
 
 export function CardDetailPage() {
@@ -682,6 +716,8 @@ export function CardDetailPage() {
           </div>
         </div>
       </section>
+
+      <CardConversation key={card.slug} card={card} isReversed={isReversed} />
 
       <nav className="container deck-nav" aria-labelledby="deck-nav-heading">
         <h2 id="deck-nav-heading">Następne karty w talii</h2>

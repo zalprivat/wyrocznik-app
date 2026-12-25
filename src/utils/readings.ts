@@ -1,3 +1,4 @@
+import { parseChat, type SavedChat } from '../ai/chat';
 import { CARDS_BY_SLUG } from '../data';
 import type { PlacedCard, PlacedCardsMap, TarotSpread } from '../types/spreads';
 import { DECKS, type DeckId } from './deck';
@@ -18,6 +19,8 @@ export interface TableState {
   variant: string;
   /** Chwila położenia pierwszej karty (ISO). */
   startedAt: string;
+  /** Rozmowa z AI o tym układzie. */
+  chat?: SavedChat;
 }
 
 export interface SavedReading extends TableState {
@@ -81,6 +84,7 @@ function parseTable(raw: Partial<TableState>, uprightOnly = false): TableState {
     faceDown: raw.faceDown === true,
     variant: text(raw.variant),
     startedAt: Number.isNaN(Date.parse(text(raw.startedAt))) ? '' : text(raw.startedAt),
+    chat: parseChat(raw.chat),
   };
 }
 

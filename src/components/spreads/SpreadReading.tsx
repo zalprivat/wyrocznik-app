@@ -1,5 +1,7 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
+import { useAiChat, type AiChat, type AiQuestion, type SavedChat } from '../../ai/chat';
+import { spreadContext } from '../../ai/contexts';
 import { CARDS_BY_SLUG } from '../../data';
 import { getJourneyStation } from '../../data/journey';
 import { getNumberEntry } from '../../data/numerology';
@@ -26,6 +28,7 @@ import {
   type SharedSymbol,
 } from '../../utils/spreadInsights';
 import type { ElementName } from '../../data/elementPairs';
+import { AiPanel } from '../AiPanel';
 import { ElementWheel } from '../diagrams/ElementWheel';
 import { Eyebrow } from '../Eyebrow';
 import { Keywords } from '../Keywords';
@@ -35,6 +38,7 @@ import { IconField } from '../IconField';
 
 const READING_TABS = [
   { id: 'karty' as const, label: 'Karta po karcie' },
+  { id: 'ai' as const, label: 'Odczyt z AI' },
   { id: 'calosc' as const, label: 'Całość' },
   { id: 'powiazania' as const, label: 'Powiązania' },
   { id: 'symbole' as const, label: 'Symbole i niebo' },
@@ -49,13 +53,34 @@ interface SpreadReadingProps {
   tab: ReadingTab;
   onTabChange: (tab: ReadingTab) => void;
   onNoteChange: (note: string) => void;
+  onChatChange: (chat: SavedChat | undefined) => void;
   /** Brak funkcji oznacza odczyt już zapisany. */
   onSave?: () => void;
   spreadUrl: string;
 }
 
+/** Zadaje pytanie i pokazuje rozmowę; brak funkcji oznacza, że AI jest tu niedostępne. */
+interface WithAi {
+  onAskAi?: (question: AiQuestion) => void;
+}
+
 export function SpreadReading(props: SpreadReadingProps) {
-  const { analysis, table, tab, onTabChange } = props;
+  const { spread, analysis, table, tab, onTabChange, onChatChange } = props;
+  const context = useMemo(
+    () => spreadContext(spread, analysis, table),
+    [spread, analysis, table]
+  );
+  const ai = useAiChat({ context, saved: { chat: table.chat, onChange: onChatChange } });
+
+  function askAi(question: AiQuestion) {
+    onTabChange('ai');
+    void ai.ask(question);
+    requestAnimationFrame(() =>
+      document.getElementById('odczyt-panel')?.scrollIntoView({ block: 'start' })
+    );
+  }
+  const onAskAi = ai.status === 'unavailable' ? undefined : askAi;
+
   return (
     <div id="spread-reading-analysis">
       <div className="wash-strip reading-head">
@@ -88,9 +113,10 @@ export function SpreadReading(props: SpreadReadingProps) {
         role="tabpanel"
         aria-labelledby={`odczyt-tab-${tab}`}
       >
-        {tab === 'karty' && <CardByCard {...props} />}
+        {tab === 'karty' && <CardByCard {...props} onAskAi={onAskAi} />}
+        {tab === 'ai' && <Conversation {...props} ai={ai} />}
         {tab === 'calosc' && <Overview {...props} />}
-        {tab === 'powiazania' && <Connections {...props} />}
+        {tab === 'powiazania' && <Connections {...props} onAskAi={onAskAi} />}
         {tab === 'symbole' && <SymbolsAndSky {...props} />}
         {tab === 'rada' && <Summary {...props} />}
       </div>
@@ -103,7 +129,7 @@ export function SpreadReading(props: SpreadReadingProps) {
 /** W większych rozkładach opis ogólny i cień są zwinięte, żeby dało się objąć całość. */
 const MAX_FULL_READINGS = 5;
 
-function CardByCard({ analysis, table, spreadUrl }: SpreadReadingProps) {
+function CardByCard({ analysis, table, spreadUrl, onAskAi }: SpreadReadingProps & WithAi) {
   return (
     <div className="slot-readings">
       {analysis.slotAnalyses.map((item) => (
@@ -113,6 +139,7 @@ function CardByCard({ analysis, table, spreadUrl }: SpreadReadingProps) {
           table={table}
           spreadUrl={spreadUrl}
           compact={analysis.totalCount > MAX_FULL_READINGS}
+          onAskAi={onAskAi}
         />
       ))}
     </div>
@@ -124,12 +151,13 @@ function SlotReading({
   table,
   spreadUrl,
   compact,
+  onAskAi,
 }: {
   item: FilledSlotAnalysis;
   table: TableState;
   spreadUrl: string;
   compact: boolean;
-}) {
+} & WithAi) {
   const { card, slot, isReversed } = item;
   const areaText = getAreaReading(card, isReversed, table.area);
   const areaLabel = READING_AREAS.find((a) => a.id === table.area)!.label;
@@ -166,6 +194,21 @@ function SlotReading({
         >
           Pełny opis karty
         </Link>
+        {onAskAi && (
+          <button
+            type="button"
+            className="text-btn"
+            aria-label={`Zapytaj AI o kartę ${card.name}`}
+            onClick={() =>
+              onAskAi({
+                label: `Co mówi ${card.name} w miejscu „${slot.label}”?`,
+                prompt: `Rozwiń znaczenie karty ${card.name} w miejscu ${slot.position} („${slot.label}”) wobec pytania osoby. Pokaż, jak sąsiednie i powiązane karty zmieniają jej sens, i zakończ jednym pytaniem do namysłu.`,
+              })
+            }
+          >
+            Zapytaj AI
+          </button>
+        )}
       </div>
 
       <div>
@@ -253,6 +296,52 @@ function SlotReading({
         </details>
       </div>
     </article>
+  );
+}
+
+/* ---------- Odczyt z AI ---------- */
+
+const READING: AiQuestion = {
+  label: 'Odczytaj cały rozkład',
+  prompt:
+    'Odczytaj cały rozkład jako jedną opowieść, która odpowiada na pytanie osoby. Zacznij od odpowiedzi w dwóch lub trzech zdaniach. Potem w 2–4 częściach z nagłówkami poprowadź przez karty tak, jak się łączą, a nie po kolei. Zakończ częścią „Co możesz zrobić” z jednym lub dwoma konkretnymi krokami.',
+};
+const LINKED: AiQuestion[] = [
+  {
+    label: 'Zbadaj powiązania',
+    prompt:
+      'Przeanalizuj powiązania w tym rozkładzie. Wybierz trzy lub cztery najważniejsze: pary, żywioły, liczby, wspólne symbole, brakujące elementy albo karty, które sobie przeczą. Przy każdym powiedz, na czym polega i co zmienia w odpowiedzi na pytanie. Na końcu wskaż kartę, od której zależy reszta, i uzasadnij wybór.',
+  },
+  {
+    label: 'Pokaż drugą stronę',
+    prompt:
+      'Zaproponuj inne, równie uprawnione odczytanie tego rozkładu: co widać, jeśli za główną uzna się inną kartę albo spojrzy z perspektywy, którą łatwo pominąć? Powiedz, po czym osoba może poznać, które odczytanie jest jej bliższe.',
+  },
+];
+const ASK_ME: AiQuestion = {
+  label: 'Zadaj mi pytania',
+  prompt:
+    'Zamiast interpretować, pomóż osobie odczytać karty samodzielnie. Zadaj trzy pytania, każde oparte na konkretnym szczególe obrazu lub miejscu karty. Poproś o odpowiedź na jedno wybrane, a po odpowiedzi nawiąż do niej i prowadź dalej.',
+};
+
+function Conversation({
+  analysis,
+  table,
+  spreadUrl,
+  onNoteChange,
+  ai,
+}: SpreadReadingProps & { ai: AiChat }) {
+  return (
+    <AiPanel
+      ai={ai}
+      questions={[READING, ...(analysis.filledCount > 1 ? LINKED : []), ASK_ME]}
+      placeholder="Na przykład: co tu najbardziej mnie blokuje?"
+      sends="Do Claude trafiają pytanie, odkryte karty i rozmowa. Notatki zostają na urządzeniu."
+      backUrl={spreadUrl}
+      onAddToNote={(text) =>
+        onNoteChange(`${table.note.trimEnd()}${table.note.trim() ? '\n\n' : ''}${text}\n`)
+      }
+    />
   );
 }
 
@@ -374,7 +463,7 @@ function Overview({ analysis, table }: SpreadReadingProps) {
 
 /* ---------- Powiązania ---------- */
 
-function Connections({ spread, analysis }: SpreadReadingProps) {
+function Connections({ spread, analysis, onAskAi }: SpreadReadingProps & WithAi) {
   const readings = analysis.slotAnalyses;
   const groups = summarizeGroups(SPREAD_GUIDES[spread.id].groups ?? [], readings);
   const families = getArcanaFamilies(readings.map((item) => item.card));
@@ -393,7 +482,7 @@ function Connections({ spread, analysis }: SpreadReadingProps) {
   }
   return (
     <div className="reading-sections">
-      <CardCompare readings={readings} />
+      <CardCompare readings={readings} onAskAi={onAskAi} />
 
       {groups.length > 0 && (
         <section aria-labelledby="groups-heading">

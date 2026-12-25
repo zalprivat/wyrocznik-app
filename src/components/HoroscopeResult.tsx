@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useAiChat } from '../ai/chat';
+import { horoscopeContext } from '../ai/contexts';
 import { ASPECT_INFO } from '../data/astrology/articles';
 import {
   ELEMENTS,
@@ -27,6 +29,7 @@ import {
   type HouseSystem,
 } from '../utils/astrology';
 import { getAccents, getRuledHouses } from '../utils/chartReading';
+import { AiPanel } from './AiPanel';
 import { Tabs } from './Tabs';
 
 const CARD_STATE = { fromSearch: '/astrologia', fromLabel: 'Wróć do horoskopu' };
@@ -34,6 +37,7 @@ const BACK_STATE = { backTo: '/astrologia', backLabel: 'Wróć do horoskopu' };
 
 const RESULT_TABS = [
   { id: 'planety' as const, label: 'Planety' },
+  { id: 'ai' as const, label: 'Odczyt z AI' },
   { id: 'domy' as const, label: 'Domy i władcy' },
   { id: 'aspekty' as const, label: 'Aspekty' },
   { id: 'tranzyty' as const, label: 'Tranzyty na dziś' },
@@ -64,7 +68,14 @@ export function HoroscopeResult({ horoscope, uncertain, requestedSystem }: Horos
   const [sun, moon] = planets;
   const decan = getDecan(sun.longitude);
   const accents = useMemo(() => getAccents(horoscope), [horoscope]);
-  const tabs = cusps ? RESULT_TABS : RESULT_TABS.filter((item) => item.id !== 'domy');
+  const context = useMemo(
+    () => horoscopeContext(horoscope, uncertain.map(({ id }) => id)),
+    [horoscope, uncertain]
+  );
+  const ai = useAiChat({ context });
+  const tabs = RESULT_TABS.filter(
+    (item) => (cusps || item.id !== 'domy') && (ai.status !== 'unavailable' || item.id !== 'ai')
+  );
   const activeTab = tabs.some((item) => item.id === tab) ? tab : 'planety';
   const isUncertain = (id: string) => uncertain.some((item) => item.id === id);
 
@@ -223,6 +234,31 @@ export function HoroscopeResult({ horoscope, uncertain, requestedSystem }: Horos
         <Tabs items={tabs} value={activeTab} onChange={setTab} label="Interpretacja" idPrefix="horoskop" />
         <div id="horoskop-panel" role="tabpanel" aria-labelledby={`horoskop-tab-${activeTab}`} className="tab-panel">
           {activeTab === 'planety' && <PlanetReadings planets={planets} />}
+          {activeTab === 'ai' && (
+            <AiPanel
+              ai={ai}
+              questions={[
+                {
+                  label: 'Odczytaj mój horoskop',
+                  prompt:
+                    'Odczytaj ten horoskop jako całość. Zacznij od dwóch lub trzech zdań o głównym temacie. Potem w częściach z nagłówkami opisz: Słońce, Księżyc i Ascendent razem, najsilniejsze napięcie, najsilniejsze wsparcie. Łącz znaki, domy i aspekty, zamiast omawiać planety po kolei. Zakończ jednym praktycznym wnioskiem.',
+                },
+                {
+                  label: 'Zbadaj powiązania planet',
+                  prompt:
+                    'Wybierz trzy najważniejsze powiązania w tym horoskopie: aspekty, skupiska, osie, brakujące żywioły. Wyjaśnij każde na przykładzie z codzienności i pokaż, jak wpływają na siebie nawzajem.',
+                },
+                {
+                  label: 'Które karty tarota mi odpowiadają?',
+                  prompt:
+                    'Połącz ten horoskop z tarotem: karty znaków Słońca, Księżyca i Ascendentu oraz karta dekady. Powiedz, jaką opowieść tworzą razem i jak z nimi pracować.',
+                },
+              ]}
+              placeholder="Na przykład: jak rozumieć mojego Saturna?"
+              sends="Do Claude trafiają położenia planet, z których da się odtworzyć datę urodzenia. Miejscowość nie jest wysyłana."
+              backUrl="/astrologia"
+            />
+          )}
           {activeTab === 'domy' && (
             <div className="stack">
               {accents.length > 0 && (

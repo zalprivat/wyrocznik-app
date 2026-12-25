@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useAiChat } from '../ai/chat';
+import { numbersContext } from '../ai/contexts';
 import { getJourneyStation } from '../data/journey';
 import { getNumberEntry } from '../data/numerology';
 import type { TarotCard } from '../types/tarot';
@@ -11,6 +13,7 @@ import {
   isValidBirthDate,
   type BirthDate,
 } from '../utils/numerology';
+import { AiPanel } from './AiPanel';
 import { BirthDateFields, type DateFieldValues } from './BirthDateFields';
 
 export function BirthNumbers() {
@@ -67,6 +70,7 @@ function Results({ date }: { date: BirthDate }) {
   const yearNumbers = getYearNumbers(date, year);
   const entry = getNumberEntry(numbers.root)!;
   const master = numbers.steps.find((n) => n === 11 || n === 22);
+  const ai = useAiChat({ context: numbersContext(numbers, year, yearNumbers) });
   const isSingle = numbers.personality.id === numbers.soul.id;
 
   return (
@@ -170,6 +174,33 @@ function Results({ date }: { date: BirthDate }) {
           minionym roku i wybrać ten, który lepiej oddaje twój rytm.
         </p>
       </section>
+
+      {ai.status !== 'unavailable' && (
+        <section className="wash-strip" aria-labelledby="birth-ai">
+          <div className="container">
+            <h2 id="birth-ai" className="section-title">
+              Odczyt z AI
+            </h2>
+            <AiPanel
+              ai={ai}
+              questions={[
+                {
+                  label: 'Połącz moje karty',
+                  prompt:
+                    'Pokaż, jak karta osobowości, karta duszy i liczba drogi życia łączą się w jedną opowieść: co się wspiera, a co ściera. Podaj przykład z codzienności.',
+                },
+                {
+                  label: `Co wnosi rok ${year}?`,
+                  prompt: `Odczytaj kartę i liczbę roku ${year} na tle kart urodzenia. Powiedz, na co zwrócić uwagę i co można w tym roku ćwiczyć.`,
+                },
+              ]}
+              placeholder="Na przykład: jak te karty widać w mojej pracy?"
+              sends="Do Claude trafiają obliczone liczby i karty, bez daty urodzenia."
+              backUrl="/numerologia?dzial=twoje"
+            />
+          </div>
+        </section>
+      )}
     </>
   );
 }

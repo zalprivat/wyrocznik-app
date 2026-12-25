@@ -1,9 +1,15 @@
 import { useState } from 'react';
+import type { AiQuestion } from '../../ai/chat';
 import { evaluateElementalDignity, type FilledSlotAnalysis } from '../../utils/spreadAnalysis';
 import { compareCards } from '../../utils/spreadInsights';
 
+interface CardCompareProps {
+  readings: FilledSlotAnalysis[];
+  onAskAi?: (question: AiQuestion) => void;
+}
+
 /** Porównanie dowolnych dwóch kart ze stołu. */
-export function CardCompare({ readings }: { readings: FilledSlotAnalysis[] }) {
+export function CardCompare({ readings, onAskAi }: CardCompareProps) {
   const [chosen, setChosen] = useState<[number, number]>([
     readings[0].slot.position,
     readings[1].slot.position,
@@ -75,6 +81,25 @@ export function CardCompare({ readings }: { readings: FilledSlotAnalysis[] }) {
               <dd>{row.text}</dd>
             </div>
           ))}
+          {onAskAi && (
+            <div>
+              <dt>Głębiej</dt>
+              <dd>
+                <button
+                  type="button"
+                  className="btn"
+                  onClick={() =>
+                    onAskAi({
+                      label: `Co łączy karty: ${first.card.name} i ${second.card.name}?`,
+                      prompt: `Zbadaj związek dwóch kart: ${first.card.name} (miejsce ${first.slot.position}, ${first.slot.label}) i ${second.card.name} (miejsce ${second.slot.position}, ${second.slot.label}). Uwzględnij obrazy, żywioły, liczby i miejsca. Powiedz, w czym się wspierają, gdzie się ścierają i co ta para mówi o pytaniu.`,
+                    })
+                  }
+                >
+                  Zbadaj tę parę z AI
+                </button>
+              </dd>
+            </div>
+          )}
         </dl>
       </div>
     </section>

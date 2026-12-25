@@ -4193,6 +4193,123 @@ select.field {
   }
 }
 
+/* ---------- Rozmowa z AI ---------- */
+
+.ai-panel,
+.ai-setup {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 60ch;
+}
+
+.ai-setup {
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.ai-setup > div {
+  width: 100%;
+}
+
+.ai-setup label,
+.ai-form label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.ai-questions,
+.ai-actions,
+.ai-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+
+.ai-questions {
+  gap: 12px;
+}
+
+.ai-status:empty {
+  display: none;
+}
+
+.ai-actions {
+  margin-top: 12px;
+}
+
+.ai-panel .btn:disabled,
+.ai-setup .btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* Na barwnym pasku przyciski i pola potrzebują jaśniejszego tła niż sam pasek. */
+.wash-strip .ai-panel .btn,
+.wash-strip .ai-setup .btn,
+.wash-strip .ai-panel .field,
+.wash-strip .ai-setup .field {
+  background: var(--bg-canvas);
+}
+
+.ai-turns {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.ai-answer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  overflow-wrap: anywhere;
+}
+
+.ai-answer + h3 {
+  margin-top: 32px;
+}
+
+.ai-answer h4 {
+  margin-top: 10px;
+}
+
+.ai-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-left: 1.2em;
+  list-style: disc;
+}
+
+.ai-list ::marker {
+  color: var(--accent-glyph);
+}
+
+.ai-link {
+  color: var(--accent-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--accent-glyph);
+  text-underline-offset: 4px;
+  transition: color var(--ease);
+}
+
+.ai-link:hover {
+  color: var(--accent-hover);
+}
+
+.spread-advisor {
+  margin-block: 24px 40px;
+}
+
+.slot-reading-media .text-btn {
+  display: block;
+  margin: 4px auto 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

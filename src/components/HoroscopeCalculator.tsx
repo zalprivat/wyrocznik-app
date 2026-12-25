@@ -257,7 +257,7 @@ export function HoroscopeCalculator() {
             {error ??
               (isOther
                 ? 'Półkula południowa i zachodnia mają znak minus. Mniejszą miejscowość możesz też zastąpić najbliższym miastem z listy.'
-                : 'Obliczenia odbywają się na tym urządzeniu. Dane nie są zapisywane ani nigdzie wysyłane. Mniejszą miejscowość zastąp najbliższym miastem, różnica jest niewielka.')}
+                : 'Obliczenia odbywają się na tym urządzeniu. Dane nie są zapisywane ani wysyłane, chyba że poprosisz o odczyt AI. Mniejszą miejscowość zastąp najbliższym miastem, różnica jest niewielka.')}
           </p>
         </div>
         <figure>

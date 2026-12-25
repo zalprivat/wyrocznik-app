@@ -18,6 +18,10 @@ Aplikacja nie ma konta ani serwera. Notatki i odczyty zostają na urządzeniu, a
 
 W zakładce [Releases](https://github.com/zalprivat/wyrocznik-app/releases/latest) znajdziesz instalator dla Windows (`.exe`), obraz dla macOS (`.dmg`) i plik `wyrocznik-offline.html`, który otwiera się w dowolnej przeglądarce bez internetu.
 
+### Odczyty z AI
+
+AI jest dodatkiem: bez niego aplikacja działa w całości. W zakładce „Odczyt z AI” wklej własny klucz z https://platform.claude.com/settings/keys i ustaw tam limit wydatków. Klucz zostaje w pamięci urządzenia, a pytania i karty trafiają wprost do Anthropic. Aplikacja otwarta jako strona w claude.ai używa konta Claude i nie potrzebuje klucza.
+
 ### Na iPhonie
 
 Otwórz w Safari https://zalprivat.github.io/wyrocznik-app/, wybierz „Udostępnij”, a potem „Do ekranu początkowego”. Po pierwszym uruchomieniu aplikacja działa bez internetu.
@@ -48,6 +52,7 @@ Wydanie nowej wersji: ustaw ten sam numer w `package.json`, `src-tauri/tauri.con
 - `src/pages/`, `src/components/` widoki, stół rozkładów i diagramy
 - `src/utils/` wyszukiwarka, losowanie, analiza rozkładu, obliczenia astronomiczne
 - `src/assets/`, `public/cards/` ilustracje, generowane skryptami `scripts/generate-*.mjs`
+- `src/ai/` połączenie z Claude, stałe zasady rozmowy i wiedza dołączana do pytań
 - `pwa/` ikony, manifest i pamięć offline wersji na telefon; każda zmiana na `main` trafia na GitHub Pages
 - `src-tauri/` program na komputer
 

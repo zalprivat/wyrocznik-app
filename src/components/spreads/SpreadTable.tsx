@@ -126,9 +126,9 @@ export function SpreadTable({ spread: baseSpread, reading }: SpreadTableProps) {
   }
 
   function handleClear() {
-    const { startedAt, intention, note } = table;
-    setUndoStack((prev) => [...prev, { placed, startedAt, intention, note }]);
-    change({ placed: {}, startedAt: '', intention: '', note: '' });
+    const { startedAt, intention, note, chat } = table;
+    setUndoStack((prev) => [...prev, { placed, startedAt, intention, note, chat }]);
+    change({ placed: {}, startedAt: '', intention: '', note: '', chat: undefined });
     setSelected(null);
     setMessage('Stół jest pusty. Jeśli to pomyłka, wybierz „Cofnij”.');
   }
@@ -482,6 +482,7 @@ export function SpreadTable({ spread: baseSpread, reading }: SpreadTableProps) {
           tab={readingTab}
           onTabChange={setReadingTab}
           onNoteChange={(note) => change({ note })}
+          onChatChange={(chat) => change({ chat })}
           onSave={reading ? undefined : handleSave}
           spreadUrl={spreadUrl}
         />

@@ -1,5 +1,7 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import { useAiChat } from '../../ai/chat';
+import { CATALOG_CONTEXT, historyContext } from '../../ai/contexts';
 import { CARDS_BY_SLUG } from '../../data';
 import { SPREAD_GUIDES } from '../../data/spreadGuides';
 import { getSpreadById, TAROT_SPREADS } from '../../data/spreads';
@@ -8,6 +10,7 @@ import { formatCardsPl } from '../../utils/cardLabels';
 import { loadReadings, type SavedReading } from '../../utils/readings';
 import { cardsOf, MIN_READINGS_FOR_STATS, monthOf } from '../../utils/readingStats';
 import { monthName, ReadingStats, type ReadingFilter } from './ReadingStats';
+import { AiPanel } from '../AiPanel';
 import { Eyebrow } from '../Eyebrow';
 import { Tabs } from '../Tabs';
 import { SpreadMiniDiagram } from './SpreadMiniDiagram';
@@ -104,6 +107,7 @@ function Catalog() {
               Zapisane odczyty{savedCount > 0 && ` (${savedCount})`}
             </Link>
           </div>
+          <SpreadAdvisor />
           {spreads.length === 0 ? (
             <p>W tym dziale nie ma rozkładu o takiej liczbie kart. Zmień jeden z wyborów.</p>
           ) : (
@@ -127,6 +131,64 @@ function Catalog() {
         </div>
       </div>
     </main>
+  );
+}
+
+function SpreadAdvisor() {
+  const ai = useAiChat({ context: CATALOG_CONTEXT });
+  if (ai.status === 'unavailable') return null;
+  return (
+    <details className="table-settings spread-advisor">
+      <summary>Dobierz rozkład do pytania z AI</summary>
+      <AiPanel
+        ai={ai}
+        questions={[
+          {
+            label: 'Pomóż mi ułożyć pytanie',
+            prompt:
+              'Pomóż osobie ułożyć dobre pytanie do kart. Zapytaj krótko, czego dotyczy sprawa i co chce z niej wynieść. Po odpowiedzi zaproponuj dwa otwarte pytania i pasujący rozkład.',
+          },
+        ]}
+        placeholder="Opisz sprawę, na przykład: waham się, czy zmienić pracę"
+        sends="Do Claude trafiają tylko opis sprawy i lista rozkładów."
+        backUrl="/rozklady"
+      />
+    </details>
+  );
+}
+
+const MIN_READINGS_FOR_AI = 3;
+
+function HistoryAnalysis({ readings }: { readings: SavedReading[] }) {
+  const context = useMemo(() => historyContext(readings), [readings]);
+  const ai = useAiChat({ context });
+  if (ai.status === 'unavailable') return null;
+  return (
+    <section className="wash-strip" aria-labelledby="history-ai">
+      <div className="container">
+        <h2 id="history-ai" className="section-title">
+          Wzorce w Twoich odczytach
+        </h2>
+        <AiPanel
+          ai={ai}
+          questions={[
+            {
+              label: 'Co powtarza się w moich odczytach?',
+              prompt:
+                'Znajdź dwa lub trzy wzorce, które wracają w tych odczytach: w kartach, żywiołach i w samych pytaniach. Podawaj daty i karty, na których się opierasz, i zaznacz, co może być zwykłym przypadkiem. Zakończ jednym pytaniem, które warto teraz zadać kartom.',
+            },
+            {
+              label: 'Jak zmieniały się moje pytania?',
+              prompt:
+                'Prześledź pytania w kolejności czasu. Powiedz, co się w nich zmienia, co wraca bez odpowiedzi i jak można zapytać o to inaczej.',
+            },
+          ]}
+          placeholder="Na przykład: kiedy pojawiały się Miecze?"
+          sends="Do Claude trafiają pytania, daty i karty z 30 ostatnich odczytów. Notatki zostają na urządzeniu."
+          backUrl="/rozklady?dzial=zapisane"
+        />
+      </div>
+    </section>
   );
 }
 
@@ -177,6 +239,7 @@ function SavedReadings() {
         )}
         <ReadingList readings={shown} />
       </div>
+      {readings.length >= MIN_READINGS_FOR_AI && <HistoryAnalysis readings={readings} />}
     </main>
   );
 }
