@@ -1078,7 +1078,7 @@ export const MAJOR_ARCANA_2: TarotCard[] = [
     },
     visualSymbolism: {
       sceneOverview:
-        'W mrocznej, niemal bezpowietrznej przestrzeni czarnego tła potężna skrzydlata postać o koziej głowie i rogach (nawiązująca do Bafometa) kuca na czarnym pół-sześcianie. Na czole postaci żarzy się odwrócony pentagram, prawa dłoń unosi się w szyderczym odwróceniu gestu błogosławieństwa z karty Arcykapłana, a lewa kieruje ku dołowi płonącą pochodnię. Poniżej stoją nadzy mężczyzna i kobieta — mroczne lustro pary z karty Kochanków — wyposażeni w małe różki i ogony zakończone płomieniem oraz kiścią winogron. Choć do piedestału przykuwają ich żelazne łańcuchy, pętle wokół szyi są zaskakująco luźne i w każdej chwili mogłyby zostać zdjęte.',
+        'W mrocznej, niemal bezpowietrznej przestrzeni czarnego tła potężna skrzydlata postać o koziej głowie i rogach (nawiązująca do Bafometa) kuca na czarnym pół-sześcianie. Na czole postaci żarzy się odwrócony pentagram, prawa dłoń unosi się w szyderczym odwróceniu gestu błogosławieństwa z karty Arcykapłana, a lewa kieruje ku dołowi płonącą pochodnię. Poniżej stoją nadzy mężczyzna i kobieta — mroczne lustro pary z karty Kochanków — wyposażeni w małe różki i ogony zakończone płomieniem oraz kiścią winogron. Choć do piedestału przykuwają ich żelazne łańcuchy, pętle wokół szyi są zaskakująco luźne i w każdej chwili mogłyby zostać zdjęte. W tej talii para nosi proste lniane szaty.',
       elements: [
         {
           name: 'Luźne łańcuchy na szyjach pary',
@@ -1587,7 +1587,7 @@ export const MAJOR_ARCANA_2: TarotCard[] = [
     },
     visualSymbolism: {
       sceneOverview:
-        'W cichą, przejrzystą noc na oryginalnej ilustracji z 1909 roku naga młoda kobieta klęczy na jednym kolanie na zielonym brzegu czystej sadzawki, drugą stopę opierając lekko na powierzchni wody, jakby nie miała ciężaru. Z dwóch czerwonych glinianych dzbanów wylewa nieustannie lśniące strumienie: jeden dzban zasila taflę wody, tworząc spokojne kręgi, drugi rozlewa się na suchą ziemię pięcioma drobnymi strużkami. Nad jej głową na bladoniebieskim niebie płonie potężna złota ośmioramienna gwiazda otoczona siedmioma mniejszymi białymi gwiazdami. W oddali wznoszą się łagodne fioletowo-błękitne góry, a na samotnym drzewie po prawej stronie siedzi ciemny ptak — święty ibis.',
+        'W cichą, przejrzystą noc na oryginalnej ilustracji z 1909 roku naga młoda kobieta klęczy na jednym kolanie na zielonym brzegu czystej sadzawki, drugą stopę opierając lekko na powierzchni wody, jakby nie miała ciężaru. Z dwóch czerwonych glinianych dzbanów wylewa nieustannie lśniące strumienie: jeden dzban zasila taflę wody, tworząc spokojne kręgi, drugi rozlewa się na suchą ziemię pięcioma drobnymi strużkami. Nad jej głową na bladoniebieskim niebie płonie potężna złota ośmioramienna gwiazda otoczona siedmioma mniejszymi białymi gwiazdami. W oddali wznoszą się łagodne fioletowo-błękitne góry, a na samotnym drzewie po prawej stronie siedzi ciemny ptak — święty ibis. W tej talii postać okrywa jasna lniana szata.',
       elements: [
         {
           name: 'Wielka ośmioramienna gwiazda i siedem mniejszych gwiazd',
@@ -2096,7 +2096,7 @@ export const MAJOR_ARCANA_2: TarotCard[] = [
     },
     visualSymbolism: {
       sceneOverview:
-        'Na najradośniejszej karcie talii Rider-Waite-Smith ogromne złote Słońce o spokojnym, dobrotliwym ludzkim obliczu rozlewa dwadzieścia jeden naprzemiennie prostych i falistych promieni na czystym, bladobłękitnym niebie. Poniżej nagie, uśmiechnięte dziecko z wiankiem z kwiatów i czerwonym piórem we włosach jedzie na spokojnym białym koniu bez siodła, szeroko rozkładając ramiona i powiewając długą czerwoną chorągwią. Za jego plecami biegnie niski szary murek ogrodowy, ponad którym cztery rozkwitłe żółte słoneczniki zwracają swe ciężkie tarcze w stronę światła i małego jeźdźca.',
+        'Na najradośniejszej karcie talii Rider-Waite-Smith ogromne złote Słońce o spokojnym, dobrotliwym ludzkim obliczu rozlewa dwadzieścia jeden naprzemiennie prostych i falistych promieni na czystym, bladobłękitnym niebie. Poniżej nagie, uśmiechnięte dziecko z wiankiem z kwiatów i czerwonym piórem we włosach jedzie na spokojnym białym koniu bez siodła, szeroko rozkładając ramiona i powiewając długą czerwoną chorągwią. Za jego plecami biegnie niski szary murek ogrodowy, ponad którym cztery rozkwitłe żółte słoneczniki zwracają swe ciężkie tarcze w stronę światła i małego jeźdźca. W tej talii dziecko ma na sobie lnianą tunikę.',
       elements: [
         {
           name: 'Ogromne Słońce z ludzką twarzą i 21 promieniami',
@@ -2350,7 +2350,7 @@ export const MAJOR_ARCANA_2: TarotCard[] = [
     },
     visualSymbolism: {
       sceneOverview:
-        'Na przejmującej ilustracji z 1909 roku potężny skrzydlaty Archanioł Gabriel wyłania się ze złotych obłoków i dmie z ogromną mocą w długą złotą trąbę, na której wisi biała chorągiew z czerwonym równoramiennym krzyżem. Z dźwiękiem z nieba rozchodzi się jasność, a poniżej, z pływających na spokojnym szaro-niebieskim morzu kamiennych trumien, powstają nagie postaci o popielatym odcieniu skóry — mężczyzna, kobieta i dziecko na pierwszym planie oraz kolejni ludzie w tle. Z szeroko otwartymi ramionami i twarzami zwróconymi ku niebu odpowiadają na zew zmartwychwstania. Na dalekim horyzoncie rysują się ośnieżone błękitne szczyty górskie.',
+        'Na przejmującej ilustracji z 1909 roku potężny skrzydlaty Archanioł Gabriel wyłania się ze złotych obłoków i dmie z ogromną mocą w długą złotą trąbę, na której wisi biała chorągiew z czerwonym równoramiennym krzyżem. Z dźwiękiem z nieba rozchodzi się jasność, a poniżej, z pływających na spokojnym szaro-niebieskim morzu kamiennych trumien, powstają nagie postaci o popielatym odcieniu skóry — mężczyzna, kobieta i dziecko na pierwszym planie oraz kolejni ludzie w tle. Z szeroko otwartymi ramionami i twarzami zwróconymi ku niebu odpowiadają na zew zmartwychwstania. Na dalekim horyzoncie rysują się ośnieżone błękitne szczyty górskie. W tej talii postacie na pierwszym planie są przepasane lnianym płótnem.',
       elements: [
         {
           name: 'Archanioł Gabriel i złota trąba',
@@ -2604,7 +2604,7 @@ export const MAJOR_ARCANA_2: TarotCard[] = [
     },
     visualSymbolism: {
       sceneOverview:
-        'W koronie całej talii Rider-Waite-Smith z 1909 roku w centrum wielkiego owalnego wieńca laurowego unosi się lekko naga postać tancerki (symbolizująca harmonijną duszę ponad podziałem na płeć). Wieniec związany jest u góry i u dołu czerwonymi wstęgami ułożonymi w kształt nieskończonej ósemki (lemniskaty). Wokół postaci faluje luźna fioletowa szarfa, w obu dłoniach trzyma krótkie białe różdżki, a lewa noga zgięta za prawą tworzy znak czwórki — subtelne echo Wisielca. W czterech narożnikach karty na jasnych obłokach pojawiają się cztery żywe istoty stałych znaków zodiaku: człowiek/anioł, orzeł, byk i lew, czuwające nad równowagą całego kosmosu na tle przejrzystego błękitu.',
+        'W koronie całej talii Rider-Waite-Smith z 1909 roku w centrum wielkiego owalnego wieńca laurowego unosi się lekko naga postać tancerki (symbolizująca harmonijną duszę ponad podziałem na płeć). Wieniec związany jest u góry i u dołu czerwonymi wstęgami ułożonymi w kształt nieskończonej ósemki (lemniskaty). Wokół postaci faluje luźna fioletowa szarfa, w obu dłoniach trzyma krótkie białe różdżki, a lewa noga zgięta za prawą tworzy znak czwórki — subtelne echo Wisielca. W czterech narożnikach karty na jasnych obłokach pojawiają się cztery żywe istoty stałych znaków zodiaku: człowiek/anioł, orzeł, byk i lew, czuwające nad równowagą całego kosmosu na tle przejrzystego błękitu. W tej talii pod szarfą widać lnianą szatę.',
       elements: [
         {
           name: 'Owalny zielony wieniec laurowy',

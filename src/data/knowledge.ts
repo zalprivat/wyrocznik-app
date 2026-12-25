@@ -445,6 +445,12 @@ export const KNOWLEDGE: Record<KnowledgeTabId, { lead: string; sections: Knowled
             term: 'otylia.pl',
             text: ['Polska tradycja interpretacyjna wykorzystana w znaczeniach kart.'],
           },
+          {
+            term: 'Pamela Colman Smith',
+            text: [
+              'Ryciny talii Rider–Waite–Smith ze skanów wydania z 1910 roku. Rysunki należą do domeny publicznej. Aplikacja pokazuje ich opracowanie z własną paletą, niebem i strojami postaci.',
+            ],
+          },
         ],
       },
     ],

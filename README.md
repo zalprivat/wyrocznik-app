@@ -62,12 +62,13 @@ npm run build:offline  # jeden plik HTML (wymaga Pythona z biblioteką Pillow)
 - `src/pages/`, `src/components/` widoki, stół rozkładów i diagramy
 - `src/utils/` wyszukiwarka, losowanie, analiza rozkładu, obliczenia astronomiczne
 - `src/assets/`, `public/cards/` ilustracje, generowane skryptami `scripts/generate-*.mjs`
+- `scripts/card-art/` opracowanie rycin (`engraving.py`), poprawki pojedynczych kart (`card_fixes.py`) i rysunki symboli
 - `src/ai/` połączenie z Gemini, stałe zasady rozmowy i wiedza dołączana do pytań
 - `pwa/` ikony, manifest i pamięć offline wersji na telefon; każda zmiana na `main` trafia na GitHub Pages
 - `src-tauri/` program na komputer
 
 ## Źródła
 
-Teksty są własnym opracowaniem, a nie cytatami. Powstały na podstawie książek Skye Alexander, Alli Alicji Chrzanowskiej, Wojciecha Jóźwiaka, Jolanty Romualdy Gałązkiewicz-Gołębiewskiej i Brigit Esselmont oraz serwisu otylia.pl. Pełna lista jest w aplikacji: Wiedza, Historia, Źródła. Ilustracje są autorskie i nawiązują do symboliki talii Rider–Waite–Smith.
+Teksty są własnym opracowaniem, a nie cytatami. Powstały na podstawie książek Skye Alexander, Alli Alicji Chrzanowskiej, Wojciecha Jóźwiaka, Jolanty Romualdy Gałązkiewicz-Gołębiewskiej i Brigit Esselmont oraz serwisu otylia.pl. Pełna lista jest w aplikacji: Wiedza, Historia, Źródła. Ilustracje kart to opracowanie rycin Pameli Colman Smith z talii Rider–Waite–Smith (skany wydania z 1910 r., domena publiczna, Wikimedia Commons, za pośrednictwem paczki npm `cortico-world-daily-tarot`): nowa paleta, niebo, stroje i podpisy. Rewers, symbole i tła są autorskie.
 
 Aplikacja służy nauce i refleksji. Nie zastępuje porady lekarskiej, psychologicznej ani prawnej.

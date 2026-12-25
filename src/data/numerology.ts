@@ -293,7 +293,7 @@ export const ARCANA_FAMILIES: ArcanaFamily[] = [
     root: 6,
     title: 'Więź i uwięzienie',
     text: [
-      'To najbardziej widoczna para w talii. Na obu kartach stoją dwie nagie postacie, a nad nimi ktoś większy: anioł albo Diabeł. Układ jest ten sam, zmienia się to, kto patrzy z góry i czy postacie mogą odejść.',
+      'To najbardziej widoczna para w talii. Na obu kartach stoją dwie postacie, na dawnych ilustracjach nagie, a nad nimi ktoś większy: anioł albo Diabeł. Układ jest ten sam, zmienia się to, kto patrzy z góry i czy postacie mogą odejść.',
       'Diabeł nie jest przeciwieństwem miłości, tylko miłością, z której zniknął wybór. Łańcuchy na jego karcie są luźne, a więc można je zdjąć.',
     ],
     question: 'Czy zostaję, bo chcę, czy dlatego, że boję się odejść?',

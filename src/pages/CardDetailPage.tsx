@@ -379,6 +379,7 @@ export function CardDetailPage() {
               {activeTab === 'symbolika' && (
                 <div className="stack">
                   <p>{card.visualSymbolism.sceneOverview}</p>
+                  <p className="note">Opis podaje barwy dawnego wydania. Ilustracje w aplikacji mają własną paletę.</p>
                   <dl className="definitions">
                     {card.visualSymbolism.elements.map((el) => (
                       <div key={el.name}>

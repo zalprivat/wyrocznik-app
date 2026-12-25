@@ -7,7 +7,7 @@ export const FIGURE_SYMBOLS: TarotSymbol[] = [
     category: 'postacie',
     lead: 'Stan bez roli, stroju i pozycji: człowiek taki, jaki jest, zanim zacznie się przedstawiać.',
     meaning:
-      'Strój w tarocie mówi o funkcji, dlatego jego brak jest zawsze znaczący. Naga postać niczego nie ukrywa i niczym się nie chroni. Na jednych kartach oznacza to zaufanie i prawdę o sobie, na innych bezbronność wobec sił, które człowiek obudził. O odcieniu decyduje otoczenie: woda i słońce wskazują na swobodę, ciemne tło i łańcuchy na utratę godności.',
+      'Strój w tarocie mówi o funkcji, dlatego jego brak jest zawsze znaczący. Naga postać niczego nie ukrywa i niczym się nie chroni. Na jednych kartach oznacza to zaufanie i prawdę o sobie, na innych bezbronność wobec sił, które człowiek obudził. O odcieniu decyduje otoczenie: woda i słońce wskazują na swobodę, ciemne tło i łańcuchy na utratę godności. W tej talii postacie nagie w oryginale noszą jasne lniane szaty, ale znaczenie zostaje to samo.',
     roots:
       'W sztuce chrześcijańskiej rozróżniano nagość niewinną, czyli rajską, oraz nagość wstydu po wygnaniu z Edenu. Renesans dodał do tego nagą Prawdę, która nie potrzebuje ozdób, w odróżnieniu od strojnej próżności.',
     light: 'Szczerość bez wyrachowania, zgoda na siebie, relacja, w której można odłożyć maskę.',

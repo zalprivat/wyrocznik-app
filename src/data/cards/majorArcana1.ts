@@ -1592,7 +1592,7 @@ export const MAJOR_ARCANA_1: TarotCard[] = [
     },
     visualSymbolism: {
       sceneOverview:
-        'W słonecznym raju stoją nadzy kobieta i mężczyzna — archetypiczna Ewa i Adam — w postawie otwartości i niewinnego zaufania. Ponad nimi ze złotych obłoków wyłania się potężny archanioł Rafael w fioletowej szacie z ognistymi, czerwonymi skrzydłami, wznosząc dłonie w geście błogosławieństwa. Za kobietą rośnie Drzewo Poznania Dobra i Zła oplecione wężem i obsypane owocami; za mężczyzną płonie Drzewo Życia o dwunastu ognistych liściach. Kobieta spogląda w górę ku aniołowi, mężczyzna patrzy na nią, a pomiędzy nimi wznosi się w oddali samotny szczyt góry.',
+        'W słonecznym raju stoją nadzy kobieta i mężczyzna — archetypiczna Ewa i Adam — w postawie otwartości i niewinnego zaufania. Ponad nimi ze złotych obłoków wyłania się potężny archanioł Rafael w fioletowej szacie z ognistymi, czerwonymi skrzydłami, wznosząc dłonie w geście błogosławieństwa. Za kobietą rośnie Drzewo Poznania Dobra i Zła oplecione wężem i obsypane owocami; za mężczyzną płonie Drzewo Życia o dwunastu ognistych liściach. Kobieta spogląda w górę ku aniołowi, mężczyzna patrzy na nią, a pomiędzy nimi wznosi się w oddali samotny szczyt góry. W tej talii oboje noszą proste lniane szaty.',
       elements: [
         {
           name: 'Archanioł Rafael w chmurach',

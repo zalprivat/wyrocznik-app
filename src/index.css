@@ -2997,7 +2997,7 @@ button:enabled:hover .caption-name {
   display: block;
   aspect-ratio: 4 / 3;
   border-radius: 6px;
-  object-position: 50% 58%;
+  object-position: 50% 42%;
 }
 
 /* W kolumnie artykułu `.stack > div` układa treść pionowo. */
