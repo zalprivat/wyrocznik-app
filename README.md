@@ -24,7 +24,7 @@ Otwórz w Safari https://zalprivat.github.io/wyrocznik-app/, wybierz „Udostęp
 
 ### Na komputerze
 
-Instalatory nie mają płatnego certyfikatu. W Windows wybierz „Więcej informacji”, a potem „Uruchom mimo to”. W macOS kliknij aplikację prawym przyciskiem i wybierz „Otwórz”.
+Instalatory nie mają płatnego certyfikatu. W Windows wybierz „Więcej informacji”, a potem „Uruchom mimo to”. W macOS po pierwszej próbie otwarcia wejdź w Ustawienia systemowe, Prywatność i ochrona, i wybierz „Otwórz mimo to”.
 
 ## Praca z kodem
 

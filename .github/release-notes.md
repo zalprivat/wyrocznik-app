@@ -8,6 +8,6 @@ Pierwsza pełna wersja Wyrocznika.
 
 **Pliki:** `.exe` dla Windows, `.dmg` dla macOS i `wyrocznik-offline.html`, który otwiera się w przeglądarce bez internetu.
 
-Instalatory nie mają płatnego certyfikatu. W Windows wybierz „Więcej informacji”, a potem „Uruchom mimo to”. W macOS kliknij aplikację prawym przyciskiem i wybierz „Otwórz”.
+Instalatory nie mają płatnego certyfikatu. W Windows wybierz „Więcej informacji”, a potem „Uruchom mimo to”. W macOS po pierwszej próbie otwarcia wejdź w Ustawienia systemowe, Prywatność i ochrona, i wybierz „Otwórz mimo to”.
 
 Jeśli masz zainstalowaną dawną Arkanę (1.1 lub 1.2), odinstaluj ją i zainstaluj Wyrocznik ręcznie. Dawna wersja ma wyższy numer, więc sama się nie zaktualizuje.
