@@ -30,6 +30,18 @@ Otwórz w Safari https://zalprivat.github.io/wyrocznik-app/, wybierz „Udostęp
 
 Instalatory nie mają płatnego certyfikatu. W Windows wybierz „Więcej informacji”, a potem „Uruchom mimo to”. W macOS po pierwszej próbie otwarcia wejdź w Ustawienia systemowe, Prywatność i ochrona, i wybierz „Otwórz mimo to”.
 
+### Aktualizacje
+
+Przycisk „Sprawdź aktualizacje” w stopce szuka nowej wersji. Program na komputerze i aplikacja na telefonie instalują ją same i uruchamiają się ponownie, a plik offline podaje odnośnik do nowego pliku. Program sprawdza to też po każdym uruchomieniu.
+
+## Nowe wydanie
+
+1. Podnieś numer wersji w `package.json`, `src-tauri/tauri.conf.json` i `src-tauri/Cargo.toml`.
+2. Zmień opis w `.github/release-notes.md`.
+3. Utwórz na GitHubie wydanie z tagiem `v` i tym samym numerem, np. `v1.1.0`. Pliki dołączą się same po kilku minutach.
+
+Samodzielna aktualizacja programu wymaga sekretu `TAURI_SIGNING_PRIVATE_KEY` w ustawieniach repozytorium. Klucz musi pasować do `pubkey` w `src-tauri/tauri.conf.json`.
+
 ## Praca z kodem
 
 Potrzebny jest Node.js 22.
@@ -43,8 +55,6 @@ npm run verify         # kontrola danych kart i wyszukiwarki
 npm run build:pwa      # wersja instalowana z przeglądarki, z manifestem i pracą offline
 npm run build:offline  # jeden plik HTML (wymaga Pythona z biblioteką Pillow)
 ```
-
-Wydanie nowej wersji: ustaw ten sam numer w `package.json`, `src-tauri/tauri.conf.json` i `src-tauri/Cargo.toml`, zmień opis w `.github/release-notes.md`, a potem wypchnij tag, na przykład `v1.0.1`. Resztę robi `.github/workflows/release.yml`.
 
 ## Układ katalogów
 

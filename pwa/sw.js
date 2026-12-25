@@ -40,6 +40,10 @@ async function respond(request, path) {
 
 self.addEventListener('install', (event) => event.waitUntil(install()));
 self.addEventListener('activate', (event) => event.waitUntil(removeOldVersions()));
+// Przycisk w stopce włącza pobraną wersję od razu; bez niego zaczyna działać po zamknięciu aplikacji.
+self.addEventListener('message', (event) => {
+  if (event.data === 'zainstaluj') self.skipWaiting();
+});
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET' || !request.url.startsWith(self.registration.scope)) return;

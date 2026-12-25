@@ -3,6 +3,7 @@ import { HashRouter, MemoryRouter, Navigate, Route, Routes } from 'react-router-
 import { AstroDetailPage } from './pages/AstroDetailPage';
 import { AstrologyPage } from './pages/AstrologyPage';
 import { CollageBackground } from './components/CollageBackground';
+import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { MenuLanding } from './components/MenuLanding';
 import { HomePage } from './pages/HomePage';
@@ -54,6 +55,7 @@ function App() {
       </Routes>
       <MenuLanding />
 
+      <Footer />
       <UpdateNotifier />
     </Router>
   );
