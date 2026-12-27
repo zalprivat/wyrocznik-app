@@ -58,7 +58,9 @@ export function CardSpiral({ cards, fromSearch, fromLabel }: CardSpiralProps) {
       const progress = progressRef.current;
       placedProgress = progress;
 
-      const fit = Math.min(1, width / (CARD_WIDTH * 3.2), height / (CARD_HEIGHT * 2.35));
+      // W dużym oknie karty rosną razem z pismem.
+      const largest = Math.max(1, window.innerWidth / 1440);
+      const fit = Math.min(largest, width / (CARD_WIDTH * 3.2), height / (CARD_HEIGHT * 2.35));
       // Skrajne karty mieszczą się w całości w szerokości sceny.
       const radius = Math.min(RADIUS * fit, width / 2 - CARD_WIDTH * 0.62 * fit);
       const limit = height / 2 - CARD_HEIGHT * 0.2 * fit;

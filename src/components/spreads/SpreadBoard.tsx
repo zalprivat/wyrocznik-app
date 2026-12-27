@@ -68,6 +68,7 @@ export function SpreadBoard({
       style={
         {
           aspectRatio: `1 / ${heightRatio}`,
+          '--board-ratio': heightRatio,
           '--slot-w': `min(${slotWidth.toFixed(2)}cqw, 200px)`,
           '--caption-scale': slotCount === 3 ? 1.05 : 1.4,
         } as CSSProperties

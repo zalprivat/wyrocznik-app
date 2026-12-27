@@ -6,6 +6,7 @@ Horoskopy w jednym miejscu, strony dziedzin zaczynające się od ciebie i popraw
 - Tarot, Numerologia, Astrologia i Wiedza zaczynają się od sekcji „U ciebie”
 - Lżejsza podpowiedź dnia na stronie głównej
 - Wyszukiwarka znajduje też rozdziały wiedzy, rozkłady i horoskopy
+- Treść dopasowuje się do okna: w dużym jest szersza, z większym pismem i większą liczbą kolumn, a w niskim koło, mapa i stół z kartami mieszczą się na wysokość
 - Stopka z wersją i aktualizacjami przypięta do dołu okna
 - Układ dla iPhone’a i iPada: przycisk „Wróć” i tytuł w nagłówku, panele zamykane przeciągnięciem w dół, listy z dużymi wierszami
 - Na telefonie dolny pasek z najważniejszymi miejscami, większe pola dotyku i płynniejsze przejścia
