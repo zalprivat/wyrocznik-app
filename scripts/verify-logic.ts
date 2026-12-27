@@ -10,6 +10,7 @@ import { EMPTY_BIRTH } from '../src/utils/birthMemory.ts';
 import { getDailyTip } from '../src/utils/dailyTip.ts';
 import { searchKnowledge } from '../src/utils/knowledgeSearch.ts';
 import { getBirthNumbers, isValidBirthDate } from '../src/utils/numerology.ts';
+import { movedTarotUrl } from '../src/utils/movedTarotUrl.ts';
 import { getOwnStart } from '../src/utils/ownItems.ts';
 import { getProfile } from '../src/utils/profile.ts';
 import { getReadingStats } from '../src/utils/readingStats.ts';
@@ -118,6 +119,29 @@ check('strony dziedzin mają działające odnośniki i treść z danymi oraz bez
       const start = getOwnStart(id as keyof typeof DOMAIN_GROUPS, profile, TODAY);
       for (const item of start.items) assert.ok(item.title && item.text, `${id}: ${JSON.stringify(item)}`);
     }
+  }
+});
+
+check('dawne adresy Talii, Rozkładów i Symboli prowadzą do zakładki Tarot', () => {
+  for (const [old, now] of [
+    ['/spis', { dzial: 'karty' }],
+    ['/spis?grupa=all', { dzial: 'karty' }],
+    ['/spis?grupa=wands', { dzial: 'karty', grupa: 'wands' }],
+    ['/spis?grupa=notatki', { dzial: 'dziennik', widok: 'notatki' }],
+    ['/spis?grupa=ostatnie', { dzial: 'dziennik', widok: 'ostatnie' }],
+    ['/rozklady', { dzial: 'rozklady' }],
+    ['/rozklady?dzial=Wszystkie', { dzial: 'rozklady' }],
+    ['/rozklady?dzial=O%C5%9B%20czasu', { dzial: 'rozklady', rodzaj: 'Oś czasu' }],
+    ['/rozklady?dzial=zapisane', { dzial: 'dziennik' }],
+    ['/symbole', { dzial: 'symbole' }],
+    ['/symbole?kategoria=wszystkie', { dzial: 'symbole' }],
+    ['/symbole?szukaj=w%C4%85%C5%BC', { dzial: 'symbole', szukaj: 'wąż' }],
+    ['/symbole?kategoria=mapa&karta=0-glupiec', { dzial: 'symbole', kategoria: 'mapa', karta: '0-glupiec' }],
+  ] as const) {
+    const [pathname, search = ''] = old.split('?');
+    const [path, query] = movedTarotUrl(pathname, search).split('?');
+    assert.equal(path, '/tarot');
+    assert.deepEqual(Object.fromEntries(new URLSearchParams(query)), now, old);
   }
 });
 

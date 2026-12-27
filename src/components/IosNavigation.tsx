@@ -1,14 +1,17 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { tarotUrl } from '../utils/tarotUrl';
 import { ChevronLeftIcon } from './icons';
 
 /** Główne miejsca dolnego paska; z nich nie ma dokąd wracać. */
-const ROOTS = ['/', '/horoskopy'];
+const ROOTS = ['/', '/tarot', '/horoskopy'];
 
 /** Dokąd wrócić, gdy stronę otwarto wprost z odnośnika. */
 function parentOf(pathname: string): string {
-  if (pathname.startsWith('/karta/')) return '/spis';
   const [, section, page] = pathname.split('/');
+  if (section === 'karta') return tarotUrl('karty');
+  if (section === 'symbole') return tarotUrl('symbole');
+  if (section === 'rozklady') return tarotUrl('rozklady');
   return page ? `/${section}` : '/';
 }
 

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FocusEvent, type PointerEvent } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { CARDS_BY_SLUG } from '../data';
-import { MENU, type MenuItem, type MenuTab } from '../data/menu';
+import { isInTab, MENU, type MenuItem, type MenuTab } from '../data/menu';
 import { collageArt } from '../utils/collageArt';
 
 const OPEN_DELAY = 120;
@@ -37,7 +37,7 @@ export function MegaMenu() {
   const timer = useRef(0);
   const touched = useRef(false);
   const navRef = useRef<HTMLElement>(null);
-  const { key } = useLocation();
+  const { key, pathname } = useLocation();
   const current = useCurrentUrl();
   const isOpen = open !== null;
 
@@ -105,6 +105,7 @@ export function MegaMenu() {
         </li>
         {MENU.map((tab) => {
           const expanded = open?.id === tab.id;
+          const isActive = isInTab(tab, pathname);
           return (
             <li key={tab.id} className={expanded ? 'is-open' : undefined}>
               <span
@@ -114,10 +115,11 @@ export function MegaMenu() {
                   touched.current = e.pointerType !== 'mouse';
                 }}
               >
-                <NavLink
+                <Link
                   to={tab.to}
                   id={`nav-tab-${tab.id}`}
-                  className="nav-link"
+                  className={isActive ? 'nav-link active' : 'nav-link'}
+                  aria-current={isActive ? 'page' : undefined}
                   onClick={(e) => {
                     // Dotyk nie zna najechania, więc pierwsze stuknięcie otwiera panel.
                     if (touched.current && !expanded) {
@@ -128,7 +130,7 @@ export function MegaMenu() {
                   }}
                 >
                   {tab.label}
-                </NavLink>
+                </Link>
                 <button
                   type="button"
                   className="nav-expand"
@@ -233,7 +235,7 @@ export function MobileMegaMenu({ onNavigate }: { onNavigate: () => void }) {
   const current = useCurrentUrl();
   const { pathname } = useLocation();
   const [openTab, setOpenTab] = useState<string | null>(
-    () => MENU.find((tab) => pathname.startsWith(tab.to))?.id ?? null
+    () => MENU.find((tab) => isInTab(tab, pathname))?.id ?? null
   );
   return (
     <ul className="mobile-tabs">
@@ -248,7 +250,7 @@ export function MobileMegaMenu({ onNavigate }: { onNavigate: () => void }) {
           <li key={tab.id}>
             <button
               type="button"
-              className={`mobile-menu-link${pathname.startsWith(tab.to) ? ' active' : ''}`}
+              className={`mobile-menu-link${isInTab(tab, pathname) ? ' active' : ''}`}
               aria-expanded={expanded}
               onClick={() => setOpenTab(expanded ? null : tab.id)}
             >

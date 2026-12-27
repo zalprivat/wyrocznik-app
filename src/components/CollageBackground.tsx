@@ -2,9 +2,16 @@ import type { CSSProperties } from 'react';
 import { useLocation } from 'react-router-dom';
 import { COLLAGES, type Cutout } from '../data/collages';
 import { collageArt } from '../utils/collageArt';
+import { placeOf } from '../utils/tarotUrl';
 
 const REPEAT_EVERY = 2400;
 const REPEATS = 5;
+
+const COLLAGE_OF: Record<string, string> = {
+  '/tarot/karty': 'karty',
+  '/tarot/rozklady': 'rozklady',
+  '/tarot/symbole': 'symbole',
+};
 
 function CutoutImage({ cutout, shift }: { cutout: Cutout; shift?: number }) {
   return (
@@ -31,15 +38,16 @@ function CutoutImage({ cutout, shift }: { cutout: Cutout; shift?: number }) {
 export function CollageBackground({ onCardPage = false }: { onCardPage?: boolean }) {
   const { pathname, search } = useLocation();
   const [, section = '', detail] = pathname.split('/');
-  const id = section === '' ? 'szukaj' : section === 'karta' ? 'spis' : section;
+  // Karty, rozkłady i symbole mają własne tła także jako części zakładki Tarot.
+  const place = placeOf(pathname, search);
+  const id = COLLAGE_OF[place] ?? (section === 'karta' ? 'karty' : section || 'szukaj');
   const collage = COLLAGES[id];
   // Strona karty ma własne tło, więc rysuje kolaż u siebie.
   if (!collage || (section === 'karta') !== onCardPage) return null;
 
   const params = new URLSearchParams(search);
   // Na podstronach i przy wynikach wyszukiwania miejsce obok tytułu zajmuje treść.
-  const hasHead =
-    !detail && !params.has('q') && !params.has('rozklad') && params.get('dzial') !== 'zapisane';
+  const hasHead = !detail && !params.has('q') && !params.has('rozklad');
   const isStart = id === 'szukaj' && hasHead;
 
   return (

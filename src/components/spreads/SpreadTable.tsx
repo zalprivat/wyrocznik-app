@@ -29,6 +29,7 @@ import { SpreadReading, type ReadingTab } from './SpreadReading';
 import { TableControls } from './TableControls';
 import { VariantPicker } from './VariantPicker';
 import { IconField } from '../IconField';
+import { tarotUrl } from '../../utils/tarotUrl';
 
 const DATE = new Intl.DateTimeFormat('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' });
 
@@ -251,7 +252,7 @@ export function SpreadTable({ spread: baseSpread, reading }: SpreadTableProps) {
   function handleDelete() {
     if (!readingId) return;
     deleteReading(readingId);
-    navigate('/rozklady?dzial=zapisane', { replace: true });
+    navigate(tarotUrl('dziennik'), { replace: true });
   }
 
   const pickerEntry = picker && placed[picker.slot.position];
@@ -264,13 +265,13 @@ export function SpreadTable({ spread: baseSpread, reading }: SpreadTableProps) {
           <nav className="breadcrumbs" aria-label="Ścieżka nawigacji">
             <ol>
               <li>
-                <Link to="/rozklady" id="back-to-spreads-list">
+                <Link to={tarotUrl('rozklady')} id="back-to-spreads-list">
                   Rozkłady
                 </Link>
               </li>
               {reading && (
                 <li>
-                  <Link to="/rozklady?dzial=zapisane">Zapisane odczyty</Link>
+                  <Link to={tarotUrl('dziennik')}>Dziennik</Link>
                 </li>
               )}
               <li aria-current="page">{spread.name}</li>

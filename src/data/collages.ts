@@ -38,7 +38,22 @@ export const COLLAGES: Record<string, Collage> = {
       { art: 'iskra', width: 130, y: 1900, side: 'left', inset: 10 },
     ],
   },
-  spis: {
+  tarot: {
+    head: [
+      { art: 'sierp', width: 230, y: -10, side: 'right', inset: 60, turn: -10, compact: 'badge' },
+      { art: 'karty', width: 210, y: 40, side: 'right', inset: 270, turn: -8 },
+      { art: 'gwiazda-zlota', width: 58, y: 20, side: 'right', inset: 300 },
+    ],
+    margins: [
+      { art: 'dlon', width: 210, y: 440, side: 'left', inset: 20, turn: -8 },
+      { art: 'gwiazda', width: 140, y: 720, side: 'right', inset: 0, turn: 10 },
+      { art: 'kula', width: 240, y: 1060, side: 'right', inset: 30 },
+      { art: 'iskra', width: 120, y: 1400, side: 'left', inset: 0 },
+      { art: 'wachlarz', width: 320, y: 1720, side: 'left', inset: 40, turn: -14 },
+      { art: 'gwiazda-zlota', width: 80, y: 2120, side: 'right', inset: 0 },
+    ],
+  },
+  karty: {
     head: [
       { art: 'karty', width: 380, y: -34, side: 'right', inset: 190, turn: 5, compact: 'badge' },
       { art: 'gwiazda-zlota', width: 62, y: 96, side: 'right', inset: 262 },

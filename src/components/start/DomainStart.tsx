@@ -67,7 +67,7 @@ export function DomainStart({ id }: { id: DomainId }) {
             <ul>
               {group.links.map((link) => (
                 <li key={link.to}>
-                  <Link to={link.to} className="domain-link">
+                  <Link to={link.to} state={{ fromMenu: true }} className="domain-link">
                     <span>{link.label}</span>
                     <span className="note">{link.text}</span>
                   </Link>

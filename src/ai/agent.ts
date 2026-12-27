@@ -23,7 +23,11 @@ Twoja rola w tej rozmowie
 
 const APP_MAP = MENU.flatMap((tab) => [
   `${tab.label}: ${tab.to}`,
-  ...tab.sections.map((section) => `- ${section.label} (${section.text}): ${section.to}`),
+  ...tab.sections.flatMap((section) => [
+    `- ${section.label} (${section.text}): ${section.to}`,
+    // W Tarocie pozycje to działy, a nie pojedyncze hasła.
+    ...(tab.id === 'tarot' ? (section.items ?? []).map((item) => `  - ${item.label}: ${item.to}`) : []),
+  ]),
 ]).join('\n');
 
 const NAMES = ALL_CARDS.map((card) => ({

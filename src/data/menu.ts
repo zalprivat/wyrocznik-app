@@ -1,4 +1,3 @@
-import { ALL_CARDS } from './index';
 import { ASPECT_INFO, ASPECT_NOTES, ASTRO_BASICS, ASTRO_TAROT } from './astrology/articles';
 import { PLANET_NAMES, ROMAN, SIGN_NAMES } from './astrology/basics';
 import { HOUSE_ARTICLES } from './astrology/houseLore';
@@ -14,9 +13,9 @@ import { TAROT_SPREADS } from './spreads';
 import { SYMBOL_CATEGORIES, TAROT_SYMBOLS } from './symbols';
 import { SEFIROT } from './treeOfLife';
 import type { SpreadCategory } from '../types/spreads';
-import type { SymbolCategoryId } from '../types/symbols';
 import type { SuitType } from '../types/tarot';
-import { formatCardsPl, SUIT_TABS } from '../utils/cardLabels';
+import { SUIT_TABS } from '../utils/cardLabels';
+import { tarotUrl } from '../utils/tarotUrl';
 
 export interface MenuItem {
   to: string;
@@ -41,6 +40,8 @@ export interface MenuSection {
 export interface MenuTab {
   id: string;
   to: string;
+  /** Podstrony, które należą do zakładki, choć mają własny adres. */
+  paths?: string[];
   label: string;
   /** Nazwa odnośnika do całej zakładki. */
   all: string;
@@ -49,70 +50,96 @@ export interface MenuTab {
   feature: { to: string; title: string; text: string; art: string };
 }
 
-function plural(n: number, one: string, few: string, many: string): string {
-  const m10 = n % 10;
-  const m100 = n % 100;
-  if (n === 1) return `1 ${one}`;
-  return `${n} ${m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? few : many}`;
-}
-
 const chapters = (base: string, sections: KnowledgeSection[]): MenuItem[] =>
   sections.map((section) => ({ to: `${base}&rozdzial=${section.id}`, label: section.title }));
 
-const SUITS: Record<SuitType, { text: string; card: string }> = {
-  major: { text: 'Wielkie tematy i punkty zwrotne', card: '0-glupiec' },
-  wands: { text: 'Ogień: działanie i zapał', card: 'as-bulaw' },
-  cups: { text: 'Woda: uczucia i więzi', card: 'as-kielichow' },
-  swords: { text: 'Powietrze: myśli i słowa', card: 'as-mieczy' },
-  pentacles: { text: 'Ziemia: praca i codzienność', card: 'as-denarow' },
+const SUITS: Record<SuitType, string> = {
+  major: 'Wielkie tematy i punkty zwrotne',
+  wands: 'Ogień: działanie i zapał',
+  cups: 'Woda: uczucia i więzi',
+  swords: 'Powietrze: myśli i słowa',
+  pentacles: 'Ziemia: praca i codzienność',
 };
 
-const SPREADS: Array<{ id: SpreadCategory; text: string; card: string }> = [
-  { id: 'Codzienny wgląd', text: 'Krótkie pytanie na dziś', card: '19-slonce' },
-  { id: 'Decyzja i odpowiedź', text: 'Gdy trzeba wybrać', card: 'dwojka-mieczy' },
-  { id: 'Oś czasu', text: 'Skąd i dokąd zmierza sprawa', card: '10-kolo-fortuny' },
-  { id: 'Diagnoza i rada', text: 'Co się dzieje i co z tym zrobić', card: '9-pustelnik' },
-  { id: 'Relacje i harmonia', text: 'Co dzieje się między ludźmi', card: '6-kochankowie' },
-  { id: 'Duchowość i rozwój', text: 'Praca nad sobą', card: '17-gwiazda' },
-  { id: 'Cykl i przestrzeń', text: 'Rok, dom i przełomy', card: '21-swiat' },
+const SPREADS: Array<{ id: SpreadCategory; text: string }> = [
+  { id: 'Codzienny wgląd', text: 'Krótkie pytanie na dziś' },
+  { id: 'Decyzja i odpowiedź', text: 'Gdy trzeba wybrać' },
+  { id: 'Oś czasu', text: 'Skąd i dokąd zmierza sprawa' },
+  { id: 'Diagnoza i rada', text: 'Co się dzieje i co z tym zrobić' },
+  { id: 'Relacje i harmonia', text: 'Co dzieje się między ludźmi' },
+  { id: 'Duchowość i rozwój', text: 'Praca nad sobą' },
+  { id: 'Cykl i przestrzeń', text: 'Rok, dom i przełomy' },
 ];
-
-const SYMBOL_CARDS: Record<SymbolCategoryId, string> = {
-  postacie: '12-wisielec',
-  zwierzeta: '8-moc',
-  przyroda: '18-ksiezyc',
-  przedmioty: '1-mag',
-  budowle: '16-wieza',
-  znaki: '10-kolo-fortuny',
-  kolory: '14-umiarkowanie',
-  liczby: 'dziesiatka-denarow',
-  zywioly: 'as-kielichow',
-  planety: '19-slonce',
-  zodiak: '17-gwiazda',
-};
 
 /** Stół z trzema kartami, czyli skrót „Postaw tarota”. */
 export const TAROT_URL = '/rozklady?rozklad=co-bylo-co-jest-co-bedzie';
 
 export const MENU: MenuTab[] = [
   {
-    id: 'index',
-    to: '/spis',
-    label: 'Talia',
-    all: 'Cała talia',
-    itemsTitle: 'Wszystkie karty',
-    sections: SUIT_TABS.map(({ id, label }) => ({
-      to: `/spis?grupa=${id}`,
-      label,
-      ...SUITS[id],
-      items: ALL_CARDS.filter((card) => card.suit === id).map((card) => {
-        const to = `/karta/${card.slug}`;
-        if (id === 'major') return { to, label: card.name, mark: card.romanNumeral };
-        // Pod nagłówkiem „Buławy” wystarczy „Dwójka”.
-        const [rank, suffix] = card.name.split(' ');
-        return { to, label: rank, suffix };
-      }),
-    })),
+    id: 'tarot',
+    to: '/tarot',
+    paths: ['/karta', '/rozklady', '/symbole'],
+    label: 'Tarot',
+    all: 'Przegląd tarota',
+    itemsTitle: 'Działy tarota',
+    sections: [
+      {
+        to: tarotUrl('rozklady'),
+        label: 'Rozkłady',
+        text: `${TAROT_SPREADS.length} układy na różne pytania`,
+        card: '10-kolo-fortuny',
+        items: SPREADS.map(({ id, text }) => ({
+          to: tarotUrl('rozklady', { rodzaj: id }),
+          label: id,
+          note: text,
+        })),
+      },
+      {
+        to: tarotUrl('karty'),
+        label: 'Karty',
+        text: 'Cała talia, 78 kart',
+        card: '0-glupiec',
+        items: SUIT_TABS.map(({ id, label }) => ({
+          to: tarotUrl('karty', { grupa: id }),
+          label,
+          note: SUITS[id],
+        })),
+      },
+      {
+        to: tarotUrl('symbole'),
+        label: 'Symbole',
+        text: `Słownik ${TAROT_SYMBOLS.length} haseł`,
+        card: '18-ksiezyc',
+        items: [
+          { to: tarotUrl('symbole', { kategoria: 'mapa' }), label: 'Mapa powiązań' },
+          ...SYMBOL_CATEGORIES.map(({ id, label, isMatch }) => ({
+            to: isMatch
+              ? tarotUrl('symbole', { kategoria: 'odpowiedniki', rozdzial: `heading-${id}` })
+              : tarotUrl('symbole', { kategoria: id }),
+            label,
+          })),
+        ],
+      },
+      {
+        to: tarotUrl('dziennik'),
+        label: 'Dziennik',
+        text: 'Twoje odczyty i notatki',
+        card: '9-pustelnik',
+        items: [
+          { to: tarotUrl('dziennik'), label: 'Zapisane odczyty', note: 'Karty i to, co wraca' },
+          {
+            to: tarotUrl('dziennik', { widok: 'notatki' }),
+            label: 'Karty z notatkami',
+            note: 'Twoje własne znaczenia',
+          },
+          {
+            to: tarotUrl('dziennik', { widok: 'ostatnie' }),
+            label: 'Ostatnio oglądane',
+            note: 'Wróć do przerwanego czytania',
+          },
+        ],
+      },
+    ],
     feature: {
       to: '/wiedza?dzial=droga',
       title: 'Droga Głupca',
@@ -121,60 +148,54 @@ export const MENU: MenuTab[] = [
     },
   },
   {
-    id: 'spreads',
-    to: '/rozklady',
-    label: 'Rozkłady',
-    all: 'Wszystkie rozkłady',
-    itemsTitle: 'Rozkłady kart',
-    sections: SPREADS.map(({ id, text, card }) => ({
-      to: `/rozklady?dzial=${encodeURIComponent(id)}`,
-      label: id,
-      text,
-      card,
-      items: TAROT_SPREADS.filter((spread) => spread.category === id).map((spread) => ({
-        to: `/rozklady?rozklad=${spread.id}`,
-        label: spread.name,
-        note: formatCardsPl(spread.slots.length),
-      })),
-    })),
-    feature: {
-      to: '/rozklady?dzial=zapisane',
-      title: 'Zapisane odczyty',
-      text: 'Wróć do swoich rozkładów i dopisz, co się sprawdziło.',
-      art: 'kula',
-    },
-  },
-  {
-    id: 'symbols',
-    to: '/symbole',
-    label: 'Symbole',
-    all: 'Wszystkie symbole',
-    itemsTitle: 'Słownik symboli',
+    id: 'horoscopes',
+    to: '/horoskopy',
+    label: 'Horoskopy',
+    all: 'Pracownia horoskopów',
+    itemsTitle: 'Szczegóły',
     sections: [
+      { to: '/horoskopy', label: 'Kosmogram', text: 'Koło urodzenia i jego opis', card: '21-swiat' },
       {
-        to: '/symbole?kategoria=mapa',
-        label: 'Mapa powiązań',
-        text: 'Karta i jej symbole na jednym rysunku',
-        card: '13-smierc',
+        to: '/horoskopy?rodzaj=dzien',
+        label: 'Dzień',
+        text: 'Niebo dnia na tle horoskopu',
+        card: '19-slonce',
       },
-      ...SYMBOL_CATEGORIES.map(({ id, label, isMatch }) => {
-        const symbols = TAROT_SYMBOLS.filter((symbol) => symbol.category === id);
-        return {
-          to: isMatch
-            ? `/symbole?kategoria=odpowiedniki&rozdzial=heading-${id}`
-            : `/symbole?kategoria=${id}`,
-          label,
-          text: plural(symbols.length, 'symbol', 'symbole', 'symboli'),
-          card: SYMBOL_CARDS[id],
-          items: symbols.map((symbol) => ({ to: `/symbole/${symbol.id}`, label: symbol.name })),
-        };
-      }),
+      {
+        to: '/horoskopy?rodzaj=okresy',
+        label: 'Okresy',
+        text: 'Droga planet przez twoje domy',
+        card: '10-kolo-fortuny',
+      },
+      {
+        to: '/horoskopy?rodzaj=dwoje',
+        label: 'Dwie osoby',
+        text: 'Dwa horoskopy i wspólna karta',
+        card: 'dwojka-kielichow',
+      },
+      {
+        to: '/horoskopy?rodzaj=punkty',
+        label: 'Punkty',
+        text: 'Vertex, Punkt Szczęścia i węzeł',
+        card: '17-gwiazda',
+      },
+      {
+        to: '/horoskopy?rodzaj=liczby',
+        label: 'Liczby i imię',
+        text: 'Karty i liczby z daty urodzenia',
+        card: '1-mag',
+        items: [
+          { to: '/horoskopy?rodzaj=liczby', label: 'Karty osobowości, duszy i roku' },
+          { to: '/horoskopy?rodzaj=liczby&widok=rytm', label: 'Rytm dni' },
+          { to: '/horoskopy?rodzaj=liczby&widok=imie', label: 'Liczby imienia' },
+        ],
+      },
     ],
     feature: {
-      to: '/wiedza?dzial=drzewo',
-      title: 'Drzewo Życia',
-      text: 'Dziesięć sefir, dwadzieścia dwie ścieżki i miejsce każdej karty.',
-      art: 'dlon',
+      to: '/astrologia?dzial=podstawy',
+      title: 'Jak czytać horoskop',
+      text: 'Z czego się składa, jak jest liczony i jakie ma granice.',
+      art: 'ksiezyc-kula',
     },
   },
   {
@@ -349,57 +370,6 @@ export const MENU: MenuTab[] = [
     },
   },
   {
-    id: 'horoscopes',
-    to: '/horoskopy',
-    label: 'Horoskopy',
-    all: 'Pracownia horoskopów',
-    itemsTitle: 'Szczegóły',
-    sections: [
-      { to: '/horoskopy', label: 'Kosmogram', text: 'Koło urodzenia i jego opis', card: '21-swiat' },
-      {
-        to: '/horoskopy?rodzaj=dzien',
-        label: 'Dzień',
-        text: 'Niebo dnia na tle horoskopu',
-        card: '19-slonce',
-      },
-      {
-        to: '/horoskopy?rodzaj=okresy',
-        label: 'Okresy',
-        text: 'Droga planet przez twoje domy',
-        card: '10-kolo-fortuny',
-      },
-      {
-        to: '/horoskopy?rodzaj=dwoje',
-        label: 'Dwie osoby',
-        text: 'Dwa horoskopy i wspólna karta',
-        card: 'dwojka-kielichow',
-      },
-      {
-        to: '/horoskopy?rodzaj=punkty',
-        label: 'Punkty',
-        text: 'Vertex, Punkt Szczęścia i węzeł',
-        card: '17-gwiazda',
-      },
-      {
-        to: '/horoskopy?rodzaj=liczby',
-        label: 'Liczby i imię',
-        text: 'Karty i liczby z daty urodzenia',
-        card: '1-mag',
-        items: [
-          { to: '/horoskopy?rodzaj=liczby', label: 'Karty osobowości, duszy i roku' },
-          { to: '/horoskopy?rodzaj=liczby&widok=rytm', label: 'Rytm dni' },
-          { to: '/horoskopy?rodzaj=liczby&widok=imie', label: 'Liczby imienia' },
-        ],
-      },
-    ],
-    feature: {
-      to: '/astrologia?dzial=podstawy',
-      title: 'Jak czytać horoskop',
-      text: 'Z czego się składa, jak jest liczony i jakie ma granice.',
-      art: 'ksiezyc-kula',
-    },
-  },
-  {
     id: 'knowledge',
     to: '/wiedza',
     label: 'Wiedza',
@@ -498,3 +468,7 @@ export const MENU: MenuTab[] = [
     },
   },
 ];
+
+/** Czy strona o tym adresie należy do zakładki menu. */
+export const isInTab = ({ to, paths = [] }: MenuTab, pathname: string): boolean =>
+  [to, ...paths].some((path) => pathname === path || pathname.startsWith(`${path}/`));

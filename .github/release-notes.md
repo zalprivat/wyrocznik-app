@@ -2,7 +2,8 @@ Horoskopy w jednym miejscu, strony dziedzin zaczynające się od ciebie i popraw
 
 - Nowy dział Horoskopy: kosmogram, dzień, okresy, dwie osoby, punkty oraz liczby i imię. Koło ma warstwy do włączania i własną tolerancję aspektów
 - Zapisane dane urodzenia od razu dają wyniki. Zmienisz je przyciskiem „Zaktualizuj dane w ustawieniach”
-- Talia, Rozkłady, Symbole, Numerologia, Astrologia i Wiedza zaczynają się od sekcji „U ciebie”
+- Talia, Rozkłady i Symbole są teraz jedną zakładką Tarot. Nowy Dziennik zbiera zapisane odczyty, karty z notatkami i ostatnio oglądane
+- Tarot, Numerologia, Astrologia i Wiedza zaczynają się od sekcji „U ciebie”
 - Lżejsza podpowiedź dnia na stronie głównej
 - Wyszukiwarka znajduje też rozdziały wiedzy, rozkłady i horoskopy
 - Stopka z wersją i aktualizacjami przypięta do dołu okna

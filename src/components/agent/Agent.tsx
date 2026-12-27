@@ -5,6 +5,7 @@ import { useAiChat, type AiQuestion } from '../../ai/chat';
 import { explainPrompt, useExplanation } from '../../ai/explain';
 import { screenTitle } from '../../ai/screen';
 import { topicFor } from '../../data/agent';
+import { placeOf } from '../../utils/tarotUrl';
 import { useSheetDrag } from '../../hooks/useSheetDrag';
 import { openSettings, useSetting } from '../../utils/settings';
 import { AiProblem, AiText, ConnectButton, describePending, SubstituteNote } from '../AiPanel';
@@ -63,7 +64,7 @@ export function Agent() {
   const canExplain = useSetting('explain');
   const { explanation, dismiss } = useExplanation(isShown && canExplain && !isOpen, pathname, search);
   const { nudge, silence } = useNudges(
-    pathname,
+    placeOf(pathname, search),
     isOpen || explanation !== null,
     turns.length > 0
   );
@@ -176,7 +177,7 @@ export function Agent() {
   }
 
   const isTalking = shown.length > 0 || error !== null;
-  const topic = topicFor(pathname).questions;
+  const topic = topicFor(placeOf(pathname, search)).questions;
   const asked = new Set(turns.map((turn) => turn.text));
   const questions = [
     ...(quote

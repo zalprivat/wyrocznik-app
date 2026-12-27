@@ -5,7 +5,7 @@ import { PLANETS_IN_SIGNS } from '../data/astrology/planetsInSigns';
 import { MOON_IN_HOUSES, NUMBER_DAYS } from '../data/daily';
 import type { DomainId } from '../data/domains';
 import { LEARNING_PATHS } from '../data/learning';
-import { MENU } from '../data/menu';
+import { MENU, TAROT_URL } from '../data/menu';
 import { getNumberEntry } from '../data/numerology';
 import { getSpreadById, TAROT_SPREADS } from '../data/spreads';
 import type { TarotSymbol } from '../types/symbols';
@@ -15,7 +15,6 @@ import { formatCardsPl } from './cardLabels';
 import { getRhythm, getYearNumbers } from './numerology';
 import { getPassage } from './personalSky';
 import type { Profile } from './profile';
-import { getReadingStats } from './readingStats';
 import { loadOpenDrafts, loadReadings } from './readings';
 import { getPhaseIndex } from './sky';
 import { getSymbolsForDetail } from './symbolLinks';
@@ -71,124 +70,71 @@ const numberItem = (label: string, value: number, text: string): OwnItem => ({
   figure: String(value),
 });
 
-function deckStart(profile: Profile | null, today: Date): OwnStart {
-  const recent = loadRecentCards()[0];
-  const year = today.getFullYear();
-  return {
-    items: [
-      ...(profile
-        ? [
-            cardItem(profile.numbers.personality, 'Karta osobowości'),
-            cardItem(getYearNumbers(profile.date, year).card, `Karta roku ${year}`),
-            ...(profile.uncertain.has('slonce')
-              ? []
-              : [cardItem(getSignCard(profile.horoscope.planets[0].sign), 'Karta znaku Słońca')]),
-          ]
-        : recent
-          ? [cardItem(recent, 'Ostatnio oglądana')]
-          : []),
-    ],
-    action: profile
-      ? { to: '/astrologia?dzial=tarot', label: 'Wszystkie twoje karty' }
-      : { to: '/spis?grupa=all', label: 'Obejrzyj talię' },
-    missing: 'Podaj datę urodzenia, a zobaczysz tu swoją kartę osobowości, roku i znaku.',
-  };
-}
+/** Pierwszy symbol z obrazu karty, który ma hasło w słowniku. */
+const symbolOf = (card: TarotCard): TarotSymbol | undefined =>
+  card.visualSymbolism.elements.flatMap((element) => getSymbolsForDetail(element.name))[0];
 
-function spreadsStart(today: Date): OwnStart {
+/** Rozpoczęty rozkład, a gdy go nie ma, ostatni odczyt albo rozkład na początek. */
+function spreadItem(): OwnItem {
   const [draft] = loadOpenDrafts(TAROT_SPREADS);
-  const readings = loadReadings();
-  const phase = MOON_PHASES[getPhaseIndex(today)];
-  const back = readings.length > 1 ? getReadingStats(readings).returning[0] : undefined;
-  const last = readings[0];
-  const items: OwnItem[] = [];
   if (draft) {
     const spread = getSpreadById(draft.spreadId)!;
-    items.push({
+    return {
       label: 'Dokończ rozkład',
       title: spread.name,
       text: `Na stole: ${formatCardsPl(draft.placed)} z ${spread.slots.length}.`,
       to: `/rozklady?rozklad=${spread.id}`,
       figure: `${draft.placed}/${spread.slots.length}`,
-    });
-  } else if (last) {
-    items.push({
+    };
+  }
+  const last = loadReadings()[0];
+  if (last) {
+    return {
       label: `Ostatni odczyt, ${DAY.format(new Date(last.savedAt))}`,
       title: last.intention.trim() || getSpreadById(last.spreadId)!.name,
       text: 'Dopisz, co się sprawdziło.',
       to: `/rozklady?rozklad=${last.spreadId}&odczyt=${last.id}`,
-    });
-  } else {
-    items.push({
-      label: 'Na początek',
-      title: 'Wróżba z jednej karty',
-      text: 'Jedno pytanie i jedna karta. Tyle wystarczy na pierwszy raz.',
-      to: '/rozklady?rozklad=wrozba-z-jednej-karty',
-      card: CARDS_BY_SLUG['19-slonce'],
-    });
-  }
-  items.push({
-    label: 'Na dzisiejszy Księżyc',
-    title: phase.name,
-    text: phase.practice,
-    to: '/astrologia?dzial=ksiezyc',
-    card: CARDS_BY_SLUG['18-ksiezyc'],
-  });
-  if (back) {
-    items.push({
-      label: 'Karta, która wraca',
-      title: back.card.name,
-      text: `Pojawiła się w ${back.count} odczytach.`,
-      to: `/karta/${back.card.slug}`,
-      card: back.card,
-    });
+    };
   }
   return {
-    items,
-    action: readings.length
-      ? { to: '/rozklady?dzial=zapisane', label: 'Zapisane odczyty' }
-      : { to: '/rozklady?dzial=Wszystkie', label: 'Wszystkie rozkłady' },
+    label: 'Na początek',
+    title: 'Wróżba z jednej karty',
+    text: 'Jedno pytanie i jedna karta. Tyle wystarczy na pierwszy raz.',
+    to: '/rozklady?rozklad=wrozba-z-jednej-karty',
+    card: CARDS_BY_SLUG['19-slonce'],
   };
 }
 
-/** Pierwszy symbol z obrazu karty, który ma hasło w słowniku i nie padł wcześniej. */
-function symbolOf(card: TarotCard, used: TarotSymbol[]): TarotSymbol | undefined {
-  const symbol = card.visualSymbolism.elements
-    .flatMap((element) => getSymbolsForDetail(element.name))
-    .find((item) => !used.includes(item));
-  if (symbol) used.push(symbol);
-  return symbol;
-}
-
-function symbolsStart(profile: Profile | null): OwnStart {
-  const used: TarotSymbol[] = [];
-  const tally = new Map<TarotCard, number>();
-  for (const { card, count } of getReadingStats(loadReadings().slice(0, 40)).returning) tally.set(card, count);
-  const [often] = [...tally.keys()];
-  const sources: Array<{ label: string; card: TarotCard }> = [
-    ...(profile && !profile.uncertain.has('slonce')
-      ? [{ label: 'W karcie twojego Słońca', card: getSignCard(profile.horoscope.planets[0].sign) }]
-      : []),
-    ...(profile && !profile.uncertain.has('ksiezyc')
-      ? [{ label: 'W karcie twojego Księżyca', card: getSignCard(profile.horoscope.planets[1].sign) }]
-      : []),
-    ...(often
-      ? [{ label: 'W karcie, która do ciebie wraca', card: often }]
-      : profile
-        ? [{ label: 'W karcie twojej osobowości', card: profile.numbers.personality }]
-        : loadRecentCards()
-            .slice(0, 3)
-            .map((card) => ({ label: `Z karty ${card.name}`, card }))),
-  ];
+function tarotStart(profile: Profile | null, today: Date): OwnStart {
+  const year = today.getFullYear();
+  const recent: TarotCard | undefined = loadRecentCards()[0];
+  const own = profile
+    ? cardItem(getYearNumbers(profile.date, year).card, `Karta roku ${year}`)
+    : recent && cardItem(recent, 'Ostatnio oglądana');
+  const source = profile
+    ? profile.uncertain.has('slonce')
+      ? { label: 'Symbol z karty twojej osobowości', card: profile.numbers.personality }
+      : { label: 'Symbol z karty twojego Słońca', card: getSignCard(profile.horoscope.planets[0].sign) }
+    : recent && { label: `Symbol z karty ${recent.name}`, card: recent };
+  const symbol = source && symbolOf(source.card);
   return {
-    items: sources.flatMap(({ label, card }) => {
-      const symbol = symbolOf(card, used);
-      return symbol
-        ? [{ label, title: symbol.name, text: symbol.lead, to: `/symbole/${symbol.id}`, card }]
-        : [];
-    }),
-    action: { to: '/symbole?kategoria=mapa', label: 'Mapa powiązań' },
-    missing: 'Podaj datę urodzenia, a zobaczysz tu symbole ze swoich kart.',
+    items: [
+      spreadItem(),
+      ...(own ? [own] : []),
+      ...(symbol
+        ? [
+            {
+              label: source.label,
+              title: symbol.name,
+              text: symbol.lead,
+              to: `/symbole/${symbol.id}`,
+              card: source.card,
+            },
+          ]
+        : []),
+    ],
+    action: { to: TAROT_URL, label: 'Postaw tarota' },
+    missing: 'Podaj datę urodzenia, a zobaczysz tu swoją kartę roku i symbol ze swojej karty.',
   };
 }
 
@@ -295,12 +241,8 @@ function knowledgeStart(): OwnStart {
 
 export function getOwnStart(id: DomainId, profile: Profile | null, today: Date): OwnStart {
   switch (id) {
-    case 'index':
-      return deckStart(profile, today);
-    case 'spreads':
-      return spreadsStart(today);
-    case 'symbols':
-      return symbolsStart(profile);
+    case 'tarot':
+      return tarotStart(profile, today);
     case 'numerology':
       return numbersStart(profile, today);
     case 'astrology':

@@ -31,6 +31,7 @@ import { useDialogFocus } from '../hooks/useDialogFocus';
 import { IconField } from '../components/IconField';
 import { useToday } from '../utils/today';
 import { rememberCard } from '../utils/visited';
+import { tarotUrl } from '../utils/tarotUrl';
 
 type DetailTab = 'znaczenie' | 'symbolika' | 'droga' | 'korespondencje' | 'archetypy' | 'praktyka';
 
@@ -53,10 +54,16 @@ function TextBlock({ title, children }: { title: string; children: ReactNode }) 
   );
 }
 
+const BACK_TO_TAROT: Record<string, string> = {
+  rozklady: 'Wróć do rozkładów',
+  karty: 'Wróć do talii',
+  symbole: 'Wróć do symboli',
+  dziennik: 'Wróć do dziennika',
+};
+
 function backLabel(url: string): string {
-  if (url.startsWith('/spis')) return 'Wróć do talii';
-  if (url.startsWith('/rozklady')) return 'Wróć do rozkładów';
-  if (url.startsWith('/symbole')) return 'Wróć do symboli';
+  if (url.startsWith('/rozklady')) return 'Wróć do rozkładu';
+  if (url.startsWith('/tarot')) return BACK_TO_TAROT[new URLSearchParams(url.split('?')[1]).get('dzial') ?? ''] ?? 'Wróć do tarota';
   if (url.startsWith('/horoskopy')) return 'Wróć do horoskopów';
   if (url.startsWith('/numerologia')) return 'Wróć do numerologii';
   if (url.startsWith('/astrologia')) return 'Wróć do astrologii';
@@ -299,10 +306,10 @@ export function CardDetailPage() {
           <nav className="breadcrumbs" aria-label="Ścieżka nawigacji">
             <ol>
               <li>
-                <Link to="/spis">Talia</Link>
+                <Link to={tarotUrl('karty')}>Karty</Link>
               </li>
               <li>
-                <Link to={`/spis?grupa=${card.suit}`}>{suitTab?.label ?? card.suitLabel}</Link>
+                <Link to={tarotUrl('karty', { grupa: card.suit })}>{suitTab?.label ?? card.suitLabel}</Link>
               </li>
               <li aria-current="page">{numberedCardName(card)}</li>
             </ol>

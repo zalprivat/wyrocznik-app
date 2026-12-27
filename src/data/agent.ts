@@ -29,7 +29,7 @@ export const ANYWHERE: AgentTopic = {
   questions: [SCREEN, { label: 'Co mogę zrobić w tej aplikacji?' }, { label: 'Od czego zacząć naukę tarota?' }],
 };
 
-const TOPICS: Array<[prefix: string, topic: AgentTopic]> = [
+const TOPICS: Array<[prefix: string | string[], topic: AgentTopic]> = [
   [
     '/karta/',
     {
@@ -46,7 +46,7 @@ const TOPICS: Array<[prefix: string, topic: AgentTopic]> = [
     },
   ],
   [
-    '/spis',
+    '/tarot/karty',
     {
       nudges: [
         { text: 'Jest nas tu 78 i jeden duch. Kogo ci przedstawić?', ask: 'Jak zbudowana jest talia?' },
@@ -60,7 +60,7 @@ const TOPICS: Array<[prefix: string, topic: AgentTopic]> = [
     },
   ],
   [
-    '/rozklady',
+    ['/tarot/rozklady', '/rozklady'],
     {
       nudges: [
         { text: 'Rozkład jazdy wisi na dworcu. Rozkład kart objaśnię ja.', ask: 'Który rozkład wybrać?' },
@@ -76,13 +76,36 @@ const TOPICS: Array<[prefix: string, topic: AgentTopic]> = [
     },
   ],
   [
-    '/symbole',
+    ['/tarot/symbole', '/symbole'],
     {
       nudges: [
         { text: 'Moja stawka za tłumaczenie symboli jest symboliczna. Wynosi zero.', ask: 'Co znaczy ten symbol w kartach?' },
         { text: 'Lew, wąż i pies. Znam tu każdą duszę, objaśnię dowolny znak.', ask: 'Jak czytać symbole na kartach?' },
       ],
       questions: [SCREEN, { label: 'Jak czytać symbole na kartach?' }, { label: 'Które symbole powtarzają się najczęściej?' }],
+    },
+  ],
+  [
+    '/tarot/dziennik',
+    {
+      nudges: [
+        { text: 'Duchy przeszłości to moja specjalność. Przejrzymy dawne odczyty?', ask: 'Co powtarza się w moich odczytach?' },
+      ],
+      questions: [SCREEN, { label: 'Co powtarza się w moich odczytach?' }, { label: 'Jak prowadzić dziennik tarota?' }],
+    },
+  ],
+  [
+    '/tarot',
+    {
+      nudges: [
+        { text: 'Karty na stół! Ja stołu nie utrzymam, ale podpowiem, od czego zacząć.', ask: 'Od czego zacząć naukę tarota?' },
+        { text: 'Masz pytanie, a nie wiesz, jak je zadać? Ubiorę je w słowa. Sam noszę tylko prześcieradło.', ask: 'Pomóż mi ułożyć dobre pytanie' },
+      ],
+      questions: [
+        { label: 'Który rozkład wybrać?' },
+        { label: 'Pomóż mi ułożyć dobre pytanie' },
+        { label: 'Od czego zacząć naukę tarota?' },
+      ],
     },
   ],
   [
@@ -166,5 +189,6 @@ const TOPICS: Array<[prefix: string, topic: AgentTopic]> = [
   ],
 ];
 
+/** `path` pochodzi z `placeOf`, więc wskazuje też część zakładki Tarot. */
 export const topicFor = (path: string): AgentTopic =>
-  TOPICS.find(([prefix]) => path.startsWith(prefix))?.[1] ?? ANYWHERE;
+  TOPICS.find(([prefix]) => [prefix].flat().some((start) => path.startsWith(start)))?.[1] ?? ANYWHERE;

@@ -23,7 +23,7 @@ const a = (chapter: string) => `/astrologia?dzial=podstawy&rozdzial=${chapter}`;
 const n = (tab: string, chapter: string) => `/numerologia?dzial=${tab}&rozdzial=${chapter}`;
 
 export const GLOSSARY: GlossaryEntry[] = [
-  { id: 'arkana', term: 'Arkana', group: 'talia', text: 'Karty tarota. Nazwa pochodzi od łacińskiego słowa arcanum, czyli „tajemnica”. Jedna karta to arkan.', link: { to: '/spis', label: 'Cała talia' } },
+  { id: 'arkana', term: 'Arkana', group: 'talia', text: 'Karty tarota. Nazwa pochodzi od łacińskiego słowa arcanum, czyli „tajemnica”. Jedna karta to arkan.', link: { to: '/tarot?dzial=karty', label: 'Cała talia' } },
   { id: 'wielkie-arkana', term: 'Wielkie Arkana', group: 'talia', text: 'Dwadzieścia dwie karty od Głupca do Świata. Mówią o ważnych tematach i punktach zwrotnych.', link: { to: '/wiedza?dzial=droga', label: 'Droga Głupca' } },
   { id: 'male-arkana', term: 'Małe Arkana', group: 'talia', text: 'Pięćdziesiąt sześć kart w czterech kolorach. Opisują codzienne sytuacje, na które masz duży wpływ.', link: { to: '/numerologia?dzial=siatka', label: 'Siatka kart' } },
   { id: 'kolor', term: 'Kolor, czyli dwór', group: 'talia', text: 'Jedna z czterech części Małych Arkanów: Buławy, Kielichy, Miecze lub Denary. Każda ma swój żywioł i dziedzinę życia.', link: { to: k('czytanie', 'poziomy'), label: 'Cztery poziomy' } },
@@ -33,7 +33,7 @@ export const GLOSSARY: GlossaryEntry[] = [
   { id: 'marsylski', term: 'Tarot marsylski', group: 'talia', text: 'Dawny francuski wzór kart. Małe Arkana pokazują w nim tylko odpowiednią liczbę znaków, bez scen.', link: { to: k('historia', 'trzy-tradycje'), label: 'Trzy tradycje' } },
   { id: 'wyrocznia', term: 'Karty wyroczni', group: 'talia', text: 'Talie o dowolnej liczbie kart i własnych zasadach. Nie są tarotem, choć często leżą obok niego na półce.', link: { to: k('praktyka', 'poznanie-talii'), label: 'Pierwsze spotkanie z talią' } },
 
-  { id: 'rozklad', term: 'Rozkład', group: 'czytanie', text: 'Układ miejsc, z których każde ma własne pytanie. Ta sama karta mówi coś innego w każdym z nich.', link: { to: '/rozklady', label: 'Wszystkie rozkłady' } },
+  { id: 'rozklad', term: 'Rozkład', group: 'czytanie', text: 'Układ miejsc, z których każde ma własne pytanie. Ta sama karta mówi coś innego w każdym z nich.', link: { to: '/tarot?dzial=rozklady', label: 'Wszystkie rozkłady' } },
   { id: 'odczyt', term: 'Odczyt', group: 'czytanie', text: 'Rozmowa o ułożonych kartach: od pierwszego wrażenia do odpowiedzi na pytanie.', link: { to: k('czytanie', 'caly-odczyt'), label: 'Odczyt krok po kroku' } },
   { id: 'pozycja-odwrocona', term: 'Pozycja odwrócona', group: 'czytanie', text: 'Karta leżąca do góry nogami. Zwykle oznacza opóźnienie, nadmiar, brak albo sprawę przeżywaną wewnątrz.', link: { to: k('czytanie', 'odwrocone'), label: 'Cztery metody' } },
   { id: 'sygnifikator', term: 'Sygnifikator', group: 'czytanie', text: 'Karta, która przedstawia osobę pytającą. Wybiera się ją przed losowaniem i kładzie obok lub pośrodku rozkładu.', link: { to: k('czytanie', 'sygnifikator'), label: 'Znajdź kartę osoby' } },

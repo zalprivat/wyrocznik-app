@@ -6,17 +6,17 @@ import { CollageBackground } from './components/CollageBackground';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
+import { OldTarotUrl } from './components/OldTarotUrl';
 import { MenuLanding } from './components/MenuLanding';
 import { AstroDetailPage } from './pages/AstroDetailPage';
 import { AstrologyPage } from './pages/AstrologyPage';
-import { DeckIndexPage } from './pages/DeckIndexPage';
 import { HoroscopesPage } from './pages/HoroscopesPage';
 import { KnowledgePage } from './pages/KnowledgePage';
 import { NumberDetailPage } from './pages/NumberDetailPage';
 import { NumerologyPage } from './pages/NumerologyPage';
 import { SpreadsPage } from './pages/SpreadsPage';
 import { SymbolDetailPage } from './pages/SymbolDetailPage';
-import { SymbolsPage } from './pages/SymbolsPage';
+import { TarotPage } from './pages/TarotPage';
 import { CardDetailPage } from './pages/CardDetailPage';
 import { HomePage } from './pages/HomePage';
 import { SettingsPanel } from './components/SettingsPanel';
@@ -47,9 +47,10 @@ function App() {
       <ErrorBoundary>
         <Routes>
           <Route path="/" element={<HomePage />} />
-          <Route path="/spis" element={<DeckIndexPage />} />
+          <Route path="/tarot" element={<TarotPage />} />
+          <Route path="/spis" element={<OldTarotUrl />} />
           <Route path="/rozklady" element={<SpreadsPage />} />
-          <Route path="/symbole" element={<SymbolsPage />} />
+          <Route path="/symbole" element={<OldTarotUrl />} />
           <Route path="/symbole/:id" element={<SymbolDetailPage />} />
           <Route path="/numerologia" element={<NumerologyPage />} />
           <Route path="/numerologia/:liczba" element={<NumberDetailPage />} />

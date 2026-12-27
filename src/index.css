@@ -947,36 +947,15 @@ a.mega-title:hover,
   font-weight: 400;
 }
 
-.mega-index .mega-groups {
+.mega-tarot .mega-groups {
   display: grid;
-  grid-template-columns: 2fr repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
-.mega-index .mega-group:first-child ul {
-  columns: 2;
-}
-
-.mega-spreads .mega-groups {
-  columns: 3;
-}
-
-.mega-symbols .mega-groups {
-  columns: 6;
-  column-gap: 16px;
-}
-
-.mega-symbols .menu-item {
-  padding-block: 3px;
-}
-
-.mega-symbols .mega-section {
-  grid-template-columns: 22px 1fr;
-  padding-block: 4px;
-}
-
-.mega-symbols .mega-section img {
-  width: 22px;
-  height: 37px;
+.mega-tarot .menu-note,
+.mobile-items .menu-note {
+  display: block;
+  white-space: normal;
 }
 
 .mega-feature {
@@ -1010,9 +989,6 @@ a.mega-title:hover,
     columns: 3;
   }
 
-  .mega-symbols .mega-groups {
-    columns: 5;
-  }
 }
 
 .menu-target {
@@ -2067,7 +2043,7 @@ button:enabled:hover .caption-name {
 }
 
 .settings-grid label:not(.check-label),
-.catalog-filter label,
+.filter-field label,
 .compare-cards label {
   display: block;
   margin-bottom: 6px;
@@ -2186,25 +2162,115 @@ button:enabled:hover .caption-name {
   color: var(--accent-primary);
 }
 
-.catalog-filter {
+.filter-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 16px 32px;
+  gap: 20px 40px;
   padding-top: 32px;
 }
 
-.catalog-filter > div {
-  width: 240px;
+.filter-options {
+  display: flex;
+  flex: 1 1 480px;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-left: -12px;
 }
 
-.catalog-filter .text-link {
-  padding-bottom: 12px;
+.filter-option {
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--ease), color var(--ease);
 }
 
-.catalog-filter + p {
-  margin-top: 40px;
+.filter-option:hover {
+  color: var(--accent-primary);
+}
+
+.filter-option[aria-pressed='true'] {
+  background: var(--bg-wash-lavender);
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.filter-field {
+  width: 200px;
+}
+
+.filter-field.is-phone {
+  display: none;
+}
+
+/* Pięć krótkich zakładek mieści się na telefonie bez przewijania. */
+@media (max-width: 479px) {
+  .tabs:has(> [id^='tarot-tab-']) {
+    gap: 16px;
+    justify-content: space-between;
+  }
+}
+
+.panel-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  padding-top: 32px;
+}
+
+.panel-tools .symbol-search {
+  flex: 1 1 260px;
+  margin-top: 0;
+}
+
+.panel-tools + .filter-bar {
+  padding-top: 20px;
+}
+
+.panel-body {
+  padding-top: 40px;
+}
+
+.panel-body > section + .container {
+  padding-top: 56px;
+}
+
+.panel-body > .reading-stats + .container {
+  padding-top: 0;
+}
+
+.panel-back {
+  align-self: flex-start;
+  margin-bottom: -32px;
+}
+
+.panel-source {
+  margin-top: 56px;
+}
+
+@media (max-width: 767px) {
+  .filter-options.is-long {
+    display: none;
+  }
+
+  .filter-field,
+  .filter-field.is-phone {
+    display: block;
+    flex: 1 1 140px;
+    width: auto;
+  }
+
+  .filter-bar {
+    gap: 16px;
+    padding-top: 24px;
+  }
 }
 
 .saved-readings {

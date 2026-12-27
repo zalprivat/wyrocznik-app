@@ -6,6 +6,7 @@ import { getSymbolById } from '../data/symbols';
 import { formatCardsPl } from '../utils/cardLabels';
 import { getSymbolCategory, getSymbolOccurrences } from '../utils/symbolLinks';
 import type { TarotSymbol } from '../types/symbols';
+import { tarotUrl } from '../utils/tarotUrl';
 
 const INITIAL_CARDS = 8;
 
@@ -26,7 +27,7 @@ export function SymbolDetailPage() {
         <div className="container empty-state">
           <h1>Nie znaleziono symbolu</h1>
           <p>Takiego hasła nie ma w słowniku.</p>
-          <Link to="/symbole" className="btn">
+          <Link to={tarotUrl('symbole')} className="btn">
             Zobacz wszystkie symbole
           </Link>
         </div>
@@ -55,11 +56,11 @@ function SymbolArticle({ symbol }: { symbol: TarotSymbol }) {
           <nav className="breadcrumbs" aria-label="Ścieżka nawigacji">
             <ol>
               <li>
-                <Link to="/symbole">Symbole</Link>
+                <Link to={tarotUrl('symbole')}>Symbole</Link>
               </li>
               <li>
                 <Link
-                  to={`/symbole?kategoria=${category.isMatch ? 'odpowiedniki' : category.id}`}
+                  to={tarotUrl('symbole', { kategoria: category.isMatch ? 'odpowiedniki' : category.id })}
                 >
                   {category.isMatch ? 'Odpowiedniki' : category.label}
                 </Link>

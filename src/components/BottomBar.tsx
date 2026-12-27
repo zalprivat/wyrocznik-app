@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { MENU, TAROT_URL } from '../data/menu';
+import { isInTab, MENU } from '../data/menu';
 import { setMobileMenu, useMobileMenu } from '../utils/mobileMenu';
 import { openSettings, useSettingsOpen } from '../utils/settings';
 import { BookIcon, CardsIcon, SearchIcon, SettingsIcon, WheelIcon } from './icons';
@@ -9,11 +9,8 @@ export function BottomBar() {
   const { pathname, search } = useLocation();
   const isMenuOpen = useMobileMenu();
   const hasSettings = useSettingsOpen();
-  const isTable = pathname === '/rozklady' && search.includes('rozklad=');
-  const isDomain =
-    !isTable &&
-    (pathname.startsWith('/karta') ||
-      MENU.some(({ id, to }) => id !== 'horoscopes' && pathname.startsWith(to)));
+  const tab = MENU.find((item) => isInTab(item, pathname))?.id;
+  const isDomain = tab !== undefined && tab !== 'tarot' && tab !== 'horoscopes';
   const current = (isActive: boolean) => (isActive && !isMenuOpen ? 'page' : undefined);
   const close = () => setMobileMenu(false);
   /** Dotknięcie otwartej już zakładki wraca na górę strony. */
@@ -40,7 +37,7 @@ export function BottomBar() {
         <BookIcon />
         Dziedziny
       </button>
-      <Link to={TAROT_URL} onClick={visit(TAROT_URL)} aria-current={current(isTable)}>
+      <Link to="/tarot" onClick={visit('/tarot')} aria-current={current(tab === 'tarot')}>
         <CardsIcon />
         Tarot
       </Link>

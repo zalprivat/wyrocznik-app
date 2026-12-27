@@ -13,6 +13,8 @@ interface CardGridItemProps {
 
 export function CardGridItem({ result, fromSearch, captionKeyword = false }: CardGridItemProps) {
   const { card, matchedSectionLabel, excerpt, highlightTerms } = result;
+  // Czytnik ekranu nie powtarza nazwy, gdy hasło pod kartą brzmi tak samo.
+  const isNamed = !captionKeyword || card.keywords.upright[0].toLowerCase() === card.name.toLowerCase();
   const [imgSrc, setImgSrc] = useState(card.image);
   const [retried, setRetried] = useState(false);
 
@@ -25,7 +27,7 @@ export function CardGridItem({ result, fromSearch, captionKeyword = false }: Car
     >
       <img
         src={imgSrc}
-        alt={captionKeyword ? card.name : ''}
+        alt={isNamed ? '' : card.name}
         width={300}
         height={500}
         loading="lazy"

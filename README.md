@@ -5,7 +5,8 @@ Polska aplikacja do nauki i czytania tarota. Działa w przeglądarce, jako jeden
 ## Co jest w środku
 
 - **Wyszukiwarka** kart, symboli i haseł. Rozumie polską odmianę, synonimy, brak ogonków i literówki.
-- **Talia:** 78 kart z autorskimi ilustracjami, znaczeniami prostymi i odwróconymi, symboliką, korespondencjami i własnym dziennikiem.
+- **Tarot:** jedna zakładka z przeglądem, rozkładami, kartami, symbolami i dziennikiem.
+- **Karty:** 78 kart z autorskimi ilustracjami, znaczeniami prostymi i odwróconymi, symboliką, korespondencjami i własnym dziennikiem.
 - **Rozkłady:** 32 układy z losowaniem, przewodnikiem, omówieniem i zapisem odczytów. Rozkład *Trzy karty* ma 19 zestawów miejsc do wyboru.
 - **Symbole:** słownik 133 haseł z własnymi ikonami i mapą wspólnych motywów.
 - **Horoskopy:** jedno miejsce na wszystko, co wynika z daty urodzenia: kosmogram z warstwami i tolerancją aspektów, horoskop na wybrany dzień, okresy, dwie osoby, Vertex i Punkt Szczęścia, liczby, rytm dni oraz imię.
