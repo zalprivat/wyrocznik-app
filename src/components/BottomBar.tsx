@@ -16,10 +16,17 @@ export function BottomBar() {
       MENU.some(({ id, to }) => id !== 'horoscopes' && pathname.startsWith(to)));
   const current = (isActive: boolean) => (isActive && !isMenuOpen ? 'page' : undefined);
   const close = () => setMobileMenu(false);
+  /** Dotknięcie otwartej już zakładki wraca na górę strony. */
+  const visit = (to: string) => () => {
+    close();
+    if (pathname + search !== to) return;
+    const isCalm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: isCalm ? 'instant' : 'smooth' });
+  };
 
   return (
     <nav className="bottom-bar" aria-label="Skróty">
-      <Link to="/" onClick={close} aria-current={current(pathname === '/')}>
+      <Link to="/" onClick={visit('/')} aria-current={current(pathname === '/')}>
         <SearchIcon />
         Szukaj
       </Link>
@@ -33,11 +40,11 @@ export function BottomBar() {
         <BookIcon />
         Dziedziny
       </button>
-      <Link to={TAROT_URL} onClick={close} aria-current={current(isTable)}>
+      <Link to={TAROT_URL} onClick={visit(TAROT_URL)} aria-current={current(isTable)}>
         <CardsIcon />
         Tarot
       </Link>
-      <Link to="/horoskopy" onClick={close} aria-current={current(pathname === '/horoskopy')}>
+      <Link to="/horoskopy" onClick={visit('/horoskopy')} aria-current={current(pathname === '/horoskopy')}>
         <WheelIcon />
         Horoskopy
       </Link>

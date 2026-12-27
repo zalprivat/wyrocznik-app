@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ALL_CARDS } from '../data';
+import { isIos } from '../utils/platform';
 import { searchKnowledge, type KnowledgeHit } from '../utils/knowledgeSearch';
 import { normalizePolish, searchCards } from '../utils/search';
 import { searchSymbols } from '../utils/symbolLinks';
@@ -132,7 +133,8 @@ export function HomePage() {
                 }
               }}
               autoComplete="off"
-              autoFocus
+              // Na iPhonie fokus od razu wysuwa klawiaturę i zasłania pół strony.
+              autoFocus={!isIos}
             />
             {query && (
               <button type="button" className="text-btn" onClick={clearQuery}>

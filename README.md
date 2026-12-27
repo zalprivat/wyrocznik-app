@@ -29,7 +29,7 @@ AI jest dodatkiem: bez niego aplikacja działa w całości. Odpowiada Gemini. Ot
 
 ### Na iPhonie
 
-Otwórz w Safari https://zalprivat.github.io/wyrocznik-app/, wybierz „Udostępnij”, a potem „Do ekranu początkowego”. Po pierwszym uruchomieniu aplikacja działa bez internetu.
+Otwórz w Safari https://zalprivat.github.io/wyrocznik-app/, wybierz „Udostępnij”, a potem „Do ekranu początkowego”. Po pierwszym uruchomieniu aplikacja działa bez internetu. Na iPhonie i iPadzie sama włącza układ zbliżony do aplikacji systemowych.
 
 ### Na komputerze
 

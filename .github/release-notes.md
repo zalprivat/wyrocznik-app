@@ -5,6 +5,8 @@ Horoskopy w jednym miejscu, strony dziedzin zaczynające się od ciebie i popraw
 - Talia, Rozkłady, Symbole, Numerologia, Astrologia i Wiedza zaczynają się od sekcji „U ciebie”
 - Lżejsza podpowiedź dnia na stronie głównej
 - Wyszukiwarka znajduje też rozdziały wiedzy, rozkłady i horoskopy
+- Stopka z wersją i aktualizacjami przypięta do dołu okna
+- Układ dla iPhone’a i iPada: przycisk „Wróć” i tytuł w nagłówku, panele zamykane przeciągnięciem w dół, listy z dużymi wierszami
 - Na telefonie dolny pasek z najważniejszymi miejscami, większe pola dotyku i płynniejsze przejścia
 - Vertex liczony po właściwej, zachodniej stronie koła
 - Ostrzeżenie, gdy odczytu nie da się zapisać, i zgodność danych między otwartymi oknami

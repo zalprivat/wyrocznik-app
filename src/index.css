@@ -6478,3 +6478,401 @@ select.field {
     white-space: normal;
   }
 }
+
+/* ---------- Przypięta stopka ---------- */
+
+:root {
+  --footer-height: 0px;
+}
+
+/* Na telefonie dół ekranu zajmuje pasek zakładek, a w niskim oknie liczy się każdy wiersz. */
+@media (min-width: 768px) and (min-height: 520px) {
+  :root {
+    --footer-height: 49px;
+  }
+
+  .site-footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+    margin-top: auto;
+    padding-block: 0;
+    border-top: 1px solid var(--divider-subtle);
+    background: var(--bg-canvas);
+  }
+
+  .footer-inner {
+    min-height: 48px;
+  }
+
+  .footer-update:has(p:not(:empty)) {
+    padding-bottom: 16px;
+  }
+}
+
+@media (min-width: 768px) {
+  .agent {
+    bottom: calc(12px + var(--footer-height) + env(safe-area-inset-bottom));
+  }
+
+  .agent-panel {
+    bottom: calc(20px + var(--footer-height));
+    max-height: min(640px, calc(100dvh - var(--header-height) - var(--footer-height) - 40px));
+  }
+
+  .update-toast {
+    bottom: calc(120px + var(--footer-height));
+  }
+}
+
+/* ---------- iPhone i iPad ----------
+   Układ i zachowania jak w aplikacjach systemu; barwy, kroje i treść zostają wspólne. */
+
+.container,
+.header-inner {
+  padding-right: max(24px, env(safe-area-inset-right));
+  padding-left: max(24px, env(safe-area-inset-left));
+}
+
+[data-platform='ios'] {
+  --header-height: calc(52px + env(safe-area-inset-top));
+
+  body {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :is(a, button, summary, label, select, input) {
+    touch-action: manipulation;
+  }
+
+  :is(button, summary, nav a, .card-link, .deck-link, .own-item, .domain-link, .bottom-bar a) {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  :is(.btn, .text-btn, .icon-btn, .text-link, .ios-back, .own-item, .deck-link, .daily-link):active {
+    opacity: 0.55;
+    transition-duration: 0ms;
+  }
+
+  /* Po dotknięciu stan najechania zostawałby na ekranie. */
+  :is(.domain-link, .big-numbers a:hover .big-number) {
+    translate: none;
+  }
+
+  :is(.own-item, .daily-link):hover .card-img {
+    transform: none;
+  }
+
+  .header-inner {
+    height: calc(var(--header-height) - 1px);
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .brand-logo {
+    height: 24px;
+  }
+}
+
+.ios-back,
+.ios-title,
+.sheet-scrim {
+  display: none;
+}
+
+@media (max-width: 1079px) {
+  [data-platform='ios'] {
+    --bar-height: calc(52px + env(safe-area-inset-bottom));
+    --footer-height: 0px;
+
+    .header-inner {
+      max-width: none;
+      grid-template-columns: minmax(80px, 1fr) minmax(0, auto) minmax(80px, 1fr);
+    }
+
+    .has-back .brand-link {
+      display: none;
+    }
+
+    .ios-back {
+      display: flex;
+      align-items: center;
+      justify-self: start;
+      min-height: 44px;
+      margin-left: -10px;
+      padding-right: 8px;
+      color: var(--accent-primary);
+      font-size: 1rem;
+    }
+
+    .ios-back svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .ios-title {
+      display: block;
+      overflow: hidden;
+      font-weight: 600;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity var(--ease), transform var(--ease);
+    }
+
+    .ios-title.is-shown {
+      opacity: 1;
+      transform: none;
+    }
+
+    .header-actions {
+      grid-column: 3;
+    }
+
+    .header-settings,
+    .menu-toggle {
+      display: none;
+    }
+
+    .theme-toggle {
+      width: 44px;
+      height: 44px;
+      margin-right: -12px;
+    }
+
+    /* Pasek zakładek także na iPadzie. */
+    .bottom-bar {
+      position: fixed;
+      inset: auto 0 0;
+      z-index: 20;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 128px));
+      justify-content: center;
+      height: var(--bar-height);
+      padding: 0 max(4px, env(safe-area-inset-right)) env(safe-area-inset-bottom)
+        max(4px, env(safe-area-inset-left));
+      border-top: 1px solid var(--divider-subtle);
+      background: var(--bg-canvas);
+    }
+
+    .bottom-bar > * {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      color: var(--text-secondary);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      line-height: 1.2;
+    }
+
+    .bottom-bar > *:active {
+      opacity: 0.55;
+    }
+
+    .bottom-bar svg {
+      width: 25px;
+      height: 25px;
+    }
+
+    .bottom-bar :is([aria-current], .is-current) {
+      color: var(--accent-primary);
+    }
+
+    &[data-keyboard] :is(.bottom-bar, .agent) {
+      display: none;
+    }
+
+    .agent {
+      bottom: calc(var(--bar-height) + 10px);
+    }
+
+    .site-footer {
+      position: static;
+      padding-block: 24px calc(var(--bar-height) + 88px);
+      border-top: 0;
+      background: none;
+    }
+
+    .update-toast {
+      bottom: calc(var(--bar-height) + 84px);
+    }
+
+    /* Dziedziny jako arkusz nad paskiem. */
+    .sheet-scrim {
+      position: fixed;
+      inset: 0;
+      display: block;
+      background: color-mix(in srgb, #150c1c 32%, transparent);
+      animation: settings-fade 180ms ease;
+    }
+
+    .mobile-menu {
+      inset: auto 0 var(--bar-height);
+      gap: 8px;
+      max-width: 640px;
+      max-height: calc(100dvh - var(--bar-height) - env(safe-area-inset-top) - 40px);
+      margin-inline: auto;
+      padding: 0 24px 32px;
+      overscroll-behavior: contain;
+      border-radius: 16px 16px 0 0;
+      animation: sheet-in 200ms ease-out;
+    }
+
+    .mobile-tabs {
+      gap: 0;
+    }
+
+    .mobile-menu-link {
+      display: flex;
+      align-items: center;
+      min-height: 52px;
+      font-size: 1.5rem;
+    }
+
+    .mobile-tabs > li + li,
+    .mobile-sections > li + li {
+      border-top: 1px solid var(--divider-subtle);
+    }
+
+    .mobile-sections {
+      margin-bottom: 12px;
+      padding: 0 16px;
+      border-radius: 12px;
+      background: var(--bg-wash-soft);
+    }
+
+    .sheet-head {
+      width: 100%;
+    }
+
+    /* Listy działów jako grupy wierszy, które łatwo trafić palcem. */
+    .domain-groups {
+      gap: 32px;
+    }
+
+    .domain-groups ul {
+      overflow: hidden;
+      border-radius: 12px;
+      background: var(--bg-wash-soft);
+    }
+
+    .domain-groups li + li {
+      margin-left: 16px;
+      border-top: 1px solid var(--divider-subtle);
+    }
+
+    .domain-link {
+      position: relative;
+      justify-content: center;
+      min-height: 60px;
+      padding: 10px 40px 10px 16px;
+    }
+
+    .domain-groups li + li .domain-link {
+      margin-left: -16px;
+    }
+
+    .domain-link:hover {
+      color: inherit;
+    }
+
+    .domain-link:active {
+      background: var(--bg-wash-lavender);
+    }
+
+    .domain-link::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      right: 18px;
+      width: 8px;
+      height: 8px;
+      border: solid var(--text-muted);
+      border-width: 1.5px 1.5px 0 0;
+      transform: translateY(-50%) rotate(45deg);
+    }
+
+    .tab,
+    .studio-kinds a {
+      padding-block: 12px;
+      font-size: 0.9375rem;
+    }
+  }
+}
+
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}
+
+/* Uchwyt i nagłówek arkusza zostają na miejscu, gdy treść się przewija. */
+[data-platform='ios'] .sheet-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  flex: none;
+  padding: 24px 0 8px;
+  background: var(--bg-canvas);
+  touch-action: none;
+}
+
+@media (max-width: 767px) {
+  [data-platform='ios'] {
+    .settings-panel {
+      inset: auto 0 0;
+      width: auto;
+      max-height: calc(100dvh - env(safe-area-inset-top) - 24px);
+      padding-top: 0;
+      border-radius: 16px 16px 0 0;
+      animation-name: sheet-in;
+    }
+
+    .settings-head {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      flex: none;
+      padding: 24px 0 8px;
+      margin-bottom: -24px;
+      background: var(--base-canvas);
+      touch-action: none;
+    }
+
+    .agent-head {
+      padding-top: 22px;
+      touch-action: none;
+    }
+
+    .agent-panel {
+      transition: transform 200ms ease-out;
+    }
+
+    [data-grab]::before {
+      content: '';
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      width: 36px;
+      height: 5px;
+      margin-left: -18px;
+      border-radius: 3px;
+      background: var(--accent-glyph);
+    }
+  }
+}
+
+[data-platform='ios'] :is(.settings-panel, .mobile-menu) {
+  transition: transform 200ms ease-out;
+}

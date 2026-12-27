@@ -14,8 +14,10 @@ import {
 } from '../ai/client';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 import { useDialogFocus } from '../hooks/useDialogFocus';
+import { useSheetDrag } from '../hooks/useSheetDrag';
 import { calculateHoroscope } from '../utils/birthHoroscope';
 import { EMPTY_BIRTH, myBirth, otherBirth } from '../utils/birthMemory';
+import { isIos } from '../utils/platform';
 import { getProfile, useProfile } from '../utils/profile';
 import { saveName, useSavedName } from '../utils/savedName';
 import {
@@ -27,8 +29,10 @@ import {
   useSettingsOpen,
   type Setting,
 } from '../utils/settings';
+import { APP_VERSION, checkForUpdates, edition, useUpdates } from '../utils/updates';
 import { BirthForm } from './BirthForm';
 import { CloseIcon } from './icons';
+import { UpdateStatus } from './UpdateStatus';
 
 export function SettingsPanel() {
   return useSettingsOpen() ? <Panel /> : null;
@@ -40,6 +44,7 @@ function Panel() {
   const hasGhost = useSetting('ghost');
   const panel = useDialogFocus<HTMLElement>(true, closeSettings);
   useBodyScrollLock(true);
+  useSheetDrag(panel, true, closeSettings);
 
   return (
     <div className="settings-layer">
@@ -51,7 +56,7 @@ function Panel() {
         aria-modal="true"
         aria-labelledby="settings-title"
       >
-        <header className="settings-head">
+        <header className="settings-head" data-grab>
           <h2 id="settings-title" className="section-title">
             Ustawienia
           </h2>
@@ -124,8 +129,35 @@ function Panel() {
             </section>
           </>
         )}
+
+        <AppVersion />
       </section>
     </div>
+  );
+}
+
+/** To samo co w stopce, bo na telefonie stopka leży dopiero pod całą treścią. */
+function AppVersion() {
+  const { state } = useUpdates();
+  const isBusy = ['checking', 'downloading', 'installing'].includes(state.kind);
+  return (
+    <section className="settings-group settings-version" aria-labelledby="settings-version">
+      <h3 id="settings-version" className="serif-title">
+        Aplikacja
+      </h3>
+      <p>Wersja {APP_VERSION}</p>
+      {edition && (
+        <button
+          type="button"
+          className="btn"
+          aria-disabled={isBusy}
+          onClick={() => !isBusy && void checkForUpdates()}
+        >
+          {state.kind === 'checking' ? 'Sprawdzam' : 'Sprawdź aktualizacje'}
+        </button>
+      )}
+      {edition && <UpdateStatus state={state} />}
+    </section>
   );
 }
 
@@ -306,7 +338,8 @@ function KeyForm() {
   });
   const input = useRef<HTMLInputElement>(null);
   useEffect(() => {
-    if (openedSection() !== 'top') return;
+    // Na iPhonie klawiatura zasłoniłaby resztę ustawień.
+    if (openedSection() !== 'top' || isIos) return;
     // Panel przy otwarciu sam ustawia fokus na przycisku zamykania, więc pole czeka na swoją kolej.
     const frame = requestAnimationFrame(() => input.current?.focus());
     return () => cancelAnimationFrame(frame);

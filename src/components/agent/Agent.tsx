@@ -5,6 +5,7 @@ import { useAiChat, type AiQuestion } from '../../ai/chat';
 import { explainPrompt, useExplanation } from '../../ai/explain';
 import { screenTitle } from '../../ai/screen';
 import { topicFor } from '../../data/agent';
+import { useSheetDrag } from '../../hooks/useSheetDrag';
 import { openSettings, useSetting } from '../../utils/settings';
 import { AiProblem, AiText, ConnectButton, describePending, SubstituteNote } from '../AiPanel';
 import { AskField } from '../AskField';
@@ -137,6 +138,8 @@ export function Agent() {
     open();
   }
 
+  useSheetDrag(panel, isOpen, close);
+
   if (!isShown) return null;
   if (!isOpen) {
     return (
@@ -196,7 +199,7 @@ export function Agent() {
       aria-label="Rozmowa z duchem Wyrocznika"
       tabIndex={-1}
     >
-      <header className={isTalking ? 'agent-head' : 'agent-head is-empty'}>
+      <header className={isTalking ? 'agent-head' : 'agent-head is-empty'} data-grab>
         {isTalking && (
           <>
             <Ghost isThinking={pending !== null} />
