@@ -92,7 +92,7 @@ export function ElementWheel({ counts }: ElementWheelProps) {
       <div className="text-block" aria-live="polite">
         {current ? (
           <>
-            <h4>{current.pair.join(' i ')}</h4>
+            <h3>{current.pair.join(' i ')}</h3>
             <p className="note">
               {current.relation === 'neutralne'
                 ? 'Są wobec siebie neutralne'

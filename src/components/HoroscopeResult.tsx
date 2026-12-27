@@ -35,9 +35,10 @@ import { Tabs } from './Tabs';
 import { natalPoints } from '../utils/personalSky';
 import { formatOrb, pointInfo } from '../utils/pointInfo';
 import { capitalize } from '../utils/text';
+import { useToday } from '../utils/today';
 
-const CARD_STATE = { fromSearch: '/astrologia', fromLabel: 'Wróć do horoskopu' };
-const BACK_STATE = { backTo: '/astrologia', backLabel: 'Wróć do horoskopu' };
+const CARD_STATE = { fromSearch: '/horoskopy', fromLabel: 'Wróć do horoskopu' };
+const BACK_STATE = { backTo: '/horoskopy', backLabel: 'Wróć do horoskopu' };
 
 const RESULT_TABS = [
   { id: 'planety' as const, label: 'Planety' },
@@ -80,7 +81,7 @@ export function HoroscopeResult({ horoscope, uncertain, requestedSystem }: Horos
         title="Horoskop w skrócie"
         invitation="Główny temat, to, co wspiera, najważniejsze napięcie i jedna podpowiedź na dziś."
         sends="Do AI trafiają położenia planet, z których da się odtworzyć datę urodzenia. Miejscowość nie jest wysyłana."
-        backUrl="/astrologia"
+        backUrl="/horoskopy"
         onFollowUp={() => {
           ai.continueFrom(summary.turns);
           setTab('ai');
@@ -264,7 +265,7 @@ export function HoroscopeResult({ horoscope, uncertain, requestedSystem }: Horos
               ]}
               placeholder="Na przykład: jak rozumieć mojego Saturna?"
               sends="Do AI trafiają położenia planet, z których da się odtworzyć datę urodzenia. Miejscowość nie jest wysyłana."
-              backUrl="/astrologia"
+              backUrl="/horoskopy"
             />
           )}
           {activeTab === 'domy' && (
@@ -465,7 +466,8 @@ function AspectReadings({ horoscope }: { horoscope: Horoscope }) {
 }
 
 function TransitReadings({ horoscope }: { horoscope: Horoscope }) {
-  const [now] = useState(() => getPositions(new Date()));
+  const today = useToday();
+  const now = useMemo(() => getPositions(today), [today]);
   const transits = useMemo(() => {
     return getTransits(now, natalPoints(horoscope));
   }, [horoscope, now]);

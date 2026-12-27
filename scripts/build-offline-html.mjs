@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { withCsp } from '../pwa/csp.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PROJECT_DIR = path.resolve(__dirname, '..');
@@ -95,7 +96,7 @@ ${js}
 `;
 
   fs.mkdirSync(path.dirname(outputPath), { recursive: true });
-  fs.writeFileSync(outputPath, html, 'utf8');
+  fs.writeFileSync(outputPath, withCsp(html), 'utf8');
   const sz = fs.statSync(outputPath).size;
   console.log(`SUCCESS: Wrote ${outputPath} (${(sz / 1024 / 1024).toFixed(2)} MiB, ${cardUrls.length} WebP embedded)`);
 }

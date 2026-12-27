@@ -21,7 +21,7 @@ const parseProgress = (raw: unknown): Progress =>
   raw && typeof raw === 'object'
     ? Object.fromEntries(
         Object.entries(raw).filter(
-          ([slug, level]) => slug in CARDS_BY_SLUG && Number.isInteger(level) && level >= 0
+          ([slug, level]) => Object.hasOwn(CARDS_BY_SLUG, slug) && Number.isInteger(level) && level >= 0
         )
       )
     : {};

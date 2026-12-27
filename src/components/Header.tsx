@@ -1,32 +1,32 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
+import { TAROT_URL } from '../data/menu';
+import { setMobileMenu, useMobileMenu } from '../utils/mobileMenu';
 import { openSettings } from '../utils/settings';
 import { SettingsIcon } from './icons';
 import { Logo } from './Logo';
 import { MegaMenu, MobileMegaMenu } from './MegaMenu';
 import { ThemeToggle } from './ThemeToggle';
 
-const CTA_TARGET = '/rozklady?rozklad=co-bylo-co-jest-co-bedzie';
-
 export function Header() {
-  const [menuOpen, setMenuOpen] = useState(false);
+  const menuOpen = useMobileMenu();
   const { key } = useLocation();
   useBodyScrollLock(menuOpen);
 
   useEffect(() => {
-    setMenuOpen(false);
+    setMobileMenu(false);
   }, [key]);
 
   useEffect(() => {
     if (!menuOpen) return;
     function onKey(e: KeyboardEvent) {
-      if (e.key === 'Escape') setMenuOpen(false);
+      if (e.key === 'Escape') setMobileMenu(false);
     }
     // Panel istnieje tylko na wąskich ekranach — po poszerzeniu okna nie może blokować strony.
-    const wide = window.matchMedia('(min-width: 960px)');
+    const wide = window.matchMedia('(min-width: 1080px)');
     function onWide() {
-      if (wide.matches) setMenuOpen(false);
+      if (wide.matches) setMobileMenu(false);
     }
     window.addEventListener('keydown', onKey);
     wide.addEventListener('change', onWide);
@@ -48,7 +48,7 @@ export function Header() {
         <div className="header-actions">
           <button
             type="button"
-            className="icon-btn"
+            className="icon-btn header-settings"
             aria-label="Ustawienia"
             title="Ustawienia"
             onClick={() => openSettings()}
@@ -56,7 +56,7 @@ export function Header() {
             <SettingsIcon />
           </button>
           <ThemeToggle />
-          <Link to={CTA_TARGET} className="btn header-cta">
+          <Link to={TAROT_URL} className="btn header-cta">
             Postaw tarota
           </Link>
           <button
@@ -64,7 +64,7 @@ export function Header() {
             className="menu-toggle"
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
-            onClick={() => setMenuOpen((open) => !open)}
+            onClick={() => setMobileMenu(!menuOpen)}
           >
             {menuOpen ? 'Zamknij' : 'Menu'}
           </button>
@@ -73,8 +73,8 @@ export function Header() {
 
       {menuOpen && (
         <nav className="mobile-menu" id="mobile-menu" aria-label="Menu">
-          <MobileMegaMenu onNavigate={() => setMenuOpen(false)} />
-          <Link to={CTA_TARGET} className="btn" onClick={() => setMenuOpen(false)}>
+          <MobileMegaMenu onNavigate={() => setMobileMenu(false)} />
+          <Link to={TAROT_URL} className="btn" onClick={() => setMobileMenu(false)}>
             Postaw tarota
           </Link>
         </nav>

@@ -1,16 +1,16 @@
 import { useId } from 'react';
-import { PLANET_NAMES, ROMAN, SIGN_NAMES, type PlanetId } from '../data/astrology/basics';
+import { PLANET_NAMES, ROMAN, SIGN_NAMES } from '../data/astrology/basics';
 import { ASPECT_INFO } from '../data/astrology/articles';
 import { useGlide } from '../hooks/useGlide';
-import { norm360, type Horoscope } from '../utils/astrology';
+import { norm360, type Horoscope, type PlanetPosition } from '../utils/astrology';
 
 const CENTER = 260;
-const R = { outer: 236, sign: 214, ring: 196, planet: 168, house: 124, inner: 108 };
+const R = { sky: 252, outer: 236, sign: 214, ring: 196, planet: 168, house: 124, inner: 108 };
 /** Najmniejszy odstęp podpisów planet w stopniach. */
-const LABEL_GAP = 9;
+const LABEL_GAP = { inside: 9, outside: 6.5 };
 
 /** Rozsuwa podpisy planet stojących blisko siebie, zachowując ich kolejność. */
-function spreadLabels(longitudes: number[]): number[] {
+function spreadLabels(longitudes: number[], minGap: number): number[] {
   const order = longitudes.map((_, i) => i).sort((a, b) => longitudes[a] - longitudes[b]);
   const placed = [...longitudes];
   for (let pass = 0; pass < 60; pass += 1) {
@@ -20,8 +20,8 @@ function spreadLabels(longitudes: number[]): number[] {
       // Różnica ze znakiem: podpisy, które się minęły, dają tu wartość bliską 360.
       const gap = norm360(placed[next] - placed[current]);
       const signed = gap > 350 ? gap - 360 : gap;
-      if (signed < LABEL_GAP - 0.01) {
-        const push = (LABEL_GAP - signed) / 2;
+      if (signed < minGap - 0.01) {
+        const push = (minGap - signed) / 2;
         placed[current] -= push;
         placed[next] += push;
         moved = true;
@@ -32,25 +32,73 @@ function spreadLabels(longitudes: number[]): number[] {
   return placed;
 }
 
+export interface WheelLayers {
+  houses: boolean;
+  harmonious: boolean;
+  tense: boolean;
+  /** Węzeł północny, Czarny Księżyc i Vertex. */
+  points: boolean;
+}
+const ALL_LAYERS: WheelLayers = { houses: true, harmonious: true, tense: true, points: false };
+
 interface AstroWheelProps {
   horoscope: Horoscope;
   /** Opis dla czytników ekranu; mówi też, gdzie są dokładne położenia. */
   label: string;
+  layers?: WheelLayers;
+  /** Planety na zewnętrznym pierścieniu: niebo wybranego dnia albo druga osoba. */
+  outside?: PlanetPosition[] | null;
+}
+
+type PointOn = (longitude: number, radius: number) => { x: number; y: number };
+
+/** Planety nad kołem; kropka stoi dokładnie, a podpis może się odsunąć od sąsiada. */
+function OutsideRing({ planets, point }: { planets: PlanetPosition[]; point: PointOn }) {
+  const { values } = useGlide(
+    planets.map((p) => p.longitude),
+    { ms: 500, circular: true }
+  );
+  const labels = spreadLabels(values, LABEL_GAP.outside);
+  return (
+    <g className="wheel-outside">
+      {planets.map((planet, i) => {
+        const dot = point(values[i], R.outer);
+        const label = point(labels[i], R.sky);
+        return (
+          <g key={planet.id}>
+            <circle cx={dot.x} cy={dot.y} r={2.6} />
+            <text x={label.x} y={label.y}>
+              {PLANET_NAMES[planet.id].short}
+            </text>
+          </g>
+        );
+      })}
+    </g>
+  );
 }
 
 /** Rysunek horoskopu. Zmiana danych obraca koło i przesuwa planety. */
-export function AstroWheel({ horoscope, label }: AstroWheelProps) {
+export function AstroWheel({ horoscope, label, layers = ALL_LAYERS, outside }: AstroWheelProps) {
   const id = useId();
   const { angles, cusps, aspects } = horoscope;
+  const bodies = [
+    ...horoscope.planets.map((p) => ({ short: PLANET_NAMES[p.id].short, longitude: p.longitude })),
+    { short: 'Wę', longitude: horoscope.northNode },
+    { short: 'Li', longitude: horoscope.lilith },
+    { short: 'Vx', longitude: horoscope.vertex ?? 0 },
+  ];
   const {
     values: [start, ...shown],
     isGliding: isTurning,
-  } = useGlide([angles?.ascendant ?? 0, ...horoscope.planets.map((p) => p.longitude)], {
+  } = useGlide([angles?.ascendant ?? 0, ...bodies.map((body) => body.longitude)], {
     ms: 700,
     circular: true,
   });
-  const planets = horoscope.planets.map((planet, i) => ({ ...planet, longitude: shown[i] }));
-  const point = (longitude: number, radius: number) => {
+  const visible = bodies
+    .map((body, i) => ({ ...body, longitude: shown[i], isPoint: i >= horoscope.planets.length }))
+    .filter(({ isPoint, short }) => !isPoint || (layers.points && (short !== 'Vx' || horoscope.vertex !== null)));
+
+  const point: PointOn = (longitude, radius) => {
     const angle = ((180 + longitude - start) * Math.PI) / 180;
     return { x: CENTER + radius * Math.cos(angle), y: CENTER - radius * Math.sin(angle) };
   };
@@ -74,16 +122,28 @@ export function AstroWheel({ horoscope, label }: AstroWheelProps) {
     return `M${from.x} ${from.y}A${radius} ${radius} 0 0 ${isLower ? 0 : 1} ${to.x} ${to.y}`;
   };
 
-  const labels = spreadLabels(planets.map((p) => p.longitude));
-  const longitudeOf = new Map<string, number>(planets.map((p) => [p.id, p.longitude]));
-  const lines = aspects.filter(
-    (aspect) => longitudeOf.has(aspect.a) && longitudeOf.has(aspect.b) && aspect.type !== 'koniunkcja'
+  const labels = spreadLabels(
+    visible.map((body) => body.longitude),
+    LABEL_GAP.inside
   );
+  const longitudeOf = new Map<string, number>(
+    horoscope.planets.map((planet, i) => [planet.id, shown[i]])
+  );
+  const lines = aspects.filter((aspect) => {
+    const { tone } = ASPECT_INFO[aspect.type];
+    return (
+      longitudeOf.has(aspect.a) &&
+      longitudeOf.has(aspect.b) &&
+      aspect.type !== 'koniunkcja' &&
+      (tone === 'napięty' ? layers.tense : layers.harmonious)
+    );
+  });
+  const axisRadius = outside ? 268 : 247;
 
   return (
     <div className="astro-wheel">
       <svg
-        viewBox="0 0 520 520"
+        viewBox="-44 -30 608 580"
         role="img"
         aria-label={label}
         className={isTurning ? 'is-turning' : undefined}
@@ -100,18 +160,22 @@ export function AstroWheel({ horoscope, label }: AstroWheelProps) {
           </g>
         ))}
 
-        {cusps?.map((cusp, i) => {
-          const width = norm360(cusps[(i + 1) % 12] - cusp);
-          const label = point(cusp + width / 2, R.house);
-          return (
-            <g key={i}>
-              <line {...spoke(cusp, R.inner, R.ring)} className="wheel-cusp" />
-              <text x={label.x} y={label.y} className="wheel-house">
-                {ROMAN[i]}
-              </text>
-            </g>
-          );
-        })}
+        {cusps && (
+          <g className={layers.houses ? 'wheel-layer' : 'wheel-layer is-off'}>
+            {cusps.map((cusp, i) => {
+              const width = norm360(cusps[(i + 1) % 12] - cusp);
+              const place = point(cusp + width / 2, R.house);
+              return (
+                <g key={i}>
+                  <line {...spoke(cusp, R.inner, R.ring)} className="wheel-cusp" />
+                  <text x={place.x} y={place.y} className="wheel-house">
+                    {ROMAN[i]}
+                  </text>
+                </g>
+              );
+            })}
+          </g>
+        )}
 
         {lines.map((aspect) => {
           const a = point(longitudeOf.get(aspect.a)!, R.inner);
@@ -135,15 +199,15 @@ export function AstroWheel({ horoscope, label }: AstroWheelProps) {
             { name: 'Asc', longitude: angles.ascendant },
             { name: 'MC', longitude: angles.midheaven },
           ].map((axis) => {
-            const label = point(axis.longitude, 246);
-            const side = (label.x - CENTER) / 246;
+            const place = point(axis.longitude, axisRadius);
+            const side = (place.x - CENTER) / axisRadius;
             return (
               <g key={axis.name}>
                 <line {...spoke(axis.longitude, R.inner, R.ring)} className="wheel-axis" />
                 <line {...spoke(axis.longitude + 180, R.inner, R.ring)} className="wheel-axis" />
                 <text
-                  x={label.x}
-                  y={label.y}
+                  x={place.x}
+                  y={place.y}
                   textAnchor={side < -0.3 ? 'end' : side > 0.3 ? 'start' : 'middle'}
                   className="wheel-axis-name"
                 >
@@ -153,19 +217,21 @@ export function AstroWheel({ horoscope, label }: AstroWheelProps) {
             );
           })}
 
-        {planets.map((planet, i) => {
-          const label = point(labels[i], R.planet);
-          const tick = point(planet.longitude, R.ring);
+        {visible.map((body, i) => {
+          const place = point(labels[i], R.planet);
+          const tick = point(body.longitude, R.ring);
           const end = point(labels[i], R.planet + 14);
           return (
-            <g key={planet.id}>
+            <g key={body.short} className={body.isPoint ? 'wheel-point' : undefined}>
               <line x1={tick.x} y1={tick.y} x2={end.x} y2={end.y} className="wheel-tick" />
-              <text x={label.x} y={label.y} className="wheel-planet">
-                {PLANET_NAMES[planet.id as PlanetId].short}
+              <text x={place.x} y={place.y} className="wheel-planet">
+                {body.short}
               </text>
             </g>
           );
         })}
+
+        {outside && <OutsideRing planets={outside} point={point} />}
       </svg>
     </div>
   );

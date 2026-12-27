@@ -52,7 +52,7 @@ export function KnowledgeSearch() {
                 <Link
                   to={hit.to}
                   state={{
-                    backTo: `/wiedza?szukaj=${encodeURIComponent(query)}`,
+                    backTo: `/wiedza?dzial=start&szukaj=${encodeURIComponent(query)}`,
                     backLabel: 'Wróć do wyników',
                   }}
                   className="symbol-entry"

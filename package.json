@@ -1,14 +1,14 @@
 {
   "name": "wyrocznik",
   "private": true,
-  "version": "1.0.2",
+  "version": "1.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "verify": "npx -y tsx scripts/verify-cards.ts",
+    "verify": "npx -y tsx scripts/verify-cards.ts && npx -y tsx scripts/verify-logic.ts",
     "build:pwa": "tsc -b && vite build --mode pwa",
     "build:offline": "npm run build && node scripts/build-offline-html.mjs"
   },

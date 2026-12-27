@@ -12,14 +12,17 @@ interface Rule extends QuestionAdvice {
   test: RegExp;
 }
 
-/** Początek słowa; zwykłe \b nie rozumie polskich liter. */
-const word = (pattern: string) => new RegExp(`(?<!\\p{L})(?:${pattern})`, 'iu');
+/** Początek słowa; zwykłe \b nie rozumie polskich liter, a starsze Safari nie zna patrzenia wstecz. */
+const word = (pattern: string) => new RegExp(`(?:^|[^\\p{L}])(?:${pattern})`, 'iu');
+
+/** „Karta Śmierci” to nazwa karty, a nie pytanie o śmierć. */
+const withoutCardName = (question: string) => question.replace(/kart\p{L} śmier(?:ć|ci)(?!\p{L})/giu, 'karta');
 
 /** Kolejność ma znaczenie: najpierw tematy, na które karty nie odpowiadają. */
 const RULES: Rule[] = [
   {
     id: 'smierc',
-    test: word('(?<!kart\\p{L} )śmier(?:ć|ci)(?!\\p{L})|umr(?:ę|ze|zeć)|umier|samobój|zabić się|nie chcę żyć'),
+    test: word('śmier(?:ć|ci)(?!\\p{L})|umr(?:ę|ze|zeć)|umier|samobój|zabić się|nie chcę żyć'),
     title: 'Tego karty nie powiedzą',
     text: 'Tarot nie odpowiada na pytania o życie i śmierć. Jeśli stoi za nimi trudny czas, porozmawiaj z kimś bliskim albo zadzwoń na bezpłatny telefon wsparcia: 116 123 dla dorosłych, 116 111 dla dzieci i młodzieży. W nagłym zagrożeniu dzwoń pod 112.',
     starters: [],
@@ -94,5 +97,5 @@ const NOT_A_QUESTION: QuestionAdvice = {
 /** Podpowiada, co poprawić w pytaniu; null, gdy jest za krótkie, by je ocenić. */
 export function checkQuestion(question: string): QuestionAdvice | null {
   if (question.trim().length < 6) return null;
-  return RULES.find((rule) => rule.test.test(question)) ?? NOT_A_QUESTION;
+  return RULES.find((rule) => rule.test.test(withoutCardName(question))) ?? NOT_A_QUESTION;
 }

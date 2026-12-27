@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ROMAN } from '../../data/astrology/basics';
 
-export const BACK = { backTo: '/astrologia?dzial=horoskopy', backLabel: 'Wróć do horoskopów' };
+export const BACK = { backTo: '/horoskopy', backLabel: 'Wróć do horoskopów' };
 
 export function HouseLink({ house }: { house: number }) {
   return (

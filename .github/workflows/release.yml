@@ -9,11 +9,11 @@ on:
       - '[0-9]*'
   workflow_dispatch:
 
+# Zapisywać w repozytorium mogą tylko zadania, które niczego nie budują.
 permissions:
-  contents: write
+  contents: read
 
 env:
-  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   RELEASE_TAG: ${{ github.ref_name }}
 
 jobs:
@@ -28,12 +28,6 @@ jobs:
           for v in "$(jq -r .version package.json)" "$(jq -r .version src-tauri/tauri.conf.json)" "$(sed -n 's/^version = "\(.*\)"/\1/p' src-tauri/Cargo.toml | head -1)"; do
             [ "$v" = "${RELEASE_TAG#v}" ] || { echo "Wersja $v nie pasuje do tagu $RELEASE_TAG" >&2; exit 1; }
           done
-
-      - name: Utwórz wydanie, jeśli jeszcze go nie ma
-        if: github.ref_type == 'tag'
-        run: |
-          gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 ||
-            gh release create "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --title "Wyrocznik ${RELEASE_TAG#v}" --notes-file .github/release-notes.md
 
       - uses: actions/setup-node@v4
         with:
@@ -51,10 +45,6 @@ jobs:
         with:
           name: wyrocznik-offline
           path: wyrocznik-offline.html
-
-      - name: Dołącz wersję offline do wydania
-        if: github.ref_type == 'tag'
-        run: gh release upload "$RELEASE_TAG" wyrocznik-offline.html --repo "$GITHUB_REPOSITORY" --clobber
 
   desktop:
     needs: prepare
@@ -80,15 +70,23 @@ jobs:
           node-version: 22
           cache: npm
 
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: ${{ matrix.name == 'macos' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+      - name: Przygotuj Rust
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          if [ "$RUNNER_OS" = macOS ]; then rustup target add aarch64-apple-darwin x86_64-apple-darwin; fi
 
-      - uses: swatinem/rust-cache@v2
+      - uses: actions/cache@v4
         with:
-          workspaces: './src-tauri -> target'
+          path: |
+            ~/.cargo/registry
+            src-tauri/target
+          key: ${{ matrix.name }}-${{ hashFiles('src-tauri/Cargo.lock') }}
 
       - run: npm ci
+
+      - name: Zainstaluj Tauri w ustalonej wersji
+        run: npm install --no-save --ignore-scripts @tauri-apps/cli@2.13.1
 
       - name: Zbuduj instalator
         env:
@@ -103,7 +101,9 @@ jobs:
             extra=(--config no-updater.json)
             echo "::warning::Brak TAURI_SIGNING_PRIVATE_KEY, wydanie nie będzie zawierać automatycznych aktualizacji."
           fi
-          npx --yes @tauri-apps/cli@2 build ${{ matrix.args }} "${extra[@]}"
+          # Pamięć podręczna może trzymać instalatory poprzedniej wersji.
+          rm -rf src-tauri/target/release/bundle src-tauri/target/*/release/bundle
+          npx --no-install tauri build ${{ matrix.args }} "${extra[@]}"
 
       - name: Zbierz pliki instalatora
         run: |
@@ -119,19 +119,34 @@ jobs:
           name: wyrocznik-${{ matrix.name }}
           path: out
 
-      - name: Dołącz pliki do wydania
-        if: github.ref_type == 'tag'
-        run: gh release upload "$RELEASE_TAG" out/* --repo "$GITHUB_REPOSITORY" --clobber
-
-  updater:
-    needs: desktop
-    if: github.ref_type == 'tag'
+  publish:
+    # Gdy jeden system się nie zbuduje, pozostałe pliki i tak trafiają do wydania.
+    needs: [prepare, desktop]
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && github.ref_type == 'tag' }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
-      - name: Utwórz manifest aktualizacji
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: files
+          pattern: wyrocznik-*
+          merge-multiple: true
+
+      - name: Dołącz pliki do wydania
         run: |
-          mkdir files && gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --pattern '*.sig' --dir files || true
-          if [ -z "$(ls files)" ]; then
+          gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 ||
+            gh release create "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --title "Wyrocznik ${RELEASE_TAG#v}" --notes-file .github/release-notes.md
+          gh release upload "$RELEASE_TAG" files/* --repo "$GITHUB_REPOSITORY" --clobber
+
+      - name: Utwórz manifest aktualizacji
+        if: needs.desktop.result == 'success'
+        run: |
+          if [ -z "$(ls files/*.sig 2>/dev/null)" ]; then
             echo "Brak podpisów, pomijam latest.json."
             exit 0
           fi

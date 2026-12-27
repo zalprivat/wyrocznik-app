@@ -15,6 +15,16 @@ const EMPTY = {
 };
 export type BirthMemory = typeof EMPTY;
 
+/** Uszkodzona strefa czasowa zatrzymałaby każde obliczenie, więc taki zapis się nie liczy. */
+function isTimeZone(name: string): boolean {
+  try {
+    new Intl.DateTimeFormat('en-US', { timeZone: name });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 const FIELDS = Object.keys(EMPTY) as Array<keyof BirthMemory>;
 
 function createBirthStore(storageKey: string) {
@@ -22,7 +32,8 @@ function createBirthStore(storageKey: string) {
     try {
       const raw = JSON.parse(localStorage.getItem(storageKey) ?? 'null') as BirthMemory | null;
       if (!raw || FIELDS.some((name) => typeof raw[name] !== typeof EMPTY[name])) return null;
-      return raw;
+      if (!isTimeZone(raw.timeZone)) return null;
+      return { ...raw, houseSystem: raw.houseSystem === 'znaki' ? 'znaki' : 'placidus' };
     } catch {
       return null;
     }
@@ -36,6 +47,9 @@ function createBirthStore(storageKey: string) {
    */
   let current: BirthMemory = saved ?? EMPTY;
 
+  /** Ostatni zapis się nie udał, bo pamięć jest pełna lub wyłączona. */
+  let isUnsaved = false;
+
   const listeners = new Set<() => void>();
   const notify = () => listeners.forEach((listener) => listener());
   function subscribe(listener: () => void) {
@@ -43,7 +57,16 @@ function createBirthStore(storageKey: string) {
     return () => void listeners.delete(listener);
   }
 
+  // Zmiana w drugim oknie aplikacji.
+  globalThis.window?.addEventListener('storage', ({ key }) => {
+    if (key !== storageKey && key !== null) return;
+    saved = read();
+    current = saved ?? EMPTY;
+    notify();
+  });
+
   return {
+    useUnsaved: () => useSyncExternalStore(subscribe, () => isUnsaved),
     useCurrent: () => useSyncExternalStore(subscribe, () => current),
     useSaved: () => useSyncExternalStore(subscribe, () => saved),
     remember(changes: Partial<BirthMemory>) {
@@ -56,13 +79,11 @@ function createBirthStore(storageKey: string) {
       current = saved;
       try {
         localStorage.setItem(storageKey, JSON.stringify(saved));
+        isUnsaved = false;
       } catch {
+        isUnsaved = true;
         // Bez pamięci przeglądarki dane działają do zamknięcia strony.
       }
-      notify();
-    },
-    restore() {
-      current = saved ?? EMPTY;
       notify();
     },
     forget() {
@@ -83,8 +104,5 @@ export type BirthStore = ReturnType<typeof createBirthStore>;
 export const myBirth = createBirthStore('arkana_birth');
 /** Druga osoba w porównaniach: partner, przyjaciółka, dziecko. */
 export const otherBirth = createBirthStore('arkana_birth_other');
-
-export const isSameBirth = (a: BirthMemory, b: BirthMemory) =>
-  FIELDS.every((name) => a[name] === b[name]);
 
 export const EMPTY_BIRTH: Readonly<BirthMemory> = EMPTY;

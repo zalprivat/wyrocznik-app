@@ -12,6 +12,7 @@ import { KnowledgeArticle } from '../KnowledgeArticle';
 import { MonthGrid } from '../MonthGrid';
 import { PersonalSection } from '../personal/PersonalSection';
 import { MoonDisc } from './MoonDisc';
+import { useDay } from '../../utils/today';
 
 const URL = '/astrologia?dzial=ksiezyc';
 const MONTH = new Intl.DateTimeFormat('pl-PL', { month: 'long', year: 'numeric' });
@@ -23,7 +24,7 @@ const DAY_HOUR = new Intl.DateTimeFormat('pl-PL', {
 });
 
 export function MoonPage() {
-  const [date, setDate] = useState(() => new Date());
+  const [date, setDate] = useDay();
   const [viewed, setViewed] = useState<number | null>(null);
   const moon = useMemo(() => getMoonDay(date), [date]);
   const events = useMemo(() => getMoonEvents(date), [date]);

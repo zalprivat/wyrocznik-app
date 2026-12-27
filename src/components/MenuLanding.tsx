@@ -13,6 +13,9 @@ export function MenuLanding() {
     const chapter = new URLSearchParams(search).get('rozdzial');
     const target = chapter && document.getElementById(chapter);
     if (target) {
+      // Odnośnik do rozdziału ma pokazać jego treść, a nie sam nagłówek.
+      const more = target.parentElement?.querySelector<HTMLDetailsElement>(':scope > .stack > .chapter-more');
+      if (more) more.open = true;
       target.classList.add('menu-target');
       target.tabIndex = -1;
       target.focus({ preventScroll: true });

@@ -16,7 +16,7 @@ type Sample = (
   options: { onText: (part: { text: string }) => void; signal: AbortSignal; cache: boolean }
 ) => Promise<SampleResult>;
 
-const host = (window as { claude?: { use?: (name: string) => Promise<unknown> } }).claude;
+const host = (globalThis as { claude?: { use?: (name: string) => Promise<unknown> } }).claude;
 
 export type AiStatus =
   /** Trwa sprawdzanie, czy strona może użyć konta Claude. */
@@ -188,14 +188,16 @@ const KEEP_WORKING_MS = 10 * 60_000;
 const cleanKey = (key: string) => key.replace(/[^\w.-]/g, '');
 
 /** Sprawdza klucz bezpłatnym zapytaniem i zapamiętuje go na urządzeniu. */
-export async function connectKey(input: string) {
+/** Bez zapamiętania klucz znika po zamknięciu aplikacji i nie trafia do pamięci urządzenia. */
+export async function connectKey(input: string, isKept = true) {
   const key = cleanKey(input);
   const models = await loadModels(key);
   apiKey = key;
   modelList = Promise.resolve(models);
   lastWorking = null;
   try {
-    localStorage.setItem(KEY, key);
+    if (isKept) localStorage.setItem(KEY, key);
+    else localStorage.removeItem(KEY);
   } catch {
     // Klucz działa wtedy do zamknięcia strony.
   }

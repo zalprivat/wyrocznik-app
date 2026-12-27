@@ -19,6 +19,7 @@
   --accent-primary: #7b5ea7;
   --accent-hover: #62468e;
   --accent-glyph: #c4b5dc;
+  --accent-coral: #b34a4f;
 
   --divider-subtle: #eae5f2;
 
@@ -48,6 +49,7 @@
   --accent-primary: #bfa6e8;
   --accent-hover: #d6c5f3;
   --accent-glyph: #67528a;
+  --accent-coral: #f0a08c;
 
   --divider-subtle: #352a49;
 
@@ -1573,49 +1575,6 @@ button:enabled:hover .caption-name {
 
 .definition-sub {
   display: block;
-}
-
-.resonance {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
-.resonance svg {
-  width: 100%;
-  max-width: 440px;
-  height: auto;
-}
-
-.resonance svg text {
-  fill: var(--text-primary);
-  font-size: 15px;
-  dominant-baseline: central;
-}
-
-.radar-grid {
-  fill: none;
-  stroke: var(--divider-subtle);
-}
-
-.radar-shape {
-  fill: var(--accent-primary);
-  fill-opacity: 0.22;
-  stroke: var(--accent-primary);
-  stroke-width: 2;
-  stroke-linejoin: round;
-}
-
-.radar-other {
-  fill: none;
-  stroke: var(--text-primary);
-  stroke-width: 2;
-  stroke-dasharray: 6 5;
-  stroke-linejoin: round;
-}
-
-.radar-dot {
-  fill: var(--accent-primary);
 }
 
 .quote {
@@ -3468,7 +3427,6 @@ button:hover .bar,
   gap: 20px;
 }
 
-.birth-form,
 .birth-section {
   display: flex;
   flex-direction: column;
@@ -3544,13 +3502,6 @@ button:hover .bar,
 
 .passages ~ .two-columns {
   margin-top: 32px;
-}
-
-.sub-tabs {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding-top: 32px;
 }
 
 .other-form {
@@ -3800,59 +3751,7 @@ button:hover .bar,
   }
 }
 
-/* Podpowiedź na dziś pod wyszukiwarką */
-
-.daily-tip {
-  width: 100%;
-  max-width: 520px;
-}
-
-.daily-tip.has-card {
-  display: grid;
-  grid-template-columns: 88px minmax(0, 1fr);
-  gap: 20px;
-  align-items: start;
-}
-
-.daily-tip > div {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.daily-tip .daily-source {
-  font-size: 0.75rem;
-}
-
-.daily-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 24px;
-}
-
 /* ---------- Astrologia ---------- */
-
-.birth-form.horoscope-start {
-  display: grid;
-  grid-template-columns: minmax(0, 344px) minmax(0, 1fr);
-  gap: 48px 80px;
-  align-items: start;
-}
-
-.horoscope-start > div {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.horoscope-start figure {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-  margin: 0;
-}
 
 .horoscope-form {
   display: grid;
@@ -3889,6 +3788,7 @@ select.field {
 }
 
 .check-label,
+.settings-form .check-label,
 .horoscope-form .check-label {
   display: flex;
   align-items: center;
@@ -4192,11 +4092,7 @@ select.field {
   }
 }
 
-@media (max-width: 959px) {
-  .diagram {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
+@media (max-width: 1079px) {
   .header-inner {
     max-width: none;
     padding-inline: 24px;
@@ -4290,6 +4186,12 @@ select.field {
 
   .mobile-menu .btn {
     margin-top: 16px;
+  }
+}
+
+@media (max-width: 959px) {
+  .diagram {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .number-list,
@@ -4396,10 +4298,6 @@ select.field {
     gap: 20px;
   }
 
-  .birth-form.horoscope-start {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .birth-fields {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -4435,6 +4333,16 @@ select.field {
 
   .flat-table tbody th {
     white-space: normal;
+  }
+
+  .flat-table .meta-label {
+    font-size: 0.75rem;
+  }
+
+  .flat-table :is(th, td) {
+    padding-right: 8px;
+    overflow-wrap: anywhere;
+    hyphens: auto;
   }
 
   /* Cztery kolumny nie mieszczą się na telefonie, więc wiersz staje się krótką listą. */
@@ -5365,7 +5273,7 @@ select.field {
   align-self: flex-start;
 }
 
-.settings-form label {
+.settings-form label:not(.check-label) {
   font-weight: 600;
 }
 
@@ -5861,5 +5769,712 @@ select.field {
 
   body:has(.daily-tip) .collage-head .is-right {
     opacity: 0.15;
+  }
+}
+
+/* ---------- Pojawianie się treści ---------- */
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [role='tabpanel'] > *,
+  .studio-main > *,
+  .studio-reading > *,
+  .search-symbols,
+  .daily-link {
+    animation: appear 200ms ease-out;
+  }
+
+  .own-items > li {
+    animation: appear 200ms ease-out backwards;
+  }
+
+  .own-items > li:nth-child(2) {
+    animation-delay: 50ms;
+  }
+
+  .own-items > li:nth-child(3) {
+    animation-delay: 100ms;
+  }
+
+  .mobile-menu {
+    animation: appear 180ms ease-out;
+  }
+
+  /* Rozwijana treść otwiera się płynnie tam, gdzie przeglądarka to potrafi. */
+  @supports (interpolate-size: allow-keywords) {
+    :root {
+      interpolate-size: allow-keywords;
+    }
+
+    details::details-content {
+      height: 0;
+      overflow: clip;
+      transition: height 200ms ease, content-visibility 200ms allow-discrete;
+    }
+
+    details[open]::details-content {
+      height: auto;
+    }
+  }
+}
+
+/* ---------- Podpowiedź dnia ---------- */
+
+.daily-tip {
+  position: relative;
+  width: 100%;
+  max-width: 484px;
+}
+
+.daily-link {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.daily-link .card-img {
+  margin-top: 3px;
+  border-radius: 4px;
+  transition: transform var(--ease);
+}
+
+.daily-link:hover .card-img {
+  transform: translateY(-3px);
+}
+
+.daily-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.daily-title {
+  color: var(--text-primary);
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  transition: color var(--ease);
+}
+
+.daily-link:hover .daily-title {
+  color: var(--accent-primary);
+}
+
+.daily-body {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+}
+
+.daily-text > :is(.note, .daily-title) {
+  padding-right: 40px;
+}
+
+.daily-tip .icon-btn {
+  position: absolute;
+  top: -8px;
+  right: -4px;
+  color: var(--text-muted);
+}
+
+.daily-tip .icon-btn svg {
+  width: 18px;
+  height: 18px;
+  transition: transform 200ms ease;
+}
+
+.daily-tip .icon-btn:hover svg {
+  transform: rotate(60deg);
+}
+
+/* ---------- Początek dziedziny ---------- */
+
+.own-start {
+  margin-top: 32px;
+  padding-block: 40px;
+  background: var(--bg-wash-soft);
+}
+
+.own-start > .container,
+.saved-name {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+.saved-name {
+  gap: 16px;
+}
+
+.own-items {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px 48px;
+  width: 100%;
+}
+
+.own-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.own-item .card-img {
+  width: 76px;
+  transition: transform var(--ease);
+}
+
+.own-item:hover .card-img {
+  transform: translateY(-3px);
+}
+
+.own-figure {
+  min-width: 76px;
+  color: var(--accent-primary);
+  font-family: var(--font-serif);
+  font-size: 3.5rem;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.own-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.own-text:only-child {
+  grid-column: 1 / -1;
+}
+
+.own-title {
+  font-family: var(--font-serif);
+  font-size: 1.375rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  transition: color var(--ease);
+}
+
+.own-item:hover .own-title {
+  color: var(--accent-primary);
+}
+
+.own-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+}
+
+.empty-state .own-actions {
+  justify-content: center;
+}
+
+.domain-groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 48px;
+  padding-block: 56px 72px;
+}
+
+.domain-groups ul {
+  margin-top: 12px;
+}
+
+.domain-link {
+  display: flex;
+  flex-direction: column;
+  padding-block: 10px;
+  font-weight: 500;
+  transition: color var(--ease), translate var(--ease);
+}
+
+.domain-link .note {
+  font-weight: 400;
+}
+
+.domain-link:hover {
+  color: var(--accent-primary);
+  translate: 4px 0;
+}
+
+.chapter-more > summary {
+  color: var(--accent-primary);
+}
+
+/* ---------- Pracownia horoskopów ---------- */
+
+.studio {
+  display: grid;
+  grid-template-columns: 148px minmax(0, 1fr) 264px;
+  gap: 32px 48px;
+  align-items: start;
+  margin-block: 32px 56px;
+}
+
+.studio.is-entry {
+  grid-template-columns: 148px minmax(0, 344px) minmax(0, 1fr);
+}
+
+.studio-kinds {
+  position: relative;
+}
+
+.studio-kinds ul {
+  display: flex;
+  flex-direction: column;
+}
+
+.studio-kinds a {
+  display: block;
+  padding: 9px 0 9px 16px;
+  border-left: 2px solid var(--divider-subtle);
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  transition: color var(--ease), border-color var(--ease);
+}
+
+.studio-kinds a:hover {
+  color: var(--accent-primary);
+}
+
+.studio-kinds [aria-current] {
+  border-left-color: var(--accent-primary);
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.studio-main {
+  min-width: 0;
+}
+
+.studio-wheel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  text-align: center;
+}
+
+.studio-options {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 24px;
+}
+
+.studio-options details > summary {
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+.studio-options details > .settings-field + *,
+.studio-layers + .settings-field {
+  margin-top: 24px;
+}
+
+.studio-layers {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.studio-layers legend {
+  margin-bottom: 4px;
+  padding: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.studio-layers label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-block: 6px;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.studio-layers input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--accent-primary);
+}
+
+.studio-options input[type='range'] {
+  width: 100%;
+  height: 28px;
+  margin: 0;
+  accent-color: var(--accent-primary);
+}
+
+.update-data {
+  align-self: flex-start;
+  padding-inline: 16px;
+  text-align: left;
+}
+
+.birth-entry {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.day-picker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.day-picker-date {
+  min-width: 11em;
+  font-weight: 500;
+  text-align: center;
+}
+
+.day-picker .text-btn {
+  margin-left: 8px;
+}
+
+.day-picker .text-btn:disabled {
+  visibility: hidden;
+}
+
+.wheel-layer,
+.wheel-aspect,
+.wheel-outside {
+  transition: opacity 200ms ease;
+}
+
+.wheel-layer.is-off {
+  opacity: 0;
+}
+
+.wheel-outside circle {
+  fill: var(--accent-coral);
+}
+
+.astro-wheel .wheel-outside text {
+  fill: var(--accent-coral);
+  font-size: 15px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+.astro-wheel .wheel-point .wheel-planet {
+  fill: var(--text-secondary);
+  font-weight: 500;
+}
+
+.studio .wheel-planet {
+  stroke: var(--bg-canvas);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wheel-outside,
+  .wheel-aspect,
+  .wheel-point {
+    animation: appear-still 200ms ease-out;
+  }
+}
+
+@keyframes appear-still {
+  from {
+    opacity: 0;
+  }
+}
+
+.numbers-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.big-numbers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+  gap: 24px 20px;
+}
+
+.big-numbers a {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.big-number {
+  color: var(--accent-primary);
+  font-family: var(--font-serif);
+  font-size: 4rem;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  transition: translate var(--ease);
+}
+
+.big-numbers a:hover .big-number {
+  translate: 0 -3px;
+}
+
+.big-number-label {
+  font-weight: 600;
+}
+
+.choice-list a {
+  display: block;
+  padding-block: 8px;
+  border-bottom: 2px solid transparent;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: color var(--ease), border-color var(--ease);
+}
+
+.choice-list a:hover {
+  color: var(--accent-primary);
+}
+
+.choice-list [aria-current] {
+  border-bottom-color: var(--accent-primary);
+  color: var(--text-primary);
+}
+
+.choice-nav .choice-list {
+  margin-bottom: 0;
+}
+
+.storage-warning {
+  max-width: 60ch;
+  color: var(--accent-coral);
+}
+
+/* ---------- Dolny pasek na telefonie ---------- */
+
+.bottom-bar {
+  display: none;
+}
+
+@media (max-width: 1179px) {
+  .studio {
+    grid-template-columns: minmax(0, 1fr) 264px;
+  }
+
+  .studio.is-entry {
+    grid-template-columns: minmax(0, 344px) minmax(0, 1fr);
+  }
+
+  .studio-kinds {
+    grid-column: 1 / -1;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .studio-kinds ul {
+    flex-direction: row;
+    gap: 28px;
+    width: max-content;
+    min-width: 100%;
+    border-bottom: 1px solid var(--divider-subtle);
+  }
+
+  .studio-kinds a {
+    margin-bottom: -1px;
+    padding: 10px 0;
+    border-bottom: 2px solid transparent;
+    border-left: 0;
+    white-space: nowrap;
+  }
+
+  .studio-kinds [aria-current] {
+    border-bottom-color: var(--accent-primary);
+  }
+}
+
+@media (max-width: 959px) {
+  .own-items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .own-items > li:nth-child(3):last-child {
+    grid-column: 1 / -1;
+  }
+
+  .domain-groups {
+    gap: 40px 32px;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --bar-height: calc(58px + env(safe-area-inset-bottom));
+  }
+
+  .bottom-bar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 20;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    height: var(--bar-height);
+    padding-inline: 4px;
+    padding-bottom: env(safe-area-inset-bottom);
+    border-top: 1px solid var(--divider-subtle);
+    background: var(--bg-canvas);
+  }
+
+  .bottom-bar > * {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    color: var(--text-secondary);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    line-height: 1.2;
+    transition: color var(--ease);
+  }
+
+  .bottom-bar svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .bottom-bar [aria-current],
+  .bottom-bar .is-current {
+    color: var(--accent-primary);
+  }
+
+  .header-settings,
+  .menu-toggle {
+    display: none;
+  }
+
+  .mobile-menu {
+    bottom: var(--bar-height);
+    padding-block: 24px 40px;
+  }
+
+  .agent {
+    bottom: calc(var(--bar-height) + 10px);
+  }
+
+  .site-footer {
+    padding-bottom: calc(var(--bar-height) + 88px);
+  }
+
+  .update-toast {
+    bottom: calc(var(--bar-height) + 84px);
+  }
+
+  .studio,
+  .studio.is-entry {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    margin-top: 16px;
+  }
+
+  .studio-kinds {
+    margin-inline: -24px;
+    padding-inline: 24px;
+  }
+
+  .studio-kinds ul {
+    gap: 24px;
+  }
+
+  .studio.is-entry .studio-main {
+    display: none;
+  }
+
+  .own-start {
+    margin-top: 20px;
+    padding-block: 32px;
+  }
+
+  .own-items,
+  .domain-groups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .own-items > li:nth-child(3):last-child {
+    grid-column: auto;
+  }
+
+  .own-items {
+    gap: 24px;
+  }
+
+  .own-item .card-img,
+  .own-figure {
+    width: 64px;
+    min-width: 64px;
+  }
+
+  .own-figure {
+    font-size: 3rem;
+  }
+
+  .domain-groups {
+    gap: 32px;
+    padding-block: 40px 48px;
+  }
+
+  .domain-link {
+    padding-block: 9px;
+  }
+
+  .big-numbers {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px 16px;
+  }
+
+  .big-number {
+    font-size: 3.25rem;
+  }
+
+  .daily-tip {
+    max-width: none;
+  }
+}
+
+/* Palec potrzebuje większego celu; dopełnienie linku w tekście nie rozsuwa wierszy. */
+@media (pointer: coarse), (max-width: 767px) {
+  .text-link,
+  .text-btn,
+  .breadcrumbs a,
+  summary {
+    padding-block: 5px;
+  }
+
+  input[type='range'] {
+    height: 28px;
+  }
+}
+
+@media (max-width: 479px) {
+  .flat-table tbody th {
+    white-space: normal;
   }
 }

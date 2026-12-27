@@ -29,6 +29,7 @@ const SHARES: Array<{ label: string; test: (card: TarotCard) => boolean }> = [
 
 /** Kolejne miesiące od pierwszego do ostatniego odczytu, najwyżej rok wstecz. */
 function monthSpan(months: string[]): string[] {
+  if (months.length === 0) return [];
   const last = months.reduce((a, b) => (a > b ? a : b));
   const first = months.reduce((a, b) => (a < b ? a : b));
   const [year, month] = last.split('-').map(Number);

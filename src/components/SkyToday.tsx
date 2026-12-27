@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { ASPECT_INFO } from '../data/astrology/articles';
 import { PLANET_NAMES, ROMAN, SIGN_NAMES, retrogradeLabel, type PlanetId } from '../data/astrology/basics';
@@ -6,6 +6,7 @@ import { getPlanetEntry } from '../data/astrology/planets';
 import { formatPosition, getDecan, houseOf } from '../utils/astrology';
 import { useProfile } from '../utils/profile';
 import { getSky } from '../utils/sky';
+import { useDay } from '../utils/today';
 
 const URL = '/astrologia?dzial=niebo';
 const DATE = new Intl.DateTimeFormat('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -18,7 +19,7 @@ const DATE_TIME = new Intl.DateTimeFormat('pl-PL', {
 });
 
 export function SkyToday() {
-  const [date, setDate] = useState(() => new Date());
+  const [date, setDate] = useDay();
   const sky = useMemo(() => getSky(date), [date]);
   const decan = getDecan(sky.positions[0].longitude);
   const cusps = useProfile()?.horoscope.cusps;

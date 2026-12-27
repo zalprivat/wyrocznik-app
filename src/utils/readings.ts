@@ -50,7 +50,8 @@ export function emptyTable(uprightOnly = false): TableState {
 }
 
 const text = (value: unknown) => (typeof value === 'string' ? value : '');
-const known = (slug: unknown): slug is string => typeof slug === 'string' && slug in CARDS_BY_SLUG;
+const known = (slug: unknown): slug is string =>
+  typeof slug === 'string' && Object.hasOwn(CARDS_BY_SLUG, slug);
 
 function parsePlaced(value: unknown): PlacedCardsMap {
   if (!value || typeof value !== 'object') return {};
@@ -143,11 +144,39 @@ export function addReading(spreadId: string, table: TableState): string | null {
   return writeJson(HISTORY_KEY, [reading, ...loadReadings()]) ? id : null;
 }
 
-export const updateReading = (id: string, table: TableState) =>
-  writeJson(
+/** Zwraca `false`, gdy zmian nie udało się zapisać. */
+export function updateReading(id: string, table: TableState): boolean {
+  const readings = loadReadings();
+  if (!readings.some((item) => item.id === id)) return false;
+  return writeJson(
     HISTORY_KEY,
-    loadReadings().map((item) => (item.id === id ? { ...item, ...table } : item))
+    readings.map((item) => (item.id === id ? { ...item, ...table } : item))
   );
+}
+
+/** Woła, gdy ten sam stół zmieniło drugie okno aplikacji. */
+export function watchTable(spreadId: string, readingId: string | undefined, onChange: () => void) {
+  const watched = readingId ? HISTORY_KEY : DRAFT_PREFIX + spreadId;
+  function onStorage({ key }: StorageEvent) {
+    if (key === watched) onChange();
+  }
+  window.addEventListener('storage', onStorage);
+  return () => window.removeEventListener('storage', onStorage);
+}
+
+export interface OpenDraft {
+  spreadId: string;
+  placed: number;
+}
+
+/** Rozkłady zaczęte i niezapisane, od najnowszego. */
+export function loadOpenDrafts(spreads: TarotSpread[]): OpenDraft[] {
+  return spreads
+    .map((spread) => ({ spread, draft: loadDraft(spread) }))
+    .filter(({ draft }) => Object.keys(draft.placed).length > 0)
+    .sort((a, b) => b.draft.startedAt.localeCompare(a.draft.startedAt))
+    .map(({ spread, draft }) => ({ spreadId: spread.id, placed: Object.keys(draft.placed).length }));
+}
 
 export const deleteReading = (id: string) =>
   writeJson(

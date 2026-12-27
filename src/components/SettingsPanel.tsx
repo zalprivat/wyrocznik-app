@@ -298,6 +298,7 @@ function Switch({ name, label, text }: { name: Setting; label: string; text: str
 function KeyForm() {
   const id = useId();
   const [key, setKey] = useState('');
+  const [isKept, setIsKept] = useState(true);
   const [state, setState] = useState<{ busy: boolean; error: string; details: string[] }>({
     busy: false,
     error: '',
@@ -315,7 +316,7 @@ function KeyForm() {
     e.preventDefault();
     setState({ busy: true, error: '', details: [] });
     try {
-      await connectKey(key.trim());
+      await connectKey(key.trim(), isKept);
     } catch (reason) {
       setState({ busy: false, error: describeAiError(reason), details: aiErrorDetails(reason) });
     }
@@ -343,7 +344,16 @@ function KeyForm() {
           value={key}
           onChange={(e) => setKey(e.target.value)}
         />
-        <p className="note">Zostaje w pamięci tego urządzenia. Nie wpisuj go na cudzym komputerze.</p>
+        <label className="check-label">
+          <input type="checkbox" checked={isKept} onChange={(e) => setIsKept(e.target.checked)} />
+          Zapamiętaj na tym urządzeniu
+        </label>
+        <p className="note">
+          {isKept
+            ? 'Klucz zostaje tylko tutaj. Na cudzym komputerze wyłącz zapamiętywanie.'
+            : 'Klucz zniknie po zamknięciu aplikacji.'}{' '}
+          W Google AI Studio ogranicz go do Gemini API i ustaw limit wydatków.
+        </p>
       </div>
       {state.error && (
         <div role="alert" className="text-block">

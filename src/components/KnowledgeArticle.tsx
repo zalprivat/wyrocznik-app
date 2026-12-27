@@ -10,6 +10,17 @@ interface KnowledgeArticleProps {
   tool?: ReactNode;
 }
 
+/** Od tylu znaków rozdział czeka zwinięty pod wstępem. */
+const LONG = 1500;
+
+const isLong = ({ intro, steps, topics, table }: KnowledgeSection) =>
+  Boolean(intro) &&
+  [
+    ...(steps ?? []),
+    ...(topics ?? []).flatMap(({ term, text }) => [term, ...text]),
+    ...(table?.rows ?? []).flat(),
+  ].join(' ').length > LONG;
+
 export function KnowledgeArticle({ section, diagram, tool }: KnowledgeArticleProps) {
   const body = <SectionBody section={section} />;
   return (
@@ -24,6 +35,11 @@ export function KnowledgeArticle({ section, diagram, tool }: KnowledgeArticlePro
         {diagram ? (
           <details className="table-settings">
             <summary>Pokaż jako tekst</summary>
+            {body}
+          </details>
+        ) : isLong(section) && !tool ? (
+          <details className="table-settings chapter-more">
+            <summary>Czytaj rozdział</summary>
             {body}
           </details>
         ) : (

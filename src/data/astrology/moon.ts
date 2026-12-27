@@ -183,6 +183,6 @@ export const MOON_CHAPTERS: KnowledgeSection[] = [
       { term: 'Czarny Księżyc, Lilith', text: ['Miejsce, w którym trudno powiedzieć, czego potrzebujesz. Niewypowiedziana potrzeba zmienia się tam w złość lub zazdrość. Nazwana wprost, przestaje rządzić z ukrycia.'] },
       { term: 'Biały Księżyc, Selene', text: ['Odwrotność Lilith: punkt wsparcia, opisywany jak anioł stróż. Astrologowie liczą go różnie, dlatego aplikacja go nie wyznacza.'] },
     ],
-    link: { to: '/astrologia?dzial=horoskopy&rodzaj=punkty', label: 'Zobacz swoje punkty' },
+    link: { to: '/horoskopy?rodzaj=punkty', label: 'Zobacz swoje punkty' },
   },
 ];

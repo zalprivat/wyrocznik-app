@@ -1,37 +1,30 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BOOKS, NUMBER_DAYS } from '../../data/daily';
 import { getNumberEntry } from '../../data/numerology';
-import { parseBirthDate } from '../../utils/birthDate';
-import { myBirth } from '../../utils/birthMemory';
 import { getRhythm, type BirthDate } from '../../utils/numerology';
 import { capitalize } from '../../utils/text';
 import { DayNav } from '../DayNav';
 import { MonthGrid } from '../MonthGrid';
-import { NeedsBirth } from '../NeedsBirth';
-import { OtherDataNote } from '../OtherDataNote';
 
 const MONTH = new Intl.DateTimeFormat('pl-PL', { month: 'long', year: 'numeric' });
-const BACK = { backTo: '/numerologia?dzial=rytm', backLabel: 'Wróć do rytmu liczb' };
+const BACK = { backTo: '/horoskopy?rodzaj=liczby&widok=rytm', backLabel: 'Wróć do rytmu liczb' };
 
-export function NumberRhythm() {
-  const fields = myBirth.useCurrent();
-  const birth = useMemo(() => parseBirthDate(fields), [fields]);
-  if (!birth) return <NeedsBirth>Do rytmu liczb potrzebna jest data urodzenia.</NeedsBirth>;
-  return <Rhythm birth={birth} />;
+interface NumberRhythmProps {
+  birth: BirthDate;
+  date: Date;
+  onDate: (date: Date) => void;
 }
 
 /** Liczby roku, miesiąca i dnia oraz kalendarz, w którym można szukać dni o wybranej liczbie. */
-function Rhythm({ birth }: { birth: BirthDate }) {
-  const [date, setDate] = useState(() => new Date());
+export function NumberRhythm({ birth, date, onDate }: NumberRhythmProps) {
   const [wanted, setWanted] = useState<number | null>(null);
   const rhythm = getRhythm(birth, date);
 
   return (
     <>
       <section className="container birth-section" aria-labelledby="rhythm-date">
-        <OtherDataNote />
-        <DayNav id="rhythm-date" date={date} onChange={setDate} />
+        <DayNav id="rhythm-date" date={date} onChange={onDate} />
         <div className="day-lead">
           <h3 className="serif-title">
             Dzień {rhythm.day}: {NUMBER_DAYS[rhythm.day].keywords}
@@ -78,7 +71,7 @@ function Rhythm({ birth }: { birth: BirthDate }) {
         </div>
         <MonthGrid
           date={date}
-          onPick={setDate}
+          onPick={onDate}
           cell={(day) => {
             const number = getRhythm(birth, day).day;
             return {

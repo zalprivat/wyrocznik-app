@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import type { Plugin } from 'vite';
+import { withCsp } from './csp.mjs';
 
 const DIR = import.meta.dirname;
 const ICONS = fs.readdirSync(DIR).filter((name) => name.endsWith('.png'));
@@ -58,7 +59,7 @@ export function installable(): Plugin {
     configResolved(config) {
       outDir = path.resolve(config.root, config.build.outDir);
     },
-    transformIndexHtml: (html) => html.replace('</head>', HEAD),
+    transformIndexHtml: { order: 'post', handler: (html) => withCsp(html.replace('</head>', HEAD)) },
     generateBundle(_, bundle) {
       // Strona leży w podkatalogu, więc adresy ilustracji nie mogą zaczynać się od ukośnika.
       for (const file of Object.values(bundle)) {

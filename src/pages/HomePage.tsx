@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ALL_CARDS } from '../data';
-import { searchCards } from '../utils/search';
+import { searchKnowledge, type KnowledgeHit } from '../utils/knowledgeSearch';
+import { normalizePolish, searchCards } from '../utils/search';
 import { searchSymbols } from '../utils/symbolLinks';
 import { CardGridItem } from '../components/CardGridItem';
 import { CardSpiral } from '../components/CardSpiral';
@@ -11,6 +12,8 @@ import { SymbolList } from '../components/SymbolList';
 import { SUIT_TABS } from '../utils/cardLabels';
 import { FieldIcon } from '../components/IconField';
 
+/** Tyle haseł mieści się nad kartami. */
+const TOPICS = 6;
 const SPIRAL_CARDS = ALL_CARDS.filter((card) => card.arcana === 'major');
 
 export function HomePage() {
@@ -66,6 +69,13 @@ export function HomePage() {
 
   const symbols = useMemo(() => (hasQuery ? searchSymbols(query) : []), [hasQuery, query]);
 
+  // Symbole mają na tej stronie własną sekcję.
+  const topics = useMemo(
+    () => (hasQuery ? searchKnowledge(query).filter(({ place }) => place !== 'Symbole') : []),
+    [hasQuery, query]
+  );
+  const named = topics.filter(({ inTitle }) => inTitle);
+
   const groupedSections = useMemo(() => {
     if (!hasQuery) return [];
     return SUIT_TABS.map((sec) => ({
@@ -74,6 +84,15 @@ export function HomePage() {
       items: results.filter((r) => r.card.suit === sec.id),
     })).filter((sec) => sec.items.length > 0);
   }, [hasQuery, results]);
+
+  const isCardName =
+    results[0] && normalizePolish(results[0].card.name).includes(normalizePolish(query).trim());
+  const backState = {
+    fromSearch: currentSearchStr,
+    fromLabel: 'Wróć do wyszukiwarki',
+    backTo: currentSearchStr,
+    backLabel: 'Wróć do wyszukiwarki',
+  };
 
   function clearQuery() {
     setQuery('');
@@ -100,7 +119,10 @@ export function HomePage() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               onKeyDown={(e) => {
-                if (e.key === 'Enter' && hasQuery && results[0]) {
+                if (e.key === 'Enter' && named[0] && !isCardName) {
+                  e.preventDefault();
+                  navigate(named[0].to, { state: backState });
+                } else if (e.key === 'Enter' && hasQuery && results[0]) {
                   e.preventDefault();
                   navigate(`/karta/${results[0].card.slug}`, {
                     state: { fromSearch: currentSearchStr, fromLabel: 'Wróć do wyszukiwarki' },
@@ -125,9 +147,9 @@ export function HomePage() {
           <CardSpiral cards={SPIRAL_CARDS} fromSearch="/" fromLabel="Wróć do wyszukiwarki" />
         )}
 
-        {hasQuery && groupedSections.length === 0 && symbols.length === 0 && (
+        {hasQuery && groupedSections.length === 0 && symbols.length === 0 && topics.length === 0 && (
           <div className="empty-state">
-            <h2>Nie znaleziono pasującej karty</h2>
+            <h2>Nic nie znaleziono</h2>
             <p>
               Brak wyników dla „{query}”. Spróbuj prostszego hasła lub polskiego synonimu (np. „2
               kijów”, „Giermek Monet”, „czarny kot”).
@@ -137,6 +159,8 @@ export function HomePage() {
             </button>
           </div>
         )}
+
+        {named.length > 0 && <Topics hits={named} query={query} total={topics.length} state={backState} />}
 
         {symbols.length > 0 && (
           <section className="search-symbols" aria-labelledby="heading-symbols">
@@ -167,7 +191,46 @@ export function HomePage() {
             ))}
           </div>
         )}
+        {hasQuery && named.length === 0 && topics.length > 0 && (
+          <Topics hits={topics} query={query} total={topics.length} state={backState} />
+        )}
       </div>
     </main>
+  );
+}
+
+interface TopicsProps {
+  hits: KnowledgeHit[];
+  query: string;
+  total: number;
+  state: object;
+}
+
+/** Rozdziały, rozkłady, horoskopy i pojęcia pasujące do hasła. */
+function Topics({ hits, query, total, state }: TopicsProps) {
+  const shown = hits.slice(0, TOPICS);
+  return (
+    <section className="search-symbols" aria-labelledby="heading-topics">
+      <h2 id="heading-topics">Wiedza, rozkłady i horoskopy</h2>
+      <ul className="knowledge-hits">
+        {shown.map((hit) => (
+          <li key={hit.to}>
+            <Link to={hit.to} state={state} className="symbol-entry">
+              <span className="symbol-entry-name">{hit.title}</span>
+              <span className="note">{hit.place}</span>
+              <span>{hit.excerpt}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      {total > shown.length && (
+        <Link
+          to={`/wiedza?dzial=start&szukaj=${encodeURIComponent(query)}`}
+          className="text-link"
+        >
+          Pokaż wszystkie ({total})
+        </Link>
+      )}
+    </section>
   );
 }

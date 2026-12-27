@@ -18,7 +18,7 @@ import { AiPanel } from '../components/AiPanel';
 import { AiSummary } from '../components/AiSummary';
 import { CollageBackground } from '../components/CollageBackground';
 import { CardLink } from '../components/CardLink';
-import { ResonanceShape } from '../components/diagrams/ResonanceShape';
+import { ElementRelations } from '../components/tools/ElementRelations';
 import { CardMap } from '../components/diagrams/SymbolMap';
 import { TreePlace } from '../components/diagrams/TreeOfLife';
 import { Eyebrow } from '../components/Eyebrow';
@@ -29,6 +29,8 @@ import { Tabs } from '../components/Tabs';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 import { useDialogFocus } from '../hooks/useDialogFocus';
 import { IconField } from '../components/IconField';
+import { useToday } from '../utils/today';
+import { rememberCard } from '../utils/visited';
 
 type DetailTab = 'znaczenie' | 'symbolika' | 'droga' | 'korespondencje' | 'archetypy' | 'praktyka';
 
@@ -55,6 +57,7 @@ function backLabel(url: string): string {
   if (url.startsWith('/spis')) return 'Wróć do talii';
   if (url.startsWith('/rozklady')) return 'Wróć do rozkładów';
   if (url.startsWith('/symbole')) return 'Wróć do symboli';
+  if (url.startsWith('/horoskopy')) return 'Wróć do horoskopów';
   if (url.startsWith('/numerologia')) return 'Wróć do numerologii';
   if (url.startsWith('/astrologia')) return 'Wróć do astrologii';
   if (url.startsWith('/wiedza')) return 'Wróć do wiedzy';
@@ -103,7 +106,7 @@ function CardAi({ card, isReversed }: { card: TarotCard; isReversed: boolean }) 
 /** Mówi, dlaczego ta karta należy do osoby, której dane są zapisane. */
 function OwnCard({ card }: { card: TarotCard }) {
   const profile = useProfile();
-  const [today] = useState(() => new Date());
+  const today = useToday();
   if (!profile) return null;
   const roles = getPersonalCards(profile, today)
     .filter((item) => item.card.id === card.id)
@@ -145,15 +148,7 @@ export function CardDetailPage() {
   }, [slug]);
 
   useEffect(() => {
-    if (!card) return;
-    try {
-      const raw = localStorage.getItem('arkana_recent_cards');
-      const prev: string[] = raw ? JSON.parse(raw) : [];
-      const next = [card.slug, ...prev.filter((s) => s !== card.slug)].slice(0, 6);
-      localStorage.setItem('arkana_recent_cards', JSON.stringify(next));
-    } catch {
-      // ignore storage errors
-    }
+    if (card) rememberCard(card.slug);
   }, [card]);
 
   useEffect(() => {
@@ -164,12 +159,15 @@ export function CardDetailPage() {
     const aliasPart = card.alternateNames[0] ? ` (${card.alternateNames[0]})` : '';
     document.title = `${card.name}${aliasPart} — Znaczenie, Symbolika i Interpretacja | Wyrocznik`;
     const metaDesc = document.querySelector('meta[name="description"]');
+    const general = metaDesc?.getAttribute('content') ?? '';
     if (metaDesc) {
       metaDesc.setAttribute(
         'content',
         `Kompleksowe omówienie karty ${card.name} (${card.englishName}): słowa kluczowe, symbolika Rider-Waite-Smith, znaczenie proste i odwrócone, miłość, praca, finanse, kabała i archetypy Junga.`
       );
     }
+    // Opis karty nie może zostać na kolejnych stronach.
+    return () => metaDesc?.setAttribute('content', general);
   }, [card]);
 
   useEffect(() => {
@@ -536,13 +534,8 @@ export function CardDetailPage() {
                   </div>
 
                   <div>
-                    <h2>Rezonans karty</h2>
-                    <p className="note">
-                      {isReversed
-                        ? 'W pozycji odwróconej energia kieruje się do wewnątrz.'
-                        : 'W pozycji prostej energia płynie pełnym nurtem.'}
-                    </p>
-                    <ResonanceShape key={card.slug} card={card} isReversed={isReversed} />
+                    <h2>Żywioł obok innych kart</h2>
+                    <ElementRelations key={card.slug} card={card} />
                   </div>
 
                   {relatedNumerology.length > 0 && (

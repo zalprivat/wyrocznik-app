@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { PLANET_IDS, PLANET_NAMES } from '../../data/astrology/basics';
 import { HOUSE_LORE } from '../../data/astrology/houseLore';
 import { BOOKS, PASSAGES } from '../../data/daily';
@@ -16,10 +16,9 @@ function progressOf({ from, to }: Passage, now: number): number {
   return (now - from.getTime()) / (to.getTime() - from.getTime());
 }
 
-/** Gdzie są teraz wszystkie planety i jak długo tam zostaną. */
-export function HousePassages({ horoscope }: { horoscope: Horoscope }) {
+/** Gdzie są wybranego dnia wszystkie planety i jak długo tam zostaną. */
+export function HousePassages({ horoscope, date: now }: { horoscope: Horoscope; date: Date }) {
   const { cusps } = horoscope;
-  const [now] = useState(() => new Date());
   const passages = useMemo(
     () =>
       cusps
@@ -45,7 +44,7 @@ export function HousePassages({ horoscope }: { horoscope: Horoscope }) {
   return (
     <section className="container birth-section" aria-labelledby="passages">
       <h2 id="passages" className="section-title">
-        Przez które domy idą teraz planety
+        Przez które domy idą planety
       </h2>
       <p>
         Im wolniejsza planeta, tym dłuższy i ważniejszy okres. Dom mówi, której części życia dotyczy.

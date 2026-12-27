@@ -10,6 +10,7 @@ import { CardLink } from '../CardLink';
 import { DiagramCards } from './DiagramCards';
 import { DiagramPanel } from './DiagramPanel';
 import { useDiagramMarks } from './useDiagramMarks';
+import { useToday } from '../../utils/today';
 
 const CENTER = 260;
 const R = { outer: 250, sign: 214, decan: 210, inner: 164 };
@@ -27,7 +28,7 @@ const isoDay = (date: Date) =>
 /** Rok w trzydziestu sześciu dekadach; wybrana stoi u góry. */
 export function DecanWheel() {
   const id = useId();
-  const [now] = useState(() => new Date());
+  const now = useToday();
   const [day, setDay] = useState(() => isoDay(now));
   const today = useMemo(() => decanOn(now), [now]);
   const own = useProfile()?.horoscope.planets[0].longitude;

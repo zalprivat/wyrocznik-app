@@ -8,6 +8,8 @@ import { JOURNEY } from '../data/journey';
 import { KNOWLEDGE, type KnowledgeSection, type KnowledgeTabId } from '../data/knowledge';
 import { ARCANA_FAMILIES, COMPOUND_NUMBERS, NUMBERS } from '../data/numerology';
 import { NUMEROLOGY_BASICS, SPREAD_NUMBERS } from '../data/numerologyArticles';
+import { SPREAD_GUIDES } from '../data/spreadGuides';
+import { TAROT_SPREADS } from '../data/spreads';
 import { TAROT_SYMBOLS } from '../data/symbols';
 import { normalizePolish, stemPolish } from './search';
 
@@ -17,6 +19,8 @@ export interface KnowledgeHit {
   /** Dział, z którego pochodzi hasło. */
   place: string;
   excerpt: string;
+  /** Szukane słowo jest w tytule, a nie tylko w treści. */
+  inTitle: boolean;
 }
 
 interface Entry {
@@ -52,6 +56,12 @@ const TAB_LABELS: Array<[KnowledgeTabId, string]> = [
 ];
 
 const ENTRIES: Entry[] = [
+  ...TAROT_SPREADS.map((spread) => ({
+    to: `/rozklady?rozklad=${spread.id}`,
+    title: spread.name,
+    place: 'Rozkłady',
+    text: [spread.purpose, SPREAD_GUIDES[spread.id].when],
+  })),
   ...GLOSSARY.map((entry) => ({
     to: `/wiedza?dzial=slownik&rozdzial=pojecie-${entry.id}`,
     title: entry.term,
@@ -74,7 +84,7 @@ const ENTRIES: Entry[] = [
     text: [...entry.essence, entry.cycle, entry.suits ?? '', entry.life ?? ''],
   })),
   ...COMPOUND_NUMBERS.map((entry) => ({
-    to: `/numerologia?rozdzial=liczba-${entry.value}`,
+    to: `/numerologia?dzial=liczby&rozdzial=liczba-${entry.value}`,
     title: `${entry.value}: ${entry.title}`,
     place: 'Numerologia',
     text: [entry.text],
@@ -88,37 +98,49 @@ const ENTRIES: Entry[] = [
   ...chapters('/numerologia?dzial=rozklad', 'Numerologia', SPREAD_NUMBERS),
   ...chapters('/numerologia?dzial=podstawy', 'Numerologia', NUMEROLOGY_BASICS),
   {
-    to: '/numerologia?dzial=rytm',
+    to: '/horoskopy?rodzaj=liczby&widok=rytm',
     title: 'Rytm dni',
-    place: 'Numerologia',
+    place: 'Horoskopy',
     text: ['Liczba dnia, miesiąca i roku osobistego oraz kalendarz do szukania dobrego dnia.'],
   },
   {
-    to: '/numerologia?dzial=dwoje',
-    title: 'Liczby dwóch osób',
-    place: 'Numerologia',
-    text: ['Wspólna karta i liczba relacji z dwóch dat urodzenia.'],
+    to: '/horoskopy',
+    title: 'Kosmogram, czyli horoskop urodzeniowy',
+    place: 'Horoskopy',
+    text: ['Koło horoskopu z daty, godziny i miejsca urodzenia: planety, domy, aspekty, ascendent i tranzyty.'],
   },
   {
-    to: '/astrologia?dzial=horoskopy',
+    to: '/horoskopy?rodzaj=liczby',
+    title: 'Twoje karty i liczby',
+    place: 'Horoskopy',
+    text: ['Droga życia, karta osobowości, karta duszy i karta roku z daty urodzenia.'],
+  },
+  {
+    to: '/horoskopy?rodzaj=liczby&widok=imie',
+    title: 'Liczby imienia',
+    place: 'Horoskopy',
+    text: ['Liczba wyrazu, pragnienia i wrażenia z liter imienia i nazwiska.'],
+  },
+  {
+    to: '/horoskopy?rodzaj=dzien',
     title: 'Horoskop na dziś',
     place: 'Horoskopy',
     text: ['Horoskop dnia z danych urodzenia: Księżyc w domach i aspekty szybkich planet.'],
   },
   {
-    to: '/astrologia?dzial=horoskopy&rodzaj=okresy',
+    to: '/horoskopy?rodzaj=okresy',
     title: 'Okresy i przejścia planet przez domy',
     place: 'Horoskopy',
     text: ['Tranzyty przez domy: kiedy planeta weszła do domu i kiedy z niego wyjdzie.'],
   },
   {
-    to: '/astrologia?dzial=horoskopy&rodzaj=dwoje',
+    to: '/horoskopy?rodzaj=dwoje',
     title: 'Porównanie dwóch osób',
     place: 'Horoskopy',
-    text: ['Porównanie horoskopów pary, przyjaciół lub rodziny: synastria, władcy związków, planety w domach.'],
+    text: ['Porównanie horoskopów pary, przyjaciół lub rodziny: synastria, władcy związków, planety w domach, wspólna karta i liczba relacji.'],
   },
   {
-    to: '/astrologia?dzial=horoskopy&rodzaj=punkty',
+    to: '/horoskopy?rodzaj=punkty',
     title: 'Vertex, Antyvertex, Punkt Szczęścia i węzeł północny',
     place: 'Horoskopy',
     text: ['Punkty osobiste horoskopu i półkule: nad horyzontem i pod nim, wschód i zachód.'],
@@ -160,7 +182,16 @@ const ENTRIES: Entry[] = [
   })),
 ];
 
-const wordsOf = (text: string) => normalizePolish(text).split(' ');
+/** Częste odmiany zapisu, których rdzeń różni się od hasła w słowniku. */
+const VARIANTS: Array<[RegExp, string]> = [
+  [/^ascendent/, 'ascendent'],
+  [/^ascedent/, 'ascendent'],
+  [/^medium$|^mc$/, 'medium'],
+];
+const wordsOf = (text: string) =>
+  normalizePolish(text)
+    .split(' ')
+    .map((word) => VARIANTS.find(([pattern]) => pattern.test(word))?.[1] ?? word);
 /** Słowa każdego hasła, policzone przy pierwszym szukaniu. */
 let index: Array<{ entry: Entry; title: string[]; text: string[][] }> | null = null;
 
@@ -234,6 +265,7 @@ export function searchKnowledge(query: string): KnowledgeHit[] {
             to: entry.to,
             title: entry.title,
             place: entry.place,
+            inTitle: inTitle === stems.length,
             excerpt: shorten(entry.text[Math.max(best, 0)] ?? ''),
           },
         },

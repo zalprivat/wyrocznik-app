@@ -1,12 +1,10 @@
-import { useEffect, useState, type ReactNode } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
-import { BirthNumbers } from '../components/BirthNumbers';
+import { useEffect, type ReactNode } from 'react';
+import { Link, Navigate, useSearchParams } from 'react-router-dom';
+import { DomainStart } from '../components/start/DomainStart';
 import { PersonalSection } from '../components/personal/PersonalSection';
 import { NumberGrid } from '../components/diagrams/NumberGrid';
 import { KnowledgeArticle } from '../components/KnowledgeArticle';
 import { Tabs } from '../components/Tabs';
-import { NumberRhythm } from '../components/numbers/NumberRhythm';
-import { PairNumbers } from '../components/numbers/PairNumbers';
 import { NameNumbers } from '../components/tools/NameNumbers';
 import { NumberReducer } from '../components/tools/NumberReducer';
 import {
@@ -23,15 +21,13 @@ import { getArcanumByNumber, getNumberFamily } from '../utils/numerology';
 import { numberIndexRows } from '../utils/personalRows';
 import { getPersonalNumbers, useProfile } from '../utils/profile';
 import { useSavedName } from '../utils/savedName';
+import { useToday } from '../utils/today';
 
 const NUMEROLOGY_TABS = [
+  { id: 'przeglad' as const, label: 'Przegląd' },
   { id: 'liczby' as const, label: 'Liczby' },
   { id: 'siatka' as const, label: 'Siatka kart' },
   { id: 'rodziny' as const, label: 'Rodziny arkanów' },
-  { id: 'twoje' as const, label: 'Twoje liczby' },
-  { id: 'rytm' as const, label: 'Rytm dni' },
-  { id: 'imie' as const, label: 'Imię' },
-  { id: 'dwoje' as const, label: 'Dwie osoby' },
   { id: 'rozklad' as const, label: 'W rozkładzie' },
   { id: 'podstawy' as const, label: 'Podstawy' },
 ];
@@ -44,25 +40,31 @@ const TOOLS: Record<string, ReactNode> = {
 type NumerologyTab = (typeof NUMEROLOGY_TABS)[number]['id'];
 
 const LEADS: Record<NumerologyTab, string> = {
+  przeglad: 'Co liczby mówią o kartach, dniach i tobie.',
   liczby: 'Liczba mówi, na jakim etapie jest sprawa. Kolor mówi, której części życia dotyczy.',
   siatka:
     'Czterdzieści kart liczbowych naraz. Wybierz liczbę, by porównać kolory, albo kolor, by przejść jego drogę.',
   rodziny:
     'Wielkie Arkana, których numery po redukcji dają tę samą cyfrę, mają wspólne zadanie i różne sposoby jego wykonania.',
-  twoje: 'Karta osobowości, karta duszy i karta roku, wyliczone z daty urodzenia.',
-  rytm: 'Liczba dnia, miesiąca i roku. Sprawdź dziś albo poszukaj dnia pasującego do planów.',
-  imie: 'Trzy liczby ukryte w literach i ich związek z drogą życia.',
-  dwoje: 'Dwie daty urodzenia, wspólna karta i liczba relacji.',
   rozklad: 'Co mówią powtórzenia, ciągi, braki i suma, gdy karty leżą już na stole.',
   podstawy: 'Zasady redukcji, liczby mistrzowskie, karty dworskie, historia i granice tej metody.',
+};
+
+/** Działy przeniesione do Horoskopów; stare adresy nadal działają. */
+const MOVED: Record<string, string> = {
+  twoje: '/horoskopy?rodzaj=liczby',
+  rytm: '/horoskopy?rodzaj=liczby&widok=rytm',
+  imie: '/horoskopy?rodzaj=liczby&widok=imie',
+  dwoje: '/horoskopy?rodzaj=dwoje',
 };
 
 export function NumerologyPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const requested = searchParams.get('dzial');
   const activeTab: NumerologyTab =
-    NUMEROLOGY_TABS.find((tab) => tab.id === requested)?.id ?? 'liczby';
-  const currentUrl = activeTab === 'liczby' ? '/numerologia' : `/numerologia?dzial=${activeTab}`;
+    NUMEROLOGY_TABS.find((tab) => tab.id === requested)?.id ??
+    (searchParams.has('rozdzial') ? 'liczby' : 'przeglad');
+  const currentUrl = activeTab === 'przeglad' ? '/numerologia' : `/numerologia?dzial=${activeTab}`;
 
   useEffect(() => {
     document.title = 'Numerologia | Wyrocznik';
@@ -77,6 +79,8 @@ export function NumerologyPage() {
     }
   }, [currentUrl]);
 
+  if (requested && Object.hasOwn(MOVED, requested)) return <Navigate to={MOVED[requested]} replace />;
+
   return (
     <main className="page detail-page">
       <div className="container">
@@ -87,7 +91,7 @@ export function NumerologyPage() {
         <Tabs
           items={NUMEROLOGY_TABS}
           value={activeTab}
-          onChange={(id) => setSearchParams(id === 'liczby' ? {} : { dzial: id }, { replace: true })}
+          onChange={(id) => setSearchParams(id === 'przeglad' ? {} : { dzial: id }, { replace: true })}
           label="Działy numerologii"
           idPrefix="numerologia"
         />
@@ -98,6 +102,7 @@ export function NumerologyPage() {
         role="tabpanel"
         aria-labelledby={`numerologia-tab-${activeTab}`}
       >
+        {activeTab === 'przeglad' && <DomainStart id="numerology" />}
         {activeTab === 'liczby' && <NumberIndex />}
         {activeTab === 'siatka' && <NumberGrid />}
         {activeTab === 'rodziny' && (
@@ -105,14 +110,6 @@ export function NumerologyPage() {
             {ARCANA_FAMILIES.map((family) => (
               <Family key={family.root} family={family} />
             ))}
-          </div>
-        )}
-        {activeTab === 'twoje' && <BirthNumbers />}
-        {activeTab === 'rytm' && <NumberRhythm />}
-        {activeTab === 'dwoje' && <PairNumbers />}
-        {activeTab === 'imie' && (
-          <div className="container birth-section">
-            <NameNumbers />
           </div>
         )}
         {(activeTab === 'rozklad' || activeTab === 'podstawy') && (
@@ -144,7 +141,7 @@ function ArcanumThumb({ value }: { value: number }) {
 function NumberIndex() {
   const name = useSavedName();
   const profile = useProfile();
-  const [today] = useState(() => new Date());
+  const today = useToday();
   const own = profile ? getPersonalNumbers(profile, name, today) : [];
   const rolesOf = (value: number) =>
     own
@@ -200,7 +197,7 @@ function NumberIndex() {
                     <p>{item.text}</p>
                     <Link
                       to={`/karta/${card.slug}`}
-                      state={{ fromSearch: '/numerologia', fromLabel: 'Wróć do numerologii' }}
+                      state={{ fromSearch: '/numerologia?dzial=liczby', fromLabel: 'Wróć do numerologii' }}
                       className="text-link"
                     >
                       {card.name}
@@ -230,7 +227,7 @@ function Family({ family }: { family: ArcanaFamily }) {
         <p className="note">{majors.map((card) => card.number).join(', ')}</p>
         {isOwn && (
           <p>
-            <Link to="/numerologia?dzial=twoje" className="own-note">
+            <Link to="/horoskopy?rodzaj=liczby" className="own-note">
               To twoja rodzina
             </Link>
           </p>

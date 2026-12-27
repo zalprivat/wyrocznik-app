@@ -317,7 +317,7 @@ export const PLACE_SYMBOLS: TarotSymbol[] = [
     shadow: 'Pycha, odcięcie od ludzi, odbudowywanie tego samego na tym samym miejscu.',
     question: 'Czy to, w czym mieszkam, chroni mnie, czy już tylko więzi?',
     related: ['blyskawica', 'zamek', 'korona'],
-    cards: { by: 'detail', pattern: /(?<!luznymi )wiez(a|e|ami|y)\b/ },
+    cards: { by: 'detail', pattern: /^(?!.*luznymi wiez).*wiez(a|e|ami|y)\b/ },
   },
   {
     id: 'mur',

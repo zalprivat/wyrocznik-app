@@ -66,6 +66,20 @@ export const COLLAGES: Record<string, Collage> = {
       { art: 'swieca', width: 160, y: 2060, side: 'right', inset: 10 },
     ],
   },
+  horoskopy: {
+    head: [
+      { art: 'slonce', width: 300, y: -110, side: 'right', inset: 60, turn: -10 },
+      { art: 'sierp', width: 124, y: 10, side: 'right', inset: 300, turn: 14, compact: 'badge' },
+    ],
+    margins: [
+      { art: 'ksiezyc-kula', width: 210, y: 620, side: 'left', inset: 10, turn: -8 },
+      { art: 'gwiazda', width: 140, y: 880, side: 'right', inset: 0, turn: 9 },
+      { art: 'ksiezyc-twarz', width: 330, y: 1240, side: 'right', inset: 30, turn: 6 },
+      { art: 'iskra', width: 120, y: 1580, side: 'left', inset: 0 },
+      { art: 'saturn', width: 230, y: 1880, side: 'left', inset: 20, turn: -12 },
+      { art: 'gwiazda-zlota', width: 84, y: 2200, side: 'right', inset: 0 },
+    ],
+  },
   symbole: {
     head: [
       { art: 'ornament', width: 270, y: 0, side: 'right', inset: 40, turn: 90 },

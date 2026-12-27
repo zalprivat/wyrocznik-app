@@ -51,7 +51,7 @@ export function moonRows(
             term: `Tego dnia w domu ${ROMAN[passage.house - 1]}`,
             note: passage.to ? `do: ${DAY_HOUR.format(passage.to)}` : undefined,
             text: `${day.title}. ${day.text}`,
-            to: '/astrologia?dzial=horoskopy',
+            to: '/horoskopy?rodzaj=dzien',
           },
         ]
       : []),

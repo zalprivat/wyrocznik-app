@@ -20,7 +20,8 @@ export const CARDS_BY_SLUG: Record<string, TarotCard> = Object.fromEntries(
 );
 
 export function getCardBySlug(slug: string): TarotCard | undefined {
-  return CARDS_BY_SLUG[slug];
+  // Adres w rodzaju /karta/constructor nie może trafić na wbudowaną właściwość obiektu.
+  return Object.hasOwn(CARDS_BY_SLUG, slug) ? CARDS_BY_SLUG[slug] : undefined;
 }
 
 export function getAdjacentCards(card: TarotCard): {

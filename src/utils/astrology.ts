@@ -140,12 +140,14 @@ function getAngles(date: Date, latitude: number, longitude: number): Angles {
   return { ascendant, midheaven: eclipticFromRa(ramc, obliquity) };
 }
 
-/** Vertex: zachodni punkt przecięcia ekliptyki z pierwszym wertykałem. Na równiku nie istnieje. */
+/** Vertex: zachodni punkt przecięcia ekliptyki z pierwszym wertykałem, także między zwrotnikami. Na równiku nie istnieje. */
 export function getVertex(date: Date, latitude: number, longitude: number): number | null {
   if (Math.abs(latitude) < 1) return null;
   const { ramc, obliquity } = getFrame(date, longitude);
   const colatitude = latitude > 0 ? 90 - latitude : -90 - latitude;
-  return ascendantOf(norm360(ramc + 180), obliquity, colatitude);
+  const crossing = ascendantOf(norm360(ramc + 180), obliquity, colatitude);
+  const isEast = norm360(crossing - eclipticFromRa(ramc, obliquity)) < 180;
+  return isEast ? norm360(crossing + 180) : crossing;
 }
 
 /**
@@ -224,11 +226,11 @@ export interface Aspect {
   orb: number;
 }
 
-function aspectBetween(a: AstroPoint, b: AstroPoint, maxOrb?: number): Aspect | null {
+function aspectBetween(a: AstroPoint, b: AstroPoint, maxOrb?: number, scale = 1): Aspect | null {
   const separation = Math.abs(signedArc(a.longitude, b.longitude));
   for (const { id, angle, orb: allowed } of ASPECT_ANGLES) {
     const orb = Math.abs(separation - angle);
-    if (orb <= (maxOrb ?? allowed)) return { a: a.id, b: b.id, type: id, orb };
+    if (orb <= (maxOrb ?? allowed * scale)) return { a: a.id, b: b.id, type: id, orb };
   }
   return null;
 }
@@ -240,9 +242,14 @@ export function getCrossAspects(first: AstroPoint[], second: AstroPoint[], maxOr
     .sort((x, y) => x.orb - y.orb);
 }
 
-export function getAspects(points: AstroPoint[]): Aspect[] {
+/** Tolerancja koniunkcji i opozycji; pozostałe aspekty mają odpowiednio mniejszą. */
+export const DEFAULT_ORB = 8;
+
+export function getAspects(points: AstroPoint[], tolerance = DEFAULT_ORB): Aspect[] {
   return points
-    .flatMap((a, i) => points.slice(i + 1).flatMap((b) => aspectBetween(a, b) ?? []))
+    .flatMap((a, i) =>
+      points.slice(i + 1).flatMap((b) => aspectBetween(a, b, undefined, tolerance / DEFAULT_ORB) ?? [])
+    )
     .sort((x, y) => x.orb - y.orb);
 }
 
@@ -278,7 +285,11 @@ export interface Horoscope {
   modalities: Record<string, number>;
 }
 
-export function getHoroscope({ date, place }: BirthMoment, requested: HouseSystem): Horoscope {
+export function getHoroscope(
+  { date, place }: BirthMoment,
+  requested: HouseSystem,
+  tolerance = DEFAULT_ORB
+): Horoscope {
   const positions = getPositions(date);
   let angles: Angles | null = null;
   let cusps: number[] | null = null;
@@ -317,7 +328,7 @@ export function getHoroscope({ date, place }: BirthMoment, requested: HouseSyste
     cusps,
     houseSystem,
     // Ascendent i Medium Coeli tworzą oś, a nie aspekt między planetami.
-    aspects: getAspects(points).filter((x) => !(x.a === 'ascendent' && x.b === 'medium-coeli')),
+    aspects: getAspects(points, tolerance).filter((x) => !(x.a === 'ascendent' && x.b === 'medium-coeli')),
     elements: tally(positions.map((p) => elementOfSign(p.sign))),
     modalities: tally(positions.map((p) => modalityOfSign(p.sign))),
   };

@@ -91,12 +91,8 @@ const SYMBOL_CARDS: Record<SymbolCategoryId, string> = {
   zodiak: '17-gwiazda',
 };
 
-const MORE_HOROSCOPES = [
-  { to: '/astrologia?dzial=horoskopy', label: 'Horoskop na dziś' },
-  { to: '/astrologia?dzial=horoskopy&rodzaj=okresy', label: 'Okresy i przejścia planet' },
-  { to: '/astrologia?dzial=horoskopy&rodzaj=dwoje', label: 'Porównanie dwóch osób' },
-  { to: '/astrologia?dzial=horoskopy&rodzaj=punkty', label: 'Vertex, Punkt Szczęścia i węzeł' },
-];
+/** Stół z trzema kartami, czyli skrót „Postaw tarota”. */
+export const TAROT_URL = '/rozklady?rozklad=co-bylo-co-jest-co-bedzie';
 
 export const MENU: MenuTab[] = [
   {
@@ -161,10 +157,12 @@ export const MENU: MenuTab[] = [
         text: 'Karta i jej symbole na jednym rysunku',
         card: '13-smierc',
       },
-      ...SYMBOL_CATEGORIES.map(({ id, label }) => {
+      ...SYMBOL_CATEGORIES.map(({ id, label, isMatch }) => {
         const symbols = TAROT_SYMBOLS.filter((symbol) => symbol.category === id);
         return {
-          to: `/symbole?kategoria=${id}`,
+          to: isMatch
+            ? `/symbole?kategoria=odpowiedniki&rozdzial=heading-${id}`
+            : `/symbole?kategoria=${id}`,
           label,
           text: plural(symbols.length, 'symbol', 'symbole', 'symboli'),
           card: SYMBOL_CARDS[id],
@@ -187,8 +185,8 @@ export const MENU: MenuTab[] = [
     itemsTitle: 'Liczby i rozdziały',
     sections: [
       {
-        to: '/numerologia',
-        label: 'Liczby',
+        to: '/numerologia?dzial=liczby',
+        label: 'Liczby od 0 do 10',
         text: 'Cykl od zera do dziesięciu',
         card: '1-mag',
         items: NUMBERS.map((entry) => ({
@@ -198,12 +196,12 @@ export const MENU: MenuTab[] = [
         })),
       },
       {
-        to: '/numerologia?rozdzial=liczby-zlozone',
+        to: '/numerologia?dzial=liczby&rozdzial=liczby-zlozone',
         label: 'Liczby od 11 do 22',
         text: 'Dwie cyfry, jedno zadanie',
         card: '11-sprawiedliwosc',
         items: COMPOUND_NUMBERS.map((entry) => ({
-          to: `/numerologia?rozdzial=liczba-${entry.value}`,
+          to: `/numerologia?dzial=liczby&rozdzial=liczba-${entry.value}`,
           label: entry.title,
           mark: String(entry.value),
         })),
@@ -226,30 +224,6 @@ export const MENU: MenuTab[] = [
         })),
       },
       {
-        to: '/numerologia?dzial=twoje',
-        label: 'Twoje liczby',
-        text: 'Karty osobowości, duszy i roku',
-        card: '19-slonce',
-      },
-      {
-        to: '/numerologia?dzial=rytm',
-        label: 'Rytm dni',
-        text: 'Liczba dnia, miesiąca i roku',
-        card: '10-kolo-fortuny',
-      },
-      {
-        to: '/numerologia?dzial=imie',
-        label: 'Imię',
-        text: 'Trzy liczby z liter',
-        card: '1-mag',
-      },
-      {
-        to: '/numerologia?dzial=dwoje',
-        label: 'Dwie osoby',
-        text: 'Wspólna karta i liczba relacji',
-        card: 'dwojka-kielichow',
-      },
-      {
         to: '/numerologia?dzial=rozklad',
         label: 'W rozkładzie',
         text: 'Powtórzenia, ciągi, braki i suma',
@@ -265,9 +239,9 @@ export const MENU: MenuTab[] = [
       },
     ],
     feature: {
-      to: '/astrologia',
-      title: 'Policz horoskop',
-      text: 'Ta sama data urodzenia, inne spojrzenie: planety, domy i karty.',
+      to: '/horoskopy?rodzaj=liczby',
+      title: 'Twoje liczby',
+      text: 'Karty osobowości, duszy i roku, rytm dni oraz liczby imienia.',
       art: 'tarcza',
     },
   },
@@ -278,19 +252,6 @@ export const MENU: MenuTab[] = [
     all: 'Cała astrologia',
     itemsTitle: 'Hasła i rozdziały',
     sections: [
-      {
-        to: '/astrologia',
-        label: 'Horoskop',
-        text: 'Kalkulator z opisem i kartami',
-        card: '21-swiat',
-      },
-      {
-        to: '/astrologia?dzial=horoskopy',
-        label: 'Dzień i relacje',
-        text: 'Horoskopy z twoich danych',
-        card: '19-slonce',
-        items: MORE_HOROSCOPES,
-      },
       {
         to: '/astrologia?dzial=niebo',
         label: 'Niebo dziś',
@@ -388,6 +349,57 @@ export const MENU: MenuTab[] = [
     },
   },
   {
+    id: 'horoscopes',
+    to: '/horoskopy',
+    label: 'Horoskopy',
+    all: 'Pracownia horoskopów',
+    itemsTitle: 'Szczegóły',
+    sections: [
+      { to: '/horoskopy', label: 'Kosmogram', text: 'Koło urodzenia i jego opis', card: '21-swiat' },
+      {
+        to: '/horoskopy?rodzaj=dzien',
+        label: 'Dzień',
+        text: 'Niebo dnia na tle horoskopu',
+        card: '19-slonce',
+      },
+      {
+        to: '/horoskopy?rodzaj=okresy',
+        label: 'Okresy',
+        text: 'Droga planet przez twoje domy',
+        card: '10-kolo-fortuny',
+      },
+      {
+        to: '/horoskopy?rodzaj=dwoje',
+        label: 'Dwie osoby',
+        text: 'Dwa horoskopy i wspólna karta',
+        card: 'dwojka-kielichow',
+      },
+      {
+        to: '/horoskopy?rodzaj=punkty',
+        label: 'Punkty',
+        text: 'Vertex, Punkt Szczęścia i węzeł',
+        card: '17-gwiazda',
+      },
+      {
+        to: '/horoskopy?rodzaj=liczby',
+        label: 'Liczby i imię',
+        text: 'Karty i liczby z daty urodzenia',
+        card: '1-mag',
+        items: [
+          { to: '/horoskopy?rodzaj=liczby', label: 'Karty osobowości, duszy i roku' },
+          { to: '/horoskopy?rodzaj=liczby&widok=rytm', label: 'Rytm dni' },
+          { to: '/horoskopy?rodzaj=liczby&widok=imie', label: 'Liczby imienia' },
+        ],
+      },
+    ],
+    feature: {
+      to: '/astrologia?dzial=podstawy',
+      title: 'Jak czytać horoskop',
+      text: 'Z czego się składa, jak jest liczony i jakie ma granice.',
+      art: 'ksiezyc-kula',
+    },
+  },
+  {
     id: 'knowledge',
     to: '/wiedza',
     label: 'Wiedza',
@@ -395,7 +407,7 @@ export const MENU: MenuTab[] = [
     itemsTitle: 'Rozdziały',
     sections: [
       {
-        to: '/wiedza',
+        to: '/wiedza?dzial=start',
         label: 'Od czego zacząć',
         text: 'Szukanie i ścieżki nauki',
         card: '1-mag',

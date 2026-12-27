@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { SymbolMap } from '../components/diagrams/SymbolMap';
 import { SymbolList } from '../components/SymbolList';
 import { Tabs } from '../components/Tabs';
+import { DomainStart } from '../components/start/DomainStart';
 import { getCardBySlug } from '../data';
 import { SYMBOL_CATEGORIES, TAROT_SYMBOLS } from '../data/symbols';
 import { searchSymbols } from '../utils/symbolLinks';
@@ -10,19 +11,26 @@ import { useUrlQuery } from '../utils/urlQuery';
 import { IconField } from '../components/IconField';
 
 const SYMBOL_TABS = [
+  { id: 'przeglad' as const, label: 'Przegląd' },
   { id: 'wszystkie' as const, label: 'Wszystkie' },
   { id: 'mapa' as const, label: 'Mapa powiązań' },
-  ...SYMBOL_CATEGORIES.map(({ id, label }) => ({ id, label })),
+  ...SYMBOL_CATEGORIES.filter(({ isMatch }) => !isMatch).map(({ id, label }) => ({ id, label })),
+  { id: 'odpowiedniki' as const, label: 'Odpowiedniki' },
 ];
 type SymbolTab = (typeof SYMBOL_TABS)[number]['id'];
 
 export function SymbolsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const requested = searchParams.get('kategoria');
-  const activeTab: SymbolTab = SYMBOL_TABS.find((tab) => tab.id === requested)?.id ?? 'wszystkie';
   const [query, setQuery] = useUrlQuery(searchParams.get('szukaj') ?? '', (value) =>
     setParam('szukaj', value)
   );
+
+  const isMatch = SYMBOL_CATEGORIES.some(({ id, isMatch }) => isMatch && id === requested);
+  const activeTab: SymbolTab = isMatch
+    ? 'odpowiedniki'
+    : (SYMBOL_TABS.find((tab) => tab.id === requested)?.id ??
+      (query.trim() ? 'wszystkie' : 'przeglad'));
 
   useEffect(() => {
     document.title = 'Symbole | Wyrocznik';
@@ -44,7 +52,10 @@ export function SymbolsPage() {
     [query]
   );
   const sections = SYMBOL_CATEGORIES.filter(
-    (category) => activeTab === 'wszystkie' || category.id === activeTab
+    (category) =>
+      activeTab === 'wszystkie' ||
+      category.id === activeTab ||
+      (activeTab === 'odpowiedniki' && category.isMatch)
   )
     .map((category) => ({
       ...category,
@@ -55,7 +66,7 @@ export function SymbolsPage() {
   function setParam(name: string, value: string) {
     const next = new URLSearchParams(searchParams);
     // Szukanie dotyczy słownika, więc z mapy wraca do listy haseł.
-    if (name === 'szukaj' && activeTab === 'mapa') next.delete('kategoria');
+    if (name === 'szukaj' && ['mapa', 'przeglad'].includes(activeTab)) next.delete('kategoria');
     if (value) next.set(name, value);
     else next.delete(name);
     setSearchParams(next, { replace: true });
@@ -89,17 +100,22 @@ export function SymbolsPage() {
         <Tabs
           items={SYMBOL_TABS}
           value={activeTab}
-          onChange={(id) => setParam('kategoria', id === 'wszystkie' ? '' : id)}
+          onChange={(id) => (id === 'przeglad' ? setSearchParams({}, { replace: true }) : setParam('kategoria', id))}
           label="Kategorie symboli"
           idPrefix="symbole"
         />
 
-        <div
-          className="card-sections"
-          id="symbole-panel"
-          role="tabpanel"
-          aria-labelledby={`symbole-tab-${activeTab}`}
-        >
+      </div>
+
+      <div
+        id="symbole-panel"
+        role="tabpanel"
+        aria-labelledby={`symbole-tab-${activeTab}`}
+      >
+        {activeTab === 'przeglad' ? (
+          <DomainStart id="symbols" />
+        ) : (
+        <div className="container card-sections">
           {activeTab === 'mapa' && (
             <SymbolMap
               center={mapCard}
@@ -137,6 +153,7 @@ export function SymbolsPage() {
             </div>
           )}
         </div>
+        )}
       </div>
     </main>
   );

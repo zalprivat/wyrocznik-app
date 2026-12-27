@@ -37,11 +37,13 @@ export function MonthGrid({ date, onPick, cell }: MonthGridProps) {
             style={i === 0 ? { gridColumnStart: offset + 1 } : undefined}
             aria-pressed={isPicked}
             aria-current={day.toDateString() === today ? 'date' : undefined}
-            aria-label={`${FULL.format(day)}, ${label}`}
             onClick={() => onPick(day)}
           >
             <span className="note">{i + 1}</span>
             {content}
+            <span className="sr-only">
+              {FULL.format(day)}, {label}
+            </span>
           </button>
         );
       })}

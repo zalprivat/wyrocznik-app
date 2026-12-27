@@ -115,6 +115,20 @@ const TOPICS: Array<[prefix: string, topic: AgentTopic]> = [
     },
   ],
   [
+    '/horoskopy',
+    {
+      nudges: [
+        { text: 'Kręci mi się w głowie od tego koła. Tobie wytłumaczę je powoli.', ask: 'Jak czytać to koło?' },
+        { text: 'Wszystkie domy mam obstukane. Od którego zaczynamy?', ask: 'Co z tego jest najważniejsze?' },
+      ],
+      questions: [
+        SCREEN,
+        { label: 'Jak czytać to koło?' },
+        { label: 'Co z tego jest najważniejsze?' },
+      ],
+    },
+  ],
+  [
     '/wiedza',
     {
       nudges: [

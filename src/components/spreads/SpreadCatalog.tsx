@@ -14,13 +14,15 @@ import { monthName, ReadingStats, type ReadingFilter } from './ReadingStats';
 import { AiPanel, plainText } from '../AiPanel';
 import { AiSummary } from '../AiSummary';
 import { Eyebrow } from '../Eyebrow';
+import { DomainStart } from '../start/DomainStart';
 import { Tabs } from '../Tabs';
 import { SpreadMiniDiagram } from './SpreadMiniDiagram';
 
-type CatalogTab = 'Wszystkie' | SpreadCategory;
+type CatalogTab = 'Przegląd' | 'Wszystkie' | SpreadCategory;
 
 const CATALOG_TABS: Array<{ id: CatalogTab; label: string }> = (
   [
+    'Przegląd',
     'Wszystkie',
     'Codzienny wgląd',
     'Decyzja i odpowiedź',
@@ -52,7 +54,7 @@ function Catalog() {
   const [savedCount] = useState(() => loadReadings().length);
   const [sizeId, setSizeId] = useState('dowolna');
   const requested = searchParams.get('dzial');
-  const tab: CatalogTab = CATALOG_TABS.find((t) => t.id === requested)?.id ?? 'Wszystkie';
+  const tab: CatalogTab = CATALOG_TABS.find((t) => t.id === requested)?.id ?? 'Przegląd';
   const size = SIZES.find((s) => s.id === sizeId)!;
   const spreads = TAROT_SPREADS.filter(
     (s) =>
@@ -79,16 +81,17 @@ function Catalog() {
         <Tabs
           items={CATALOG_TABS}
           value={tab}
-          onChange={(id) => setSearchParams(id === 'Wszystkie' ? {} : { dzial: id }, { replace: true })}
+          onChange={(id) => setSearchParams(id === 'Przegląd' ? {} : { dzial: id }, { replace: true })}
           label="Przeznaczenie rozkładu"
           idPrefix="rozklady"
         />
 
-        <div
-          id="rozklady-panel"
-          role="tabpanel"
-          aria-label={tab}
-        >
+      </div>
+
+      <div id="rozklady-panel" role="tabpanel" aria-label={tab}>
+        {tab === 'Przegląd' && <DomainStart id="spreads" />}
+        <div className="container">
+          {tab !== 'Przegląd' && (
           <div className="catalog-filter">
             <div>
               <label htmlFor="spread-size">Liczba kart</label>
@@ -109,8 +112,9 @@ function Catalog() {
               Zapisane odczyty{savedCount > 0 && ` (${savedCount})`}
             </Link>
           </div>
+          )}
           <SpreadAdvisor />
-          {spreads.length === 0 ? (
+          {tab === 'Przegląd' ? null : spreads.length === 0 ? (
             <p>W tym dziale nie ma rozkładu o takiej liczbie kart. Zmień jeden z wyborów.</p>
           ) : (
             <div className="spread-grid">

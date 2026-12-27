@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAiChat } from '../ai/chat';
 import { numbersContext } from '../ai/contexts';
@@ -6,65 +6,21 @@ import { NUMBERS_SUMMARY } from '../ai/summaries';
 import { getJourneyStation } from '../data/journey';
 import { getNumberEntry } from '../data/numerology';
 import type { TarotCard } from '../types/tarot';
-import { myBirth } from '../utils/birthMemory';
 import {
   formatReduction,
   getBirthNumbers,
   getYearNumbers,
-  isValidBirthDate,
   type BirthDate,
 } from '../utils/numerology';
+import { useToday } from '../utils/today';
 import { AiPanel } from './AiPanel';
 import { AiSummary } from './AiSummary';
-import { BirthDateFields, type DateFieldValues } from './BirthDateFields';
-import { SavedBirth } from './SavedBirth';
 
-export function BirthNumbers() {
-  const fields = myBirth.useCurrent();
-  const [touched, setTouched] = useState(false);
-
-  const date = useMemo<BirthDate | null>(() => {
-    const parsed = {
-      day: Number(fields.day),
-      month: Number(fields.month),
-      year: Number(fields.year),
-    };
-    return isValidBirthDate(parsed) ? parsed : null;
-  }, [fields]);
-  const isFilled = Boolean(fields.day && fields.month && fields.year);
-  // Komunikat dopiero przy pełnym roku lub po wyjściu z pól, żeby nie przeszkadzał w pisaniu.
-  const showError = isFilled && !date && (fields.year.length === 4 || touched);
-
-  function update(changes: Partial<DateFieldValues>) {
-    myBirth.remember(changes);
-    setTouched(false);
-  }
-
-  return (
-    <>
-      <div className="container birth-form">
-        <h2 className="section-title">Data urodzenia</h2>
-        <BirthDateFields
-          values={fields}
-          invalid={showError}
-          describedBy="birth-note"
-          onChange={update}
-          onLeave={() => setTouched(true)}
-        />
-        <p className="note" id="birth-note" role="status">
-          {showError
-            ? 'Takiej daty nie ma w kalendarzu albo jeszcze nie nadeszła. Sprawdź dzień, miesiąc i czterocyfrowy rok.'
-            : 'Obliczenia odbywają się na tym urządzeniu. Data nie jest nigdzie wysyłana.'}
-        </p>
-        <SavedBirth store={myBirth} canSave={date !== null} />
-      </div>
-      {date && <Results date={date} />}
-    </>
-  );
-}
-
-function Results({ date }: { date: BirthDate }) {
-  const [year, setYear] = useState(() => new Date().getFullYear());
+/** Karty osobowości, duszy i roku z daty urodzenia. */
+export function BirthNumbers({ date }: { date: BirthDate }) {
+  const today = useToday();
+  const [picked, setYear] = useState<number | null>(null);
+  const year = picked ?? today.getFullYear();
   const numbers = getBirthNumbers(date);
   const yearNumbers = getYearNumbers(date, year);
   const entry = getNumberEntry(numbers.root)!;
@@ -82,7 +38,7 @@ function Results({ date }: { date: BirthDate }) {
         title="Twoje liczby w skrócie"
         invitation="Karty osobowości, duszy i roku połączone w jedną krótką opowieść."
         sends="Do AI trafiają obliczone liczby i karty, bez daty urodzenia."
-        backUrl="/numerologia?dzial=twoje"
+        backUrl="/horoskopy?rodzaj=liczby"
         onFollowUp={() => ai.continueFrom(summary.turns)}
         conversation={
           <AiPanel
@@ -100,7 +56,7 @@ function Results({ date }: { date: BirthDate }) {
             ]}
             placeholder="Na przykład: jak te karty widać w mojej pracy?"
             sends="Do AI trafiają obliczone liczby i karty, bez daty urodzenia."
-            backUrl="/numerologia?dzial=twoje"
+            backUrl="/horoskopy?rodzaj=liczby"
           />
         }
       />
@@ -156,7 +112,7 @@ function Results({ date }: { date: BirthDate }) {
             )}
             <Link
               to={`/numerologia/${numbers.root}`}
-              state={{ backTo: '/numerologia?dzial=twoje', backLabel: 'Wróć do swoich liczb' }}
+              state={{ backTo: '/horoskopy?rodzaj=liczby', backLabel: 'Wróć do swoich liczb' }}
               className="text-link"
             >
               Poznaj tę liczbę
@@ -213,7 +169,7 @@ function BirthCard({ card, label, role }: { card: TarotCard; label: string; role
     <li>
       <Link
         to={`/karta/${card.slug}`}
-        state={{ fromSearch: '/numerologia?dzial=twoje', fromLabel: 'Wróć do swoich liczb' }}
+        state={{ fromSearch: '/horoskopy?rodzaj=liczby', fromLabel: 'Wróć do swoich liczb' }}
         className="symbol-card-link"
       >
         <img src={card.image} alt="" width={300} height={500} className="card-img" />

@@ -9,7 +9,7 @@ import { calculateHoroscope } from './birthHoroscope';
 import { parseBirthDate } from './birthDate';
 import type { BirthMemory } from './birthMemory';
 import { pickOne } from './deviceMemory';
-import { getRhythm } from './numerology';
+import { getArcanumByNumber, getRhythm } from './numerology';
 import { getDayAspects, getPassage } from './personalSky';
 import { pointInfo } from './pointInfo';
 import { getPhaseIndex } from './sky';
@@ -21,11 +21,12 @@ export interface DailyTip {
   title: string;
   text: string;
   source: string;
-  link: { to: string; label: string };
-  card?: TarotCard;
+  link: { to: string };
+  /** Ilustracja obok tekstu. */
+  card: TarotCard;
 }
 
-const HOROSCOPE_LINK = { to: '/astrologia?dzial=horoskopy', label: 'Cały horoskop dnia' };
+const HOROSCOPE_LINK = { to: '/horoskopy?rodzaj=dzien' };
 
 /** Uwagi o samej książce lub innych taliach nic nie mówią bez jej lektury. */
 const BOOK_ONLY = /system|Autor|Rider|Rozumienie/;
@@ -47,6 +48,7 @@ function collectTips(birth: BirthMemory, today: Date): DailyTip[] {
       id: 'ksiezyc',
       label: 'Horoskop na dziś',
       ...moon,
+      card: CARDS_BY_SLUG['18-ksiezyc'],
       source: BOOKS.houses,
       link: HOROSCOPE_LINK,
     });
@@ -55,9 +57,10 @@ function collectTips(birth: BirthMemory, today: Date): DailyTip[] {
       id: 'slonce',
       label: 'Horoskop na ten miesiąc',
       title: sun.theme,
+      card: CARDS_BY_SLUG['19-slonce'],
       text: `Słońce ${PASSAGES.slonce.toLowerCase()} ${sun.arena}.`,
       source: BOOKS.houses,
-      link: { to: '/astrologia?dzial=horoskopy&rodzaj=okresy', label: 'Wszystkie okresy' },
+      link: { to: '/horoskopy?rodzaj=okresy' },
     });
   }
   const aspect = horoscope && getDayAspects(noon, horoscope)[0];
@@ -67,6 +70,7 @@ function collectTips(birth: BirthMemory, today: Date): DailyTip[] {
       id: 'aspekt',
       label: 'Horoskop na dziś',
       title: capitalize(b.domain),
+      card: CARDS_BY_SLUG['17-gwiazda'],
       text: `${a.domain === b.domain ? '' : `W grze są też: ${a.domain}. `}${ASPECT_DAY[aspect.type]}`,
       source: BOOKS.houses,
       link: HOROSCOPE_LINK,
@@ -78,9 +82,10 @@ function collectTips(birth: BirthMemory, today: Date): DailyTip[] {
     id: 'faza',
     label: 'Księżyc na dziś',
     title: phase.name,
+    card: CARDS_BY_SLUG['18-ksiezyc'],
     text: phase.reading,
     source: BOOKS.houses,
-    link: { to: '/astrologia?dzial=ksiezyc', label: 'Więcej o Księżycu' },
+    link: { to: '/astrologia?dzial=ksiezyc' },
   });
 
   const { day } = getRhythm(date, noon);
@@ -88,9 +93,10 @@ function collectTips(birth: BirthMemory, today: Date): DailyTip[] {
     id: 'liczba',
     label: `Twoja liczba dnia: ${day}`,
     title: capitalize(NUMBER_DAYS[day].keywords),
+    card: getArcanumByNumber(day),
     text: NUMBER_DAYS[day].text,
     source: BOOKS.intuitive,
-    link: { to: '/numerologia?dzial=rytm', label: 'Rytm liczb' },
+    link: { to: '/horoskopy?rodzaj=liczby&widok=rytm' },
   });
 
   for (const [slug, text] of Object.entries(TAROK_VIEWS)) {
@@ -102,7 +108,7 @@ function collectTips(birth: BirthMemory, today: Date): DailyTip[] {
       title: card.name,
       text,
       source: BOOKS.tarok,
-      link: { to: `/karta/${slug}`, label: 'Poznaj kartę' },
+      link: { to: `/karta/${slug}` },
       card,
     });
   }
@@ -114,7 +120,7 @@ function collectTips(birth: BirthMemory, today: Date): DailyTip[] {
       title: card.name,
       text: message,
       source: BOOKS.misterium,
-      link: { to: `/karta/${slug}`, label: 'Poznaj kartę' },
+      link: { to: `/karta/${slug}` },
       card,
     });
   }

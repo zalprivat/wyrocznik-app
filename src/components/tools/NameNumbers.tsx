@@ -8,6 +8,7 @@ import { parseBirthDate } from '../../utils/birthDate';
 import { myBirth } from '../../utils/birthMemory';
 import { saveName, useSavedName } from '../../utils/savedName';
 import { IconField } from '../IconField';
+import { UpdateDataButton } from '../UpdateDataButton';
 
 const PARTS = [
   { id: 'all' as const, label: 'Wszystkie litery', role: 'Liczba wyrazu: jak działasz i co wnosisz.' },
@@ -15,11 +16,11 @@ const PARTS = [
   { id: 'consonants' as const, label: 'Spółgłoski', role: 'Liczba wrażenia: co widzą inni na początku.' },
 ];
 
-/** Trzy liczby imienia lub nazwiska, liczone na urządzeniu. */
-export function NameNumbers() {
+/** Trzy liczby imienia lub nazwiska; w pracowni przycisk do ustawień stoi już obok. */
+export function NameNumbers({ inStudio = false }: { inStudio?: boolean }) {
   const saved = useSavedName();
-  const [typed, setTyped] = useState<string | null>(null);
-  const name = typed ?? saved;
+  const [typed, setTyped] = useState('');
+  const name = saved || typed;
   const fields = myBirth.useCurrent();
   const birth = useMemo(() => parseBirthDate(fields), [fields]);
   const used = new Set(lettersOf(name).map((letter) => letter.toUpperCase()));
@@ -27,7 +28,13 @@ export function NameNumbers() {
 
   return (
     <div className="tool">
-      <div className="question-field">
+      {saved ? (
+        <div className="saved-name" data-private>
+          <h2 className="section-title">{saved}</h2>
+          {!inStudio && <UpdateDataButton />}
+        </div>
+      ) : (
+        <div className="question-field">
         <label htmlFor="name-input">Imię albo imię i nazwisko</label>
         <IconField kind="write">
           <input
@@ -41,16 +48,15 @@ export function NameNumbers() {
           />
         </IconField>
         <p className="note" role="status">
-          {name && name === saved
-            ? 'To imię zapisane w ustawieniach. Nie jest nigdzie wysyłane.'
-            : 'Imię zostaje na tym urządzeniu i nie jest nigdzie wysyłane.'}
+          Imię zostaje na tym urządzeniu i nie jest nigdzie wysyłane.
         </p>
-        {name.trim() && name !== saved && (
+        {name.trim() && (
           <button type="button" className="btn" onClick={() => saveName(name.trim())}>
-            {saved ? 'Zastąp zapisane imię' : 'Zapisz na stałe'}
+            Zapisz i pokaż wyniki
           </button>
         )}
       </div>
+      )}
       <table className="letter-table">
         <caption className="sr-only">Wartości liter od 1 do 9</caption>
         <thead>
@@ -92,7 +98,7 @@ export function NameNumbers() {
                   <Link
                     to={`/numerologia/${entry.value}`}
                     state={{
-                      backTo: '/numerologia?dzial=podstawy&rozdzial=imie',
+                      backTo: '/horoskopy?rodzaj=liczby&widok=imie',
                       backLabel: 'Wróć do liczb imienia',
                     }}
                     className="text-link"

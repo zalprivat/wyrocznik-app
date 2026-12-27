@@ -155,7 +155,7 @@ function NumberArticle({ entry }: { entry: NumberEntry }) {
               <h2>Jako rok osobisty</h2>
               <p>{entry.year}</p>
             </div>
-            <Link to="/numerologia?dzial=twoje" className="text-link">
+            <Link to="/horoskopy?rodzaj=liczby" className="text-link">
               Policz swoje liczby
             </Link>
           </div>

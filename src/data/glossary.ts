@@ -45,7 +45,7 @@ export const GLOSSARY: GlossaryEntry[] = [
   { id: 'archetyp', term: 'Archetyp', group: 'czytanie', text: 'Wzór postaci lub sytuacji, który wraca w mitach i snach, na przykład mędrzec, matka albo wędrowiec. Pojęcie rozwinął Carl Gustav Jung.', link: { to: '/wiedza?dzial=droga', label: 'Archetypy na drodze Głupca' } },
   { id: 'cien', term: 'Cień', group: 'czytanie', text: 'Trudniejsza strona karty albo cechy: to, co staje się kłopotem w nadmiarze lub gdy się tego nie zauważa.', link: { to: k('czytanie', 'dwie-strony'), label: 'Dwie strony każdej karty' } },
 
-  { id: 'horoskop', term: 'Horoskop urodzeniowy', group: 'astrologia', text: 'Mapa nieba z chwili i miejsca narodzin. Nazywa się go też kosmogramem lub radiksem.', link: { to: '/astrologia', label: 'Policz horoskop' } },
+  { id: 'horoskop', term: 'Horoskop urodzeniowy', group: 'astrologia', text: 'Mapa nieba z chwili i miejsca narodzin. Nazywa się go też kosmogramem lub radiksem.', link: { to: '/horoskopy', label: 'Policz horoskop' } },
   { id: 'ascendent', term: 'Ascendent', group: 'astrologia', text: 'Punkt zodiaku, który wschodził w chwili narodzin. Mówi o sposobie bycia i pierwszym wrażeniu.', link: { to: a('ascendent'), label: 'Ascendent i Medium Coeli' } },
   { id: 'medium-coeli', term: 'Medium Coeli', group: 'astrologia', text: 'Punkt przecięcia ekliptyki z południkiem. Wskazuje kierunek zawodowy i to, jak widzi cię świat.', link: { to: a('ascendent'), label: 'Ascendent i Medium Coeli' } },
   { id: 'dom', term: 'Dom', group: 'astrologia', text: 'Jedna z dwunastu dziedzin życia w horoskopie, na przykład praca, bliscy albo przyjaźnie.', link: { to: '/astrologia?dzial=domy', label: 'Dwanaście domów' } },
@@ -54,14 +54,14 @@ export const GLOSSARY: GlossaryEntry[] = [
   { id: 'dekada', term: 'Dekada', group: 'astrologia', text: 'Dziesięć stopni zodiaku, czyli około dziesięciu dni roku. Każda z trzydziestu sześciu dekad ma swoją kartę.', link: { to: '/astrologia?dzial=kolo', label: 'Koło roku' } },
   { id: 'jakosc', term: 'Jakość znaku', group: 'astrologia', text: 'Sposób działania: kardynalne znaki zaczynają, stałe podtrzymują, a zmienne dostosowują się.', link: { to: a('zywioly-jakosci'), label: 'Żywioły i jakości' } },
   { id: 'wladca', term: 'Władca znaku', group: 'astrologia', text: 'Planeta, która w danym znaku czuje się jak w domu. Mars włada Baranem, a Wenus Bykiem i Wagą.', link: { to: '/astrologia?dzial=planety', label: 'Planety' } },
-  { id: 'tranzyt', term: 'Tranzyt', group: 'astrologia', text: 'Obecne położenie planety porównane z horoskopem urodzeniowym. Opisuje pogodę dnia, a nie zdarzenia.', link: { to: '/astrologia', label: 'Twoje tranzyty w horoskopie' } },
+  { id: 'tranzyt', term: 'Tranzyt', group: 'astrologia', text: 'Obecne położenie planety porównane z horoskopem urodzeniowym. Opisuje pogodę dnia, a nie zdarzenia.', link: { to: '/horoskopy', label: 'Twoje tranzyty w horoskopie' } },
   { id: 'retrogradacja', term: 'Retrogradacja', group: 'astrologia', text: 'Pozorny ruch planety wstecz. Czyta się go jako czas poprawek i powrotów.', link: { to: a('wezly'), label: 'Węzły i retrogradacja' } },
   { id: 'wezly-ksiezyca', term: 'Węzły Księżyca', group: 'astrologia', text: 'Dwa miejsca, w których droga Księżyca przecina drogę Słońca. Północny pokazuje kierunek rozwoju, południowy to, co już umiesz.', link: { to: a('wezly'), label: 'Węzły i retrogradacja' } },
 
   { id: 'redukcja', term: 'Redukcja', group: 'liczby', text: 'Dodawanie cyfr liczby, aż zostanie jedna. 19 to 1 + 9 = 10, a potem 1 + 0 = 1.', link: { to: n('podstawy', 'redukcja'), label: 'Policz dowolną liczbę' } },
-  { id: 'droga-zycia', term: 'Droga życia', group: 'liczby', text: 'Liczba otrzymana z pełnej daty urodzenia. Wskazuje temat, który wraca przez całe życie.', link: { to: '/numerologia?dzial=twoje', label: 'Twoje liczby' } },
+  { id: 'droga-zycia', term: 'Droga życia', group: 'liczby', text: 'Liczba otrzymana z pełnej daty urodzenia. Wskazuje temat, który wraca przez całe życie.', link: { to: '/horoskopy?rodzaj=liczby', label: 'Twoje liczby' } },
   { id: 'liczba-mistrzowska', term: 'Liczba mistrzowska', group: 'liczby', text: 'Jedenaście, dwadzieścia dwa lub trzydzieści trzy. Opisuje duży zamiar, który trzeba wykonywać na co dzień.', link: { to: n('podstawy', 'mistrzowskie'), label: 'Liczby mistrzowskie' } },
-  { id: 'rok-osobisty', term: 'Rok osobisty', group: 'liczby', text: 'Miejsce w dziewięcioletnim cyklu, liczone z dnia i miesiąca urodzenia oraz wybranego roku.', link: { to: '/numerologia?dzial=twoje', label: 'Karta roku' } },
+  { id: 'rok-osobisty', term: 'Rok osobisty', group: 'liczby', text: 'Miejsce w dziewięcioletnim cyklu, liczone z dnia i miesiąca urodzenia oraz wybranego roku.', link: { to: '/horoskopy?rodzaj=liczby', label: 'Karta roku' } },
   { id: 'rodzina-arkanow', term: 'Rodzina arkanów', group: 'liczby', text: 'Wielkie Arkana, których numery po redukcji dają tę samą cyfrę, na przykład Kochankowie i Diabeł.', link: { to: '/numerologia?dzial=rodziny', label: 'Dziewięć rodzin' } },
   { id: 'gematria', term: 'Gematria', group: 'liczby', text: 'Dawna sztuka liczenia wartości słów, w której każda litera hebrajska jest zarazem liczbą.', link: { to: n('podstawy', 'pochodzenie'), label: 'Skąd się wzięła numerologia' } },
 

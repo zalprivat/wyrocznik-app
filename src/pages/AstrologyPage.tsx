@@ -1,11 +1,10 @@
 import { useEffect } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, Navigate, useSearchParams } from 'react-router-dom';
 import { MoonPage } from '../components/moon/MoonPage';
 import { PersonalCards } from '../components/personal/PersonalCards';
 import { PersonalSection } from '../components/personal/PersonalSection';
 import { DecanWheel } from '../components/diagrams/DecanWheel';
-import { HoroscopeCalculator } from '../components/HoroscopeCalculator';
-import { MoreHoroscopes } from '../components/horoscopes/MoreHoroscopes';
+import { DomainStart } from '../components/start/DomainStart';
 import { KnowledgeArticle } from '../components/KnowledgeArticle';
 import { SkyToday } from '../components/SkyToday';
 import { Tabs } from '../components/Tabs';
@@ -36,8 +35,7 @@ import {
 import { useProfile } from '../utils/profile';
 
 const ASTROLOGY_TABS = [
-  { id: 'horoskop' as const, label: 'Horoskop' },
-  { id: 'horoskopy' as const, label: 'Dzień i relacje' },
+  { id: 'przeglad' as const, label: 'Przegląd' },
   { id: 'niebo' as const, label: 'Niebo dziś' },
   { id: 'ksiezyc' as const, label: 'Księżyc' },
   { id: 'kolo' as const, label: 'Koło roku' },
@@ -51,10 +49,7 @@ const ASTROLOGY_TABS = [
 type AstrologyTab = (typeof ASTROLOGY_TABS)[number]['id'];
 
 const LEADS: Record<AstrologyTab, string> = {
-  horoskop:
-    'Podaj datę, godzinę i miejsce urodzenia, a zobaczysz koło horoskopu, jego opis i odpowiadające mu karty.',
-  horoskopy:
-    'Co mówi niebo na dziś, jakie okresy trwają, jak spotykają się dwa horoskopy i gdzie leżą punkty osobiste.',
+  przeglad: 'Znaki, planety, domy i to, co dzieje się teraz na niebie.',
   niebo: 'Gdzie są dziś planety, w jakiej fazie jest Księżyc i która karta patronuje tej dekadzie.',
   ksiezyc: 'Faza na dziś i na każdy inny dzień, nastrój znaku i to, co Księżyc mówi o tobie.',
   kolo: 'Rok podzielony na trzydzieści sześć dekad, a każda ma swoją kartę. Obróć koło albo wybierz dzień.',
@@ -72,8 +67,8 @@ export function AstrologyPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const requested = searchParams.get('dzial');
   const activeTab: AstrologyTab =
-    ASTROLOGY_TABS.find((tab) => tab.id === requested)?.id ?? 'horoskop';
-  const currentUrl = activeTab === 'horoskop' ? '/astrologia' : `/astrologia?dzial=${activeTab}`;
+    ASTROLOGY_TABS.find((tab) => tab.id === requested)?.id ?? 'przeglad';
+  const currentUrl = activeTab === 'przeglad' ? '/astrologia' : `/astrologia?dzial=${activeTab}`;
 
   useEffect(() => {
     document.title = 'Astrologia | Wyrocznik';
@@ -88,6 +83,12 @@ export function AstrologyPage() {
     }
   }, [currentUrl]);
 
+  // Horoskopy mają własną zakładkę; stare adresy nadal działają.
+  if (requested === 'horoskop') return <Navigate to="/horoskopy" replace />;
+  if (requested === 'horoskopy') {
+    return <Navigate to={`/horoskopy?rodzaj=${searchParams.get('rodzaj') ?? 'dzien'}`} replace />;
+  }
+
   return (
     <main className="page detail-page">
       <div className="container">
@@ -99,7 +100,7 @@ export function AstrologyPage() {
           items={ASTROLOGY_TABS}
           value={activeTab}
           onChange={(id) =>
-            setSearchParams(id === 'horoskop' ? {} : { dzial: id }, { replace: true })
+            setSearchParams(id === 'przeglad' ? {} : { dzial: id }, { replace: true })
           }
           label="Działy astrologii"
           idPrefix="astrologia"
@@ -107,8 +108,7 @@ export function AstrologyPage() {
       </div>
 
       <div id="astrologia-panel" role="tabpanel" aria-labelledby={`astrologia-tab-${activeTab}`}>
-        {activeTab === 'horoskop' && <HoroscopeCalculator />}
-        {activeTab === 'horoskopy' && <MoreHoroscopes />}
+        {activeTab === 'przeglad' && <DomainStart id="astrology" />}
         {activeTab === 'niebo' && <SkyToday />}
         {activeTab === 'ksiezyc' && <MoonPage />}
         {activeTab === 'kolo' && <DecanWheel />}

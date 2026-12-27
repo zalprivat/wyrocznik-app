@@ -3,17 +3,36 @@ import { useSearchParams } from 'react-router-dom';
 import { ALL_CARDS } from '../data';
 import { CardGridItem } from '../components/CardGridItem';
 import { Tabs } from '../components/Tabs';
+import { DomainStart } from '../components/start/DomainStart';
 import { SUIT_TABS } from '../utils/cardLabels';
 import { searchCards } from '../utils/search';
+import { loadNotedCards, loadRecentCards } from '../utils/visited';
 
-const DECK_TABS = [{ id: 'all' as const, label: 'Cała talia' }, ...SUIT_TABS];
+const DECK_TABS = [
+  { id: 'przeglad' as const, label: 'Przegląd' },
+  { id: 'all' as const, label: 'Cała talia' },
+  ...SUIT_TABS,
+  { id: 'ostatnie' as const, label: 'Ostatnio oglądane' },
+  { id: 'notatki' as const, label: 'Z notatkami' },
+];
+
+const OWN = {
+  ostatnie: {
+    load: loadRecentCards,
+    empty: 'Tu pojawią się karty, które otworzysz.',
+  },
+  notatki: {
+    load: loadNotedCards,
+    empty: 'Na stronie każdej karty jest miejsce na notatkę. Karty z notatkami znajdziesz tutaj.',
+  },
+};
 type DeckTab = (typeof DECK_TABS)[number]['id'];
 
 export function DeckIndexPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const requested = searchParams.get('grupa');
-  const activeTab: DeckTab = DECK_TABS.find((tab) => tab.id === requested)?.id ?? 'all';
-  const currentUrl = activeTab === 'all' ? '/spis' : `/spis?grupa=${activeTab}`;
+  const activeTab: DeckTab = DECK_TABS.find((tab) => tab.id === requested)?.id ?? 'przeglad';
+  const currentUrl = activeTab === 'przeglad' ? '/spis' : `/spis?grupa=${activeTab}`;
 
   useEffect(() => {
     document.title = 'Talia | Wyrocznik';
@@ -29,6 +48,8 @@ export function DeckIndexPage() {
   }, [currentUrl]);
 
   const allWrapped = useMemo(() => searchCards(ALL_CARDS, ''), []);
+  const own = activeTab === 'ostatnie' || activeTab === 'notatki' ? OWN[activeTab] : null;
+  const ownCards = useMemo(() => own?.load() ?? [], [own]);
   const sections = SUIT_TABS.filter((suit) => activeTab === 'all' || suit.id === activeTab);
 
   return (
@@ -44,17 +65,29 @@ export function DeckIndexPage() {
         <Tabs
           items={DECK_TABS}
           value={activeTab}
-          onChange={(id) => setSearchParams(id === 'all' ? {} : { grupa: id }, { replace: true })}
+          onChange={(id) => setSearchParams(id === 'przeglad' ? {} : { grupa: id }, { replace: true })}
           label="Grupy kart"
           idPrefix="talia"
         />
 
-        <div
-          className="card-sections"
-          id="talia-panel"
-          role="tabpanel"
-          aria-labelledby={`talia-tab-${activeTab}`}
-        >
+      </div>
+
+      <div id="talia-panel" role="tabpanel" aria-labelledby={`talia-tab-${activeTab}`}>
+        {activeTab === 'przeglad' && <DomainStart id="index" />}
+        <div className="container card-sections">
+          {own &&
+            (ownCards.length > 0 ? (
+              <div className="card-grid">
+                {allWrapped
+                  .filter((r) => ownCards.includes(r.card))
+                  .sort((a, b) => ownCards.indexOf(a.card) - ownCards.indexOf(b.card))
+                  .map((result) => (
+                    <CardGridItem key={result.card.id} result={result} fromSearch={currentUrl} captionKeyword />
+                  ))}
+              </div>
+            ) : (
+              <p>{own.empty}</p>
+            ))}
           {sections.map((section) => (
             <section
               key={section.id}

@@ -1,4 +1,4 @@
-# Wyrocznik 1.0
+# Wyrocznik 1.1
 
 Polska aplikacja do nauki i czytania tarota. Działa w przeglądarce, jako jeden plik offline oraz jako program na Windows i macOS (Tauri 2).
 
@@ -8,21 +8,24 @@ Polska aplikacja do nauki i czytania tarota. Działa w przeglądarce, jako jeden
 - **Talia:** 78 kart z autorskimi ilustracjami, znaczeniami prostymi i odwróconymi, symboliką, korespondencjami i własnym dziennikiem.
 - **Rozkłady:** 32 układy z losowaniem, przewodnikiem, omówieniem i zapisem odczytów. Rozkład *Trzy karty* ma 19 zestawów miejsc do wyboru.
 - **Symbole:** słownik 133 haseł z własnymi ikonami i mapą wspólnych motywów.
-- **Numerologia:** liczby, siatka kart oraz karty osobowości, duszy i roku z daty urodzenia, rytm dni z kalendarzem, liczby imienia i porównanie dwóch osób.
-- **Astrologia:** kalkulator horoskopu, horoskop na dziś, okresy, porównanie dwóch osób, Vertex i Punkt Szczęścia, niebo na dziś, Księżyc z fazą na każdy dzień, koło dekad, znaki, planety i domy.
+- **Horoskopy:** jedno miejsce na wszystko, co wynika z daty urodzenia: kosmogram z warstwami i tolerancją aspektów, horoskop na wybrany dzień, okresy, dwie osoby, Vertex i Punkt Szczęścia, liczby, rytm dni oraz imię.
+- **Numerologia:** liczby od 0 do 22, siatka kart, rodziny arkanów i liczby w rozkładzie.
+- **Astrologia:** niebo na dziś, Księżyc z fazą na każdy dzień, koło roku, znaki, planety, domy i aspekty.
 - **Wiedza:** wspólne wyszukiwanie, cztery ścieżki nauki, ćwiczenia (fiszki, podobne karty, odczyt na próbę), Droga Głupca, Drzewo Życia, Intuicja z planem na 31 dni, praktyka, czytanie kart, etyka, historia i słownik pojęć.
+
+Każda dziedzina zaczyna się od sekcji „U ciebie”, ułożonej z zapisanych danych urodzenia i historii czytania.
 
 Aplikacja nie ma konta ani serwera. Notatki i odczyty zostają na urządzeniu, tak samo dane urodzenia, imię i dane drugiej osoby, jeśli zapiszesz je w ustawieniach.
 
 ## Pobieranie
 
-W zakładce [Releases](https://github.com/zalprivat/wyrocznik-app/releases/latest) znajdziesz instalator dla Windows (`.exe`), obraz dla macOS (`.dmg`) i plik `wyrocznik-offline.html`, który otwiera się w dowolnej przeglądarce bez internetu.
+W zakładce [Releases](https://github.com/zalprivat/wyrocznik-app/releases/latest) znajdziesz instalator dla Windows (`.exe`), obraz dla macOS (`.dmg`) i plik `wyrocznik-offline.html`, który otwiera się w dowolnej przeglądarce bez internetu. Program wymaga macOS 11 lub nowszego.
 
 ### Odczyty z AI
 
 W prawym dolnym rogu czeka duch Wyrocznika: rozmowa z AI, która widzi treść otwartej strony i ją objaśnia. Rozwija też w dymku zaznaczony fragment tekstu. Do modelu trafiają pytania i tekst strony, także twoje znaki, domy i liczby, jeśli są na niej widoczne, bez notatek i pól formularzy poza pytaniem do kart. Ducha i jego zaczepki można wyłączyć w ustawieniach.
 
-AI jest dodatkiem: bez niego aplikacja działa w całości. Odpowiada Gemini. Otwórz ustawienia (ikona suwaków w nagłówku) i wklej własny klucz z https://aistudio.google.com/apikey. Klucz zostaje w pamięci urządzenia, a pytania i karty trafiają wprost do Google. Strona otwarta w claude.ai nie może łączyć się z innymi serwerami, więc używa tam konta Claude i nie potrzebuje klucza.
+AI jest dodatkiem: bez niego aplikacja działa w całości. Odpowiada Gemini. Otwórz ustawienia (ikona suwaków w nagłówku) i wklej własny klucz z https://aistudio.google.com/apikey. Klucz zostaje w pamięci urządzenia albo, po wyłączeniu zapamiętywania, tylko do zamknięcia aplikacji, a pytania i karty trafiają wprost do Google. Strona otwarta w claude.ai nie może łączyć się z innymi serwerami, więc używa tam konta Claude i nie potrzebuje klucza.
 
 ### Na iPhonie
 
@@ -38,9 +41,9 @@ Przycisk „Sprawdź aktualizacje” w stopce szuka nowej wersji. Program na kom
 
 ## Nowe wydanie
 
-1. Podnieś numer wersji w `package.json`, `src-tauri/tauri.conf.json` i `src-tauri/Cargo.toml`.
+1. Podnieś numer wersji w `package.json`, `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml` i `src-tauri/Cargo.lock`.
 2. Zmień opis w `.github/release-notes.md`.
-3. Utwórz na GitHubie wydanie z tagiem `v` i tym samym numerem, np. `v1.1.0`. Pliki dołączą się same po kilku minutach.
+3. Utwórz na GitHubie wydanie z tagiem `v` i tym samym numerem, np. `v1.2.0`. Pliki dołączą się same po kilku minutach.
 
 Samodzielna aktualizacja programu wymaga sekretu `TAURI_SIGNING_PRIVATE_KEY` w ustawieniach repozytorium. Klucz musi pasować do `pubkey` w `src-tauri/tauri.conf.json`.
 
@@ -53,7 +56,7 @@ npm install
 npm run dev            # podgląd
 npm run build          # wersja produkcyjna w dist/
 npm run lint
-npm run verify         # kontrola danych kart i wyszukiwarki
+npm run verify         # kontrola danych kart, wyszukiwarki, obliczeń i odnośników
 npm run build:pwa      # wersja instalowana z przeglądarki, z manifestem i pracą offline
 npm run build:offline  # jeden plik HTML (wymaga Pythona z biblioteką Pillow)
 ```

@@ -25,9 +25,12 @@ import { SimilarCards } from '../components/tools/SimilarCards';
 import { getCardBySlug } from '../data';
 import { JOURNEY, JOURNEY_CIRCLES, type JourneyStation } from '../data/journey';
 import { KNOWLEDGE } from '../data/knowledge';
+import { DomainStart } from '../components/start/DomainStart';
 import { cardNumeral } from '../utils/cardLabels';
+import { rememberChapter } from '../utils/visited';
 
 const KNOWLEDGE_TABS = [
+  { id: 'przeglad' as const, label: 'Przegląd' },
   { id: 'start' as const, label: 'Start' },
   { id: 'cwiczenia' as const, label: 'Ćwiczenia' },
   { id: 'droga' as const, label: 'Droga Głupca' },
@@ -42,6 +45,7 @@ const KNOWLEDGE_TABS = [
 type KnowledgeTab = (typeof KNOWLEDGE_TABS)[number]['id'];
 
 const OWN_LEADS = {
+  przeglad: 'Nauka tarota od pierwszej karty po własny sposób czytania.',
   droga:
     'Wielkie Arkana jako jedna opowieść: wędrówka Głupca przez trzy kręgi, od lęku do miłości bez wyjątków.',
   drzewo:
@@ -77,8 +81,9 @@ export function KnowledgePage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const requested = searchParams.get('dzial');
   const activeTab: KnowledgeTab =
-    KNOWLEDGE_TABS.find((tab) => tab.id === requested)?.id ?? 'start';
-  const currentUrl = activeTab === 'start' ? '/wiedza' : `/wiedza?dzial=${activeTab}`;
+    KNOWLEDGE_TABS.find((tab) => tab.id === requested)?.id ??
+    (searchParams.has('szukaj') || searchParams.has('rozdzial') ? 'start' : 'przeglad');
+  const currentUrl = activeTab === 'przeglad' ? '/wiedza' : `/wiedza?dzial=${activeTab}`;
 
   useEffect(() => {
     document.title = 'Wiedza | Wyrocznik';
@@ -86,12 +91,13 @@ export function KnowledgePage() {
   }, []);
 
   useEffect(() => {
+    if (activeTab !== 'przeglad') rememberChapter(activeTab);
     try {
       sessionStorage.setItem('arkana_last_search', currentUrl);
     } catch {
       // ignore storage errors
     }
-  }, [currentUrl]);
+  }, [activeTab, currentUrl]);
 
   return (
     <main className="page detail-page">
@@ -99,7 +105,10 @@ export function KnowledgePage() {
         <div className="page-head">
           <h1>Wiedza</h1>
           <p className="lead">
-            {activeTab === 'droga' || activeTab === 'drzewo' || activeTab === 'slownik'
+            {activeTab === 'przeglad' ||
+            activeTab === 'droga' ||
+            activeTab === 'drzewo' ||
+            activeTab === 'slownik'
               ? OWN_LEADS[activeTab]
               : KNOWLEDGE[activeTab].lead}
           </p>
@@ -107,14 +116,16 @@ export function KnowledgePage() {
         <Tabs
           items={KNOWLEDGE_TABS}
           value={activeTab}
-          onChange={(id) => setSearchParams(id === 'start' ? {} : { dzial: id }, { replace: true })}
+          onChange={(id) => setSearchParams(id === 'przeglad' ? {} : { dzial: id }, { replace: true })}
           label="Działy wiedzy"
           idPrefix="wiedza"
         />
       </div>
 
       <div id="wiedza-panel" role="tabpanel" aria-labelledby={`wiedza-tab-${activeTab}`}>
-        {activeTab === 'droga' ? (
+        {activeTab === 'przeglad' ? (
+          <DomainStart id="knowledge" />
+        ) : activeTab === 'droga' ? (
           <Journey />
         ) : activeTab === 'drzewo' ? (
           <TreeOfLife />

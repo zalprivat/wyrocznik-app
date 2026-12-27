@@ -1,12 +1,13 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { CardLink } from '../CardLink';
 import { getPersonalCards, useProfile } from '../../utils/profile';
+import { useToday } from '../../utils/today';
 import { capitalize, listPl } from '../../utils/text';
 
 /** Karty, które wynikają z daty i godziny urodzenia. */
 export function PersonalCards() {
   const profile = useProfile();
-  const [today] = useState(() => new Date());
+  const today = useToday();
   const cards = useMemo(() => (profile ? getPersonalCards(profile, today) : []), [profile, today]);
   if (cards.length === 0) return null;
   // Jedna karta może mieć kilka ról; pokazuje się wtedy raz.

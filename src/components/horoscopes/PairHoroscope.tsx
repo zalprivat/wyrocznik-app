@@ -4,13 +4,9 @@ import { PLANET_NAMES, ROMAN, type PlanetId } from '../../data/astrology/basics'
 import { HOUSE_LORE } from '../../data/astrology/houseLore';
 import { BOOKS } from '../../data/daily';
 import type { Aspect, AstroPoint, Horoscope } from '../../utils/astrology';
-import { calculateHoroscope } from '../../utils/birthHoroscope';
-import { otherBirth } from '../../utils/birthMemory';
 import { comparePair } from '../../utils/personalSky';
 import { formatOrb, pointInfo } from '../../utils/pointInfo';
 import { capitalize } from '../../utils/text';
-import { BirthForm } from '../BirthForm';
-import { SavedBirth } from '../SavedBirth';
 import { Source } from './shared';
 
 const MAX_ASPECTS = 8;
@@ -30,35 +26,8 @@ function readRulers(aspect: Aspect | null): string {
   return `${name}. ${reading}`;
 }
 
-export function PairHoroscope({ horoscope }: { horoscope: Horoscope }) {
-  const form = otherBirth.useCurrent();
-  const { error, result } = useMemo(() => calculateHoroscope(form), [form]);
-  return (
-    <>
-      <section className="container birth-section" aria-labelledby="other-person">
-        <h2 id="other-person" className="section-title">
-          Druga osoba
-        </h2>
-        <div className="other-form">
-          <BirthForm
-            prefix="other-"
-            values={form}
-            invalid={Boolean(error)}
-            describedBy="other-note"
-            onChange={otherBirth.remember}
-          />
-        </div>
-        <p className="note" id="other-note" role="status">
-          {error ?? 'Twoje dane pochodzą z ustawień lub z zakładki Horoskop. Obliczenia odbywają się na tym urządzeniu.'}
-        </p>
-        <SavedBirth store={otherBirth} canSave={result !== null} />
-      </section>
-      {result && <PairResult mine={horoscope} other={result.horoscope} />}
-    </>
-  );
-}
-
-function PairResult({ mine, other }: { mine: Horoscope; other: Horoscope }) {
+/** Porównanie dwóch horoskopów: planety partnerstwa, aspekty i domy. */
+export function PairHoroscope({ mine, other }: { mine: Horoscope; other: Horoscope }) {
   const pair = useMemo(() => comparePair(mine, other), [mine, other]);
   const aspects = pair.aspects.slice(0, MAX_ASPECTS);
   return (

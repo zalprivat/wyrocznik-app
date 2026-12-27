@@ -32,14 +32,17 @@ function parseCoordinate(text: string, limit: number): number | null {
   return Math.abs(value) <= limit ? value : null;
 }
 
-interface Calculation {
+export interface Calculation {
   horoscope: Horoscope;
   /** Planety, które tego dnia zmieniły znak, gdy godzina jest nieznana. */
   uncertain: Array<{ id: string; signs: [number, number] }>;
 }
 
 /** Horoskop z danych formularza, komunikat o błędzie albo nic, gdy czegoś jeszcze brakuje. */
-export function calculateHoroscope(form: BirthMemory): { error: string | null; result: Calculation | null } {
+export function calculateHoroscope(
+  form: BirthMemory,
+  tolerance?: number
+): { error: string | null; result: Calculation | null } {
   const { day, month, year, hour, minute, unknownTime, city } = form;
   if (!day || !month || year.length < 4) return { error: null, result: null };
   const date = { day: Number(day), month: Number(month), year: Number(year) };
@@ -55,6 +58,9 @@ export function calculateHoroscope(form: BirthMemory): { error: string | null; r
 
   const known = CITIES.find((item) => item.name === city);
   const timeZone = known?.timeZone ?? form.timeZone;
+  if (!isKnownTimeZone(timeZone)) {
+    return { error: 'Nie znam tej strefy czasowej. Wybierz ją z listy.', result: null };
+  }
   if (unknownTime) {
     const [start, noon, end] = [
       [0, 0],
@@ -62,7 +68,7 @@ export function calculateHoroscope(form: BirthMemory): { error: string | null; r
       [23, 59],
     ].map(([h, m]) => localToUtc({ ...date, hour: h, minute: m }, timeZone));
     const last = getPositions(end);
-    const horoscope = getHoroscope({ date: noon, place: null }, form.houseSystem);
+    const horoscope = getHoroscope({ date: noon, place: null }, form.houseSystem, tolerance);
     return {
       error: null,
       result: {
@@ -97,7 +103,7 @@ export function calculateHoroscope(form: BirthMemory): { error: string | null; r
   return {
     error: null,
     result: {
-      horoscope: getHoroscope({ date: moment, place: { latitude, longitude } }, form.houseSystem),
+      horoscope: getHoroscope({ date: moment, place: { latitude, longitude } }, form.houseSystem, tolerance),
       uncertain: [],
     },
   };

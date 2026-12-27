@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { PLANET_NAMES, ROMAN, type PlanetId } from '../../data/astrology/basics';
 import { ASPECT_INFO } from '../../data/astrology/articles';
 import { HOUSE_LORE } from '../../data/astrology/houseLore';
@@ -7,7 +7,6 @@ import type { Horoscope } from '../../utils/astrology';
 import { getDayAspects, getPassage } from '../../utils/personalSky';
 import { formatOrb, pointInfo } from '../../utils/pointInfo';
 import { capitalize } from '../../utils/text';
-import { DayNav } from '../DayNav';
 import { HouseLink, NoHouses, Source } from './shared';
 
 const HOUR = new Intl.DateTimeFormat('pl-PL', {
@@ -20,8 +19,7 @@ const HOUR = new Intl.DateTimeFormat('pl-PL', {
 const MAX_ASPECTS = 5;
 
 /** Księżyc i szybkie planety jednego dnia na tle horoskopu urodzeniowego. */
-export function DayHoroscope({ horoscope }: { horoscope: Horoscope }) {
-  const [date, setDate] = useState(() => new Date());
+export function DayHoroscope({ horoscope, date }: { horoscope: Horoscope; date: Date }) {
   const { cusps } = horoscope;
   const aspects = useMemo(() => getDayAspects(date, horoscope).slice(0, MAX_ASPECTS), [date, horoscope]);
   const moon = useMemo(() => cusps && getPassage('ksiezyc', date, cusps), [date, cusps]);
@@ -35,11 +33,10 @@ export function DayHoroscope({ horoscope }: { horoscope: Horoscope }) {
 
   return (
     <>
-      <section className="container birth-section" aria-labelledby="day-date">
-        <DayNav id="day-date" date={date} onChange={setDate} />
+      <section className="container birth-section" aria-label="Temat dnia">
         {moon ? (
           <div className="day-lead">
-            <h3 className="serif-title">{MOON_IN_HOUSES[moon.house - 1].title}</h3>
+            <h2 className="section-title">{MOON_IN_HOUSES[moon.house - 1].title}</h2>
             <p className="lead">{MOON_IN_HOUSES[moon.house - 1].text}</p>
             <p className="note">
               Księżyc jest w twoim domu {ROMAN[moon.house - 1]}.
@@ -56,7 +53,7 @@ export function DayHoroscope({ horoscope }: { horoscope: Horoscope }) {
           <div>
             <h2>Najsilniejsze tematy</h2>
             {aspects.length === 0 ? (
-              <p>Szybkie planety nie dotykają dziś żadnego punktu twojego horoskopu. To spokojny dzień.</p>
+              <p>Szybkie planety nie dotykają tego dnia żadnego punktu twojego horoskopu. To spokojny dzień.</p>
             ) : (
               <dl className="definitions is-stacked">
                 {aspects.map((aspect) => {
@@ -70,7 +67,7 @@ export function DayHoroscope({ horoscope }: { horoscope: Horoscope }) {
                       <dd>
                         {ASPECT_DAY[aspect.type]}
                         <p className="note">
-                          {a.name} dziś, {b.name} w horoskopie: {ASPECT_INFO[aspect.type].name.toLowerCase()},
+                          {a.name} na niebie, {b.name} w horoskopie: {ASPECT_INFO[aspect.type].name.toLowerCase()},
                           odchylenie {formatOrb(aspect.orb)}
                         </p>
                       </dd>
@@ -82,7 +79,7 @@ export function DayHoroscope({ horoscope }: { horoscope: Horoscope }) {
           </div>
           {cusps && (
             <div>
-              <h2>Tło ostatnich dni</h2>
+              <h2>Tło tych dni</h2>
               <dl className="definitions is-stacked">
                 {fast.map((passage) => (
                   <div key={passage.id}>

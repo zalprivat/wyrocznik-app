@@ -36,7 +36,7 @@ function nameOf(kind: Kind, index: number): string {
 
 export function AstroDetailPage() {
   const { typ, id } = useParams<{ typ: string; id: string }>();
-  const kind = typ && typ in KINDS ? (typ as Kind) : null;
+  const kind = typ && Object.hasOwn(KINDS, typ) ? (typ as Kind) : null;
   const index = kind && id ? KINDS[kind].ids.indexOf(id) : -1;
   const title = kind && index >= 0 ? nameOf(kind, index) : null;
 

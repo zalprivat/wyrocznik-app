@@ -1,10 +1,7 @@
-import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BOOKS, NUMBER_DAYS } from '../../data/daily';
 import { getJourneyStation } from '../../data/journey';
 import { ARCANA_FAMILIES, getNumberEntry } from '../../data/numerology';
-import { parseBirthDate } from '../../utils/birthDate';
-import { myBirth, otherBirth } from '../../utils/birthMemory';
 import {
   formatReduction,
   getArcanumByNumber,
@@ -12,50 +9,11 @@ import {
   reduceToDigit,
   type BirthDate,
 } from '../../utils/numerology';
-import { BirthDateFields } from '../BirthDateFields';
-import { NeedsBirth } from '../NeedsBirth';
-import { SavedBirth } from '../SavedBirth';
 
-const BACK = { fromSearch: '/numerologia?dzial=dwoje', fromLabel: 'Wróć do liczb dwóch osób' };
+const BACK = { fromSearch: '/horoskopy?rodzaj=dwoje', fromLabel: 'Wróć do porównania' };
 
-export function PairNumbers() {
-  const mine = myBirth.useCurrent();
-  const other = otherBirth.useCurrent();
-  const [touched, setTouched] = useState(false);
-  const myDate = useMemo(() => parseBirthDate(mine), [mine]);
-  const otherDate = useMemo(() => parseBirthDate(other), [other]);
-  if (!myDate) return <NeedsBirth>Do porównania potrzebna jest najpierw twoja data urodzenia.</NeedsBirth>;
-
-  const isFilled = Boolean(other.day && other.month && other.year);
-  const showError = isFilled && !otherDate && (other.year.length === 4 || touched);
-  return (
-    <>
-      <div className="container birth-form">
-        <h2 className="section-title">Data urodzenia drugiej osoby</h2>
-        <BirthDateFields
-          prefix="other-"
-          values={other}
-          invalid={showError}
-          describedBy="other-date-note"
-          onChange={(changes) => {
-            setTouched(false);
-            otherBirth.remember(changes);
-          }}
-          onLeave={() => setTouched(true)}
-        />
-        <p className="note" id="other-date-note" role="status">
-          {showError
-            ? 'Takiej daty nie ma w kalendarzu albo jeszcze nie nadeszła. Sprawdź dzień, miesiąc i czterocyfrowy rok.'
-            : 'Twoja data pochodzi z ustawień. Obliczenia odbywają się na tym urządzeniu.'}
-        </p>
-        <SavedBirth store={otherBirth} canSave={otherDate !== null} />
-      </div>
-      {otherDate && <PairResult mine={myDate} other={otherDate} />}
-    </>
-  );
-}
-
-function PairResult({ mine, other }: { mine: BirthDate; other: BirthDate }) {
+/** Wspólna karta i liczba relacji z dwóch dat urodzenia. */
+export function PairNumbers({ mine, other }: { mine: BirthDate; other: BirthDate }) {
   const [a, b] = [getBirthNumbers(mine).root, getBirthNumbers(other).root];
   const sum = a + b;
   const steps = reduceToDigit(sum);
@@ -131,7 +89,7 @@ function PathColumn({ title, root, isOther }: { title: string; root: number; isO
       <p>{isOther ? life.replace(/^Uczysz/, 'Uczy').replace(', czego chcesz', ' o potrzebach') : life}</p>
       <Link
         to={`/numerologia/${root}`}
-        state={{ backTo: '/numerologia?dzial=dwoje', backLabel: 'Wróć do liczb dwóch osób' }}
+        state={{ backTo: '/horoskopy?rodzaj=dwoje', backLabel: 'Wróć do porównania' }}
         className="text-link"
       >
         Poznaj tę liczbę

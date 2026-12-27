@@ -5,7 +5,15 @@ import { OBJECT_SYMBOLS, SIGN_SYMBOLS } from './objects';
 import { COLOR_SYMBOLS, ELEMENT_SYMBOLS, NUMBER_SYMBOLS } from './qualities';
 import { PLANET_SYMBOLS, ZODIAC_SYMBOLS } from './sky';
 
-export const SYMBOL_CATEGORIES: Array<{ id: SymbolCategoryId; label: string; intro: string }> = [
+export interface SymbolCategory {
+  id: SymbolCategoryId;
+  label: string;
+  intro: string;
+  /** Odpowiedniki karty spoza obrazu; pokazują się razem w jednym dziale. */
+  isMatch?: boolean;
+}
+
+export const SYMBOL_CATEGORIES: SymbolCategory[] = [
   {
     id: 'postacie',
     label: 'Postacie i gesty',
@@ -43,21 +51,25 @@ export const SYMBOL_CATEGORIES: Array<{ id: SymbolCategoryId; label: string; int
   },
   {
     id: 'liczby',
+    isMatch: true,
     label: 'Liczby',
     intro: 'Ta sama liczba w różnych kolorach talii opowiada o tym samym etapie na różnych polach życia.',
   },
   {
     id: 'zywioly',
+    isMatch: true,
     label: 'Żywioły',
     intro: 'Cztery żywioły odpowiadają czterem dworom, a piąty spina je w całość.',
   },
   {
     id: 'planety',
+    isMatch: true,
     label: 'Planety',
     intro: 'Planeta przypisana karcie mówi, jaka siła w niej działa. Karty połączono według systemu Złotego Brzasku.',
   },
   {
     id: 'zodiak',
+    isMatch: true,
     label: 'Znaki zodiaku',
     intro: 'Znak podpowiada styl działania karty, a czasem porę roku lub osobę.',
   },

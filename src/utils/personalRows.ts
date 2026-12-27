@@ -160,7 +160,7 @@ export function planetRows(
           {
             term: `Dziś w twoim domu ${ROMAN[house - 1]}`,
             text: `${PASSAGES[id]} ${HOUSE_LORE[house - 1].arena}.`,
-            to: '/astrologia?dzial=horoskopy&rodzaj=okresy',
+            to: '/horoskopy?rodzaj=okresy',
           },
         ]
       : []),
@@ -188,7 +188,7 @@ export function houseRows({ horoscope }: Profile, house: number, today: Date): P
     ...visitors.map((p) => ({
       term: `Dziś przechodzi ${PLANET_NAMES[p.id].name}`,
       text: `${PASSAGES[p.id]} ${HOUSE_LORE[house - 1].arena}.`,
-      to: '/astrologia?dzial=horoskopy&rodzaj=okresy',
+      to: '/horoskopy?rodzaj=okresy',
     })),
   ];
 }
@@ -231,16 +231,16 @@ export function leadingPlanets({ horoscope, uncertain }: Profile): PersonalRow[]
 /** Co znaczy liczba w danej roli i gdzie jest jej wyliczenie. */
 function roleReading({ value, role }: PersonalNumber): Pick<PersonalRow, 'text' | 'to'> {
   const entry = getNumberEntry(value)!;
-  if (role === 'droga życia') return { text: entry.life!, to: '/numerologia?dzial=twoje' };
+  if (role === 'droga życia') return { text: entry.life!, to: '/horoskopy?rodzaj=liczby' };
   if (role === 'liczba imienia') {
     return {
       text: `Tak działasz i to wnosisz: ${NUMBER_DAYS[value].keywords}.`,
-      to: '/numerologia?dzial=imie',
+      to: '/horoskopy?rodzaj=liczby&widok=imie',
     };
   }
   return {
     text: role.startsWith('rok') ? entry.year! : NUMBER_DAYS[value].text,
-    to: '/numerologia?dzial=rytm',
+    to: '/horoskopy?rodzaj=liczby&widok=rytm',
   };
 }
 

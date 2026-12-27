@@ -58,7 +58,11 @@ function SymbolArticle({ symbol }: { symbol: TarotSymbol }) {
                 <Link to="/symbole">Symbole</Link>
               </li>
               <li>
-                <Link to={`/symbole?kategoria=${category.id}`}>{category.label}</Link>
+                <Link
+                  to={`/symbole?kategoria=${category.isMatch ? 'odpowiedniki' : category.id}`}
+                >
+                  {category.isMatch ? 'Odpowiedniki' : category.label}
+                </Link>
               </li>
               <li aria-current="page">{symbol.name}</li>
             </ol>

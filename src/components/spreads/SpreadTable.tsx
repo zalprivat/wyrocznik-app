@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { CARDS_BY_SLUG } from '../../data';
 import { SPREAD_GUIDES } from '../../data/spreadGuides';
@@ -11,7 +11,9 @@ import {
   emptyTable,
   loadDraft,
   saveDraft,
+  loadReadings,
   updateReading,
+  watchTable,
   type SavedReading,
   type TableState,
 } from '../../utils/readings';
@@ -62,15 +64,29 @@ export function SpreadTable({ spread: baseSpread, reading }: SpreadTableProps) {
   const [dealt, setDealt] = useState<DealtCards>({});
   const [revealInTurn, setRevealInTurn] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  /** Pamięć jest pełna lub wyłączona, więc zmiany zostają tylko na ekranie. */
+  const [isUnsaved, setIsUnsaved] = useState(false);
+  const isSaving = useRef(false);
   const readingId = reading?.id;
   const { placed } = table;
 
   const spreadUrl = `/rozklady?rozklad=${spread.id}${readingId ? `&odczyt=${readingId}` : ''}`;
 
   useEffect(() => {
-    if (readingId) updateReading(readingId, table);
-    else saveDraft(spread.id, table);
+    setIsUnsaved(!(readingId ? updateReading(readingId, table) : saveDraft(spread.id, table)));
   }, [spread.id, readingId, table]);
+
+  // To samo w drugim oknie: ostatnia zmiana wygrywa, zamiast po cichu przepaść.
+  useEffect(
+    () =>
+      watchTable(baseSpread.id, readingId, () => {
+        const next = readingId
+          ? loadReadings().find((item) => item.id === readingId)
+          : loadDraft(baseSpread, guide.uprightOnly);
+        if (next) setTable(next);
+      }),
+    [baseSpread, readingId, guide.uprightOnly]
+  );
 
   const orderedSlots = useMemo(
     () => [...spread.slots].sort((a, b) => a.position - b.position),
@@ -211,8 +227,12 @@ export function SpreadTable({ spread: baseSpread, reading }: SpreadTableProps) {
   }
 
   function handleSave() {
+    // Drugie kliknięcie, zanim strona się przełączy, zapisałoby odczyt ponownie.
+    if (isSaving.current) return;
+    isSaving.current = true;
     const id = addReading(spread.id, table);
     if (!id) {
+      isSaving.current = false;
       setMessage('Nie udało się zapisać odczytu. Pamięć przeglądarki jest pełna lub wyłączona.');
       scrollToElement('table-message', 'center');
       return;
@@ -307,9 +327,15 @@ export function SpreadTable({ spread: baseSpread, reading }: SpreadTableProps) {
           <p>{spread.description}</p>
           <p className="note">
             {reading
-              ? `Zapisano ${DATE.format(new Date(reading.savedAt))}. Zmiany i notatki zapisują się same.`
+              ? `Zapisano ${DATE.format(new Date(reading.savedAt))}.${isUnsaved ? '' : ' Zmiany i notatki zapisują się same.'}`
               : `Na podstawie: ${spread.source}`}
           </p>
+          {isUnsaved && (
+            <p className="storage-warning" role="alert">
+              Zmiany nie zapisują się, bo pamięć przeglądarki jest pełna lub wyłączona. Skopiuj notatki,
+              zanim zamkniesz stronę. Miejsce zwolni usunięcie starych odczytów.
+            </p>
+          )}
         </div>
 
         <section className="spread-workspace" aria-label="Stół rozkładu">

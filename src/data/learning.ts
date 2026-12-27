@@ -53,7 +53,7 @@ export const LEARNING_PATHS: LearningPath[] = [
     steps: [
       { id: 'talia', to: '/wiedza?dzial=praktyka&rozdzial=poznanie-talii', title: 'Obejrzyj całą talię', text: 'Trzy przejścia przez karty, jeszcze bez uczenia się znaczeń.' },
       { id: 'kolory', to: '/wiedza?dzial=czytanie&rozdzial=poziomy', title: 'Poznaj cztery kolory', text: 'Energia, uczucia, myśl i materia, czyli cztery poziomy każdej sprawy.' },
-      { id: 'liczby', to: '/numerologia', title: 'Poznaj liczby od zera do dziesięciu', text: 'Kolor i liczba razem dają sens czterdziestu kart.' },
+      { id: 'liczby', to: '/numerologia?dzial=liczby', title: 'Poznaj liczby od zera do dziesięciu', text: 'Kolor i liczba razem dają sens czterdziestu kart.' },
       { id: 'wielkie', to: '/wiedza?dzial=droga', title: 'Przejdź drogę Głupca', text: 'Wielkie Arkana łatwiej zapamiętać jako jedną opowieść.' },
       { id: 'pytanie', to: '/wiedza?dzial=czytanie&rozdzial=pytania', title: 'Ułóż dobre pytanie', text: 'Od niego zależy połowa odpowiedzi.' },
       { id: 'karta-dnia', to: '/rozklady?rozklad=wrozba-z-jednej-karty', title: 'Wylosuj kartę dnia', text: 'Pierwszy prawdziwy odczyt. Wieczorem sprawdź, gdzie się pojawiła.' },
@@ -78,10 +78,10 @@ export const LEARNING_PATHS: LearningPath[] = [
     text: 'Co łączy karty z astrologią, numerologią i kabałą.',
     steps: [
       { id: 'cztery-slowa', to: '/astrologia?dzial=podstawy&rozdzial=czym-jest', title: 'Cztery słowa astrologii', text: 'Planeta mówi co, znak jak, dom gdzie, a aspekt z kim.' },
-      { id: 'horoskop', to: '/astrologia', title: 'Policz horoskop', text: 'Znajdź karty swojego Słońca, Księżyca i ascendentu.' },
+      { id: 'horoskop', to: '/horoskopy', title: 'Policz horoskop', text: 'Znajdź karty swojego Słońca, Księżyca i ascendentu.' },
       { id: 'dekady', to: '/astrologia?dzial=kolo', title: 'Obróć koło roku', text: 'Każde dziesięć dni ma swoją kartę Małych Arkanów.' },
       { id: 'redukcja', to: '/numerologia?dzial=podstawy&rozdzial=redukcja', title: 'Naucz się redukcji', text: 'Dodawanie cyfr, które łączy karty w rodziny.' },
-      { id: 'twoje', to: '/numerologia?dzial=twoje', title: 'Znajdź swoje karty urodzenia', text: 'Karta osobowości, duszy i roku.' },
+      { id: 'twoje', to: '/horoskopy?rodzaj=liczby', title: 'Znajdź swoje karty urodzenia', text: 'Karta osobowości, duszy i roku.' },
       { id: 'drzewo', to: '/wiedza?dzial=drzewo', title: 'Zobacz całość na Drzewie Życia', text: 'Jedna mapa dla wszystkich siedemdziesięciu ośmiu kart.' },
     ],
   },
